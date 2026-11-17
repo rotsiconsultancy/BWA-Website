@@ -11,7 +11,10 @@ import {
   type MarketingConsent,
 } from "@/lib/marketing/consent";
 
-const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+// BWA's pixel (public by design, it is in every page's code). Vercel had no
+// NEXT_PUBLIC_META_PIXEL_ID, so the live site never loaded it (found 2026-11-17).
+const pixelId =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "2315602975933818";
 
 export default function MetaPixel() {
   const pathname = usePathname();
