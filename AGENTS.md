@@ -46,6 +46,7 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 - **Matte onyx is chipped black obsidian (owner)**: matte onyx stone page removed, `/bracelets/matte-onyx-bracelets` redirects to `/bracelets/obsidian-bracelets` (`SEO_HUB_REDIRECTS`); `matte_onyx` tag removed from the taxonomy and seed data; Usiku's new slug `usiku-black-obsidian-stone-chip-bracelet` (old slug redirects, `product-redirects.ts`), listed under obsidian in Stone Meanings and on the men's page as Black Obsidian; watch story links to obsidian.
 - **Pinterest**: claim code built into `app/layout.tsx` (env var still overrides).
 - **Supabase (prepared, not applied)**: `../Website-data/older-listings-2026-11-16/` (`build.py` → `payload.json`, `apply.mjs` snapshot/apply/revert, `live-before.json`): Usiku renamed to black obsidian; hematite named in Midnight Forge, Spotted Contrast, Forest Forge, Midnight Terrain (+ unakite); matte_onyx tag off Crimson Night and Ebony Matte Black. Apply after this push is live.
+- **Supabase applied 2026-11-17 (owner OK)**: 7 rows updated; undo with `apply.mjs revert ../Website-data/older-listings-2026-11-16/live-before-2026-11-17.json`. Live: Usiku 200 at the obsidian slug, old onyx slugs 308 to it; hematite/unakite hubs list the four forge/terrain/contrast pieces. Meta domain verified by the owner the same day.
 - **Checked**: tsc, 40 tests, production build; local: legends 200, matte onyx hub 308 → obsidian, Pinterest meta tag present.
 
 ### [2026-11-16] — A Page for Each Stone: `/stone-meanings/<stone>`
