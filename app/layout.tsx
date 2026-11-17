@@ -126,10 +126,13 @@ export const metadata: Metadata = {
   appleWebApp: { title: "BWA", statusBarStyle: "default" },
   // Pinterest site claim: the owner's code (2026-11-16, public by design).
   // NEXT_PUBLIC_PINTEREST_DOMAIN_VERIFY in Vercel overrides it if ever needed.
+  // Meta domain verification: the owner's code (2026-11-17), from Business
+  // Settings → Brand safety → Domains. Public by design.
   other: {
     "p:domain_verify":
       process.env.NEXT_PUBLIC_PINTEREST_DOMAIN_VERIFY ||
       "a9145f8118ef9a12db9a11466eaadcd0",
+    "facebook-domain-verification": "pyls3iofhjer7cfkg3tl8rtzgyefwe",
   },
   robots: {
     index: true,
