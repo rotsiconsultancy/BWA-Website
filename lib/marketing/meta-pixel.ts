@@ -9,6 +9,15 @@ declare global {
   }
 }
 
+// Events fired before the Pixel is set up (a product page's ViewContent runs
+// before MetaPixel's effect on a direct landing). MetaPixel sends them after
+// init; if the visitor declined, they are dropped with the page.
+const pending: unknown[][] = [];
+
+export function flushPendingMetaEvents() {
+  while (pending.length) window.fbq?.(...pending.shift()!);
+}
+
 export type MetaContent = {
   id: string;
   quantity?: number;
@@ -24,5 +33,6 @@ export function trackMetaEvent(
     contents?: MetaContent[];
   },
 ) {
-  window.fbq?.("track", event, parameters);
+  if (window.fbq) window.fbq("track", event, parameters);
+  else if (pending.length < 20) pending.push(["track", event, parameters]);
 }

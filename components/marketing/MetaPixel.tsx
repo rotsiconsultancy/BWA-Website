@@ -2,7 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { trackMetaEvent } from "@/lib/marketing/meta-pixel";
+import {
+  flushPendingMetaEvents,
+  trackMetaEvent,
+} from "@/lib/marketing/meta-pixel";
 import { updateGa4Consent } from "@/lib/marketing/ga4";
 import {
   CONSENT_KEY,
@@ -40,18 +43,27 @@ export default function MetaPixel() {
       document.getElementById("bwa-meta-pixel")
     )
       return;
-    const queue: unknown[][] = [];
-    const fbq = ((...args: unknown[]) => {
-      queue.push(args);
-    }) as ((...args: unknown[]) => void) & {
+    // Same shape as Meta's own snippet: queue calls until fbevents.js loads,
+    // then hand every call to its callMethod. Without the callMethod hand-off
+    // (before 2026-11-19) only the first PageView reached Meta; ViewContent,
+    // AddToCart and later PageViews sat in the queue and were never sent.
+    type Fbq = ((...args: unknown[]) => void) & {
+      callMethod?: (...args: unknown[]) => void;
       queue: unknown[][];
+      push: Fbq;
       loaded?: boolean;
       version?: string;
     };
-    fbq.queue = queue;
+    const fbq = function (...args: unknown[]) {
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else fbq.queue.push(args);
+    } as Fbq;
+    fbq.queue = [];
+    fbq.push = fbq;
     fbq.loaded = true;
     fbq.version = "2.0";
     window.fbq = fbq;
+    window._fbq = fbq;
     const script = document.createElement("script");
     script.id = "bwa-meta-pixel";
     script.async = true;
@@ -60,6 +72,7 @@ export default function MetaPixel() {
     fbq("init", pixelId);
     trackedPath.current = pathname;
     trackMetaEvent("PageView");
+    flushPendingMetaEvents();
   }, [allowed, isAdmin, pathname]);
   useEffect(() => {
     if (!isAdmin && allowed && window.fbq && trackedPath.current !== pathname) {
