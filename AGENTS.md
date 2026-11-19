@@ -32,6 +32,12 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-11-19] — Meta Pixel: Events After the First Page Now Reach Meta
+
+- **Found**: the stone ads drew 215 landing page views on 18–19 Nov with 0 content views. On the live site, after the first page, `window.fbq.queue` kept growing (`track ViewContent`, `track PageView`): the stand-in `fbq` in `components/marketing/MetaPixel.tsx` only queued calls and never handed them to fbevents.js's `callMethod`. Only the first PageView ever reached Meta; ViewContent, AddToCart and later PageViews were lost. Also, on a direct product landing, ProductDetail's ViewContent ran before the Pixel was set up and was dropped.
+- **What**: the stand-in now follows Meta's snippet (`callMethod` if loaded, else queue; `push`, `_fbq`). `trackMetaEvent` in `lib/marketing/meta-pixel.ts` buffers up to 20 events while `fbq` doesn't exist; MetaPixel sends them after init (dropped with the page if the visitor declined).
+- **Checked**: tsc; local: stone page → Shop, queue stays 0 and `callMethod` gets `track PageView`, `track ViewContent` (Meta doesn't send from localhost). Pushed `5c3a54b`. **Live (2026-11-19)**: stone page → Shop, queue stays 0 and `track ViewContent` + `track PageView` reach Meta's `callMethod`; the second PageView now leaves as a `facebook.com/tr` request (before the fix, both sat in the queue).
+
 ### [2026-11-17] — Meta Pixel and GA4 On by Default (Opt-Out)
 
 - **Owner decision, 2026-11-17**: tracking runs until the visitor turns it off, so Meta can learn from ad traffic. Earlier the Pixel loaded only after Accept and GA4 sent cookieless pings only.
