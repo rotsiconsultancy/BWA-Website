@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StoreImage from "@/components/commerce/StoreImage";
-import Money from "@/components/commerce/Money";
+import StoneCardGrid, {
+  type StoneCardData,
+} from "@/components/commerce/StoneCardGrid";
 import SeoProductGrid from "@/components/commerce/SeoProductGrid";
 import FaqSection from "@/components/commerce/FaqSection";
 import FollowBwa from "@/components/marketing/FollowBwa";
@@ -15,7 +17,6 @@ import {
 import {
   feelingGroups,
   findStoneProducts,
-  getStoneMeaning,
   notStone,
   STONE_DISCLAIMER,
   STONE_MEANINGS_PATH,
@@ -83,6 +84,23 @@ export default async function StoneMeaningsPage() {
     .map((stone) => ({ stone, products: findStoneProducts(catalogue, stone.products) }))
     .filter((entry) => entry.products.length > 0);
   const shown = new Set(stones.map(({ stone }) => stone.id));
+  const cards: StoneCardData[] = stones.map(({ stone, products }) => ({
+    id: stone.id,
+    title: stoneTitle(stone.name),
+    material: stone.material,
+    headline: stone.headline,
+    meaningPath: stoneMeaningPath(stone.id),
+    productSlug: products[0].slug,
+    productTitle: products[0].title,
+    image: products[0].images[0],
+    prices: products[0].prices,
+  }));
+  const feelings = feelingGroups
+    .map((group) => ({
+      title: group.title,
+      stones: group.stones.filter((id) => shown.has(id)),
+    }))
+    .filter((group) => group.stones.length > 0);
   const others = notStone.flatMap((item) => {
     const [product] = findStoneProducts(catalogue, [item.product]);
     return product ? [{ ...item, product }] : [];
@@ -135,88 +153,26 @@ export default async function StoneMeaningsPage() {
               years. Here is what each stone in our bracelets is, what people
               have believed about it, and how to wear it.
             </span>
-            <Link href="#feelings">
-              Find your stone <b aria-hidden="true">↓</b>
+            <Link href="#stones">
+              See the stones <b aria-hidden="true">↓</b>
             </Link>
           </div>
         </div>
       </section>
 
-      <section id="feelings" className="container seo-hub-section">
-        <div className="seo-hub-heading">
-          <div>
-            <p className="eyebrow">Start here</p>
-            <h2>What do you want to carry?</h2>
-          </div>
-          <p>
-            Pick a feeling, then tap a stone to read its meaning. Or wear one simply
-            because it looks good. That&rsquo;s a perfectly good reason too.
-          </p>
-        </div>
-        <div className="stone-feelings">
-          {feelingGroups.map((group) => {
-            const members = group.stones.filter((id) => shown.has(id));
-            if (members.length === 0) return null;
-            return (
-              <div key={group.title} className="stone-feeling">
-                <strong>{group.title}</strong>
-                <p>
-                  {members.map((id, index) => (
-                    <span key={id}>
-                      {index > 0 && " · "}
-                      <Link href={stoneMeaningPath(id)}>
-                        {getStoneMeaning(id)?.name}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="container stone-meanings-list">
+      <div id="stones" className="container stone-meanings-list">
         <section className="stone-index">
           <div className="seo-hub-heading">
             <div>
               <p className="eyebrow">The stones</p>
-              <h2>Every stone, and what it means</h2>
+              <h2>Find your stone</h2>
             </div>
             <p>
-              Tap a stone for its full story: what people have believed, how
-              to wear it, and the bracelets made from it.
+              Pick a feeling, or browse them all. Tap a bracelet to see it, or
+              read its meaning.
             </p>
           </div>
-          <div className="stone-cards">
-            {stones.map(({ stone, products }) => (
-              <Link
-                key={stone.id}
-                id={stone.id}
-                href={stoneMeaningPath(stone.id)}
-                className="stone-card"
-              >
-                <div className="stone-card-media">
-                  <StoreImage
-                    src={products[0].images[0]}
-                    alt={`${products[0].title}, a ${stone.name.toLowerCase()} bracelet`}
-                    sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
-                    width={800}
-                    height={800}
-                  />
-                </div>
-                <div className="stone-card-copy">
-                  <small>{stone.material}</small>
-                  <strong>{stoneTitle(stone.name)}</strong>
-                  <span>{stone.headline}</span>
-                  <em>
-                    From <Money prices={products[0].prices} /> · Read its
-                    meaning →
-                  </em>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <StoneCardGrid cards={cards} feelings={feelings} />
         </section>
 
         {others.length > 0 && (

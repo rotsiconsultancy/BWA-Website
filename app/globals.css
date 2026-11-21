@@ -8253,3 +8253,202 @@ body {
   color: var(--color-muted);
   font-size: 11px;
 }
+
+/* 2026-11-21: stone pages → bracelets (Ahrefs showed 94% of /stone-meanings
+   visitors leaving without seeing a bracelet). */
+
+/* Cookie notice: full box on wide screens, one slim line on phones. */
+.marketing-consent-short {
+  display: none;
+}
+.marketing-consent-short a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 48rem) {
+  .marketing-consent {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+  }
+  .marketing-consent p {
+    flex: 1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .marketing-consent-long {
+    display: none;
+  }
+  .marketing-consent-short {
+    display: inline;
+  }
+  .marketing-consent div {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .marketing-consent button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  html[data-consent-open] body {
+    padding-bottom: calc(var(--consent-h, 56px) + 8px);
+  }
+}
+
+/* Stone pages: the bracelet stays one tap away while people read. */
+.stone-shop-bar {
+  display: none;
+}
+@media (max-width: 60rem) {
+  .stone-shop-bar {
+    position: fixed;
+    z-index: 900;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--ivory);
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+  .stone-shop-bar[data-shown="true"] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+  html[data-consent-open] .stone-shop-bar {
+    bottom: var(--consent-h, 56px);
+  }
+  .stone-shop-bar img {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+  .stone-shop-bar-copy {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .stone-shop-bar-copy strong {
+    overflow: hidden;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .stone-shop-bar-copy small {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .stone-shop-bar .btn {
+    min-height: 40px;
+    padding: 0 18px;
+  }
+  .stone-page {
+    padding-bottom: 72px;
+  }
+}
+
+/* /stone-meanings: feeling chips and shoppable stone cards. */
+.stone-meanings-page .stone-meanings-list {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  scroll-margin-top: 5rem;
+}
+.stone-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.stone-chips::-webkit-scrollbar {
+  display: none;
+}
+.stone-chips button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.stone-chips button[aria-pressed="true"] {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--ivory);
+}
+.stone-cards-shop .stone-card-media {
+  display: block;
+}
+.stone-card-price {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stone-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+.stone-card-links a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stone-card-links .stone-card-shop {
+  font-weight: 700;
+}
+@media (max-width: 48rem) {
+  .stone-meanings-page .bracelet-hub-hero {
+    min-height: 22rem;
+  }
+  .stone-meanings-page .bracelet-hub-hero-copy {
+    padding-top: 4rem;
+    padding-bottom: var(--space-6);
+  }
+  .stone-meanings-page .bracelet-hub-hero-copy h1 {
+    font-size: 2.9rem;
+  }
+}
+@media (max-width: 560px) {
+  .stone-cards.stone-cards-shop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
+  }
+  .stone-cards-shop .stone-card-copy small {
+    font-size: 10px;
+  }
+  .stone-cards-shop .stone-card-copy strong {
+    font-size: 1.25rem;
+  }
+  .stone-cards-shop .stone-card-copy span {
+    display: none;
+  }
+  .stone-card-links {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+  }
+}

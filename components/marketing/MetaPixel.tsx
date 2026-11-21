@@ -83,7 +83,34 @@ export default function MetaPixel() {
 
   // The notice shows until the visitor chooses; GA4 needs it too, so it shows
   // even when no Meta Pixel is configured.
-  if (isAdmin || !checked || consent) return null;
+  const noticeOpen = !isAdmin && checked && !consent;
+  // Lets the page leave room for the notice on phones, so it never sits on a
+  // button (the stone pages' Shop bar moves up above it).
+  const noticeRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!noticeOpen) {
+      delete root.dataset.consentOpen;
+      return;
+    }
+    root.dataset.consentOpen = "true";
+    const notice = noticeRef.current;
+    const measure = () =>
+      notice &&
+      root.style.setProperty("--consent-h", `${Math.ceil(notice.offsetHeight)}px`);
+    measure();
+    const watch =
+      notice && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(measure)
+        : null;
+    if (notice) watch?.observe(notice);
+    return () => {
+      watch?.disconnect();
+      delete root.dataset.consentOpen;
+      root.style.removeProperty("--consent-h");
+    };
+  }, [noticeOpen]);
+  if (!noticeOpen) return null;
   const choose = (value: MarketingConsent) => {
     try {
       localStorage.setItem(CONSENT_KEY, value);
@@ -95,14 +122,21 @@ export default function MetaPixel() {
   };
   return (
     <aside
+      ref={noticeRef}
       className="marketing-consent"
       role="dialog"
       aria-label="Marketing cookies"
     >
       <p>
-        We use Google and Meta cookies to see which BWA stories lead to visits
-        and orders, and to show BWA on Instagram and Facebook. You can turn them
-        off.
+        <span className="marketing-consent-long">
+          We use Google and Meta cookies to see which BWA stories lead to visits
+          and orders, and to show BWA on Instagram and Facebook. You can turn
+          them off.
+        </span>
+        <span className="marketing-consent-short">
+          We use Google and Meta cookies to see which stories lead to visits.{" "}
+          <a href="/terms">More</a>
+        </span>
       </p>
       <div>
         <button type="button" onClick={() => choose("declined")}>

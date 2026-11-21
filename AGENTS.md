@@ -32,6 +32,15 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-11-21] — Stone Pages Lead to the Bracelets (Slim Cookie Line, Shop Bar, Cards First)
+
+- **Why**: Ahrefs (23 Oct–21 Nov) showed 94% of /stone-meanings visitors and 88% of /stone-meanings/tigers-eye visitors leaving from that page; the phone cookie notice (153 px) covered the hero Shop button, and the first bracelet on /stone-meanings sat 2.1 screens down behind a feelings text list. Notes: `../Website-data/seo/2026-11-21-stone-pages-to-bracelets.md`.
+- **Cookie notice** (`components/marketing/MetaPixel.tsx`, `.marketing-consent`): on phones (≤48rem) a slim full-width line with a short text and a "More" link to /terms; the full text stays on wide screens. While open it sets `html[data-consent-open]` and `--consent-h` (measured), so the page and the Shop bar make room for it. Opt-out behaviour unchanged.
+- **Shop bar** (`components/commerce/StoneShopBar.tsx`, ≤60rem): thin bottom bar with the lead bracelet's photo, name, price (`Money`, KES or USD) and "See it", shown whenever the hero Shop button isn't properly on screen, hidden while the bracelet grid is in view.
+- **/stone-meanings**: shorter hero ("See the stones ↓"), then straight to `components/commerce/StoneCardGrid.tsx`: feeling chips filter the stones; two-column cards on phones; photo and "See the bracelet" go to the product, "Its meaning →" to the stone page. Cards keep the `#<stone>` ids. First card now ~676 px down on a 375×812 phone (was 1,694); page 4.5K px (was 13.8K).
+- **Tracking** (`lib/marketing/shop-taps.ts`, `components/commerce/StoneShopLink.tsx`): GA4 `stone_shop_click` and Ahrefs custom event "Stone shop click", with `placement` (stone_page_hero / stone_page_bar / stone_page_close / stone_meanings_card), `stone`, `product`.
+- **Checked**: tsc, 40 tests, production build; local at 375×812 in KES and USD (bar reads "USD 13.00"), filter (Protection → obsidian, malachite, lapis), no sideways scroll, bar above the cookie line and at the bottom after OK, GA4 and Ahrefs events fire, desktop layout, no console errors.
+
 ### [2026-11-19] — Meta Pixel: Events After the First Page Now Reach Meta
 
 - **Found**: the stone ads drew 215 landing page views on 18–19 Nov with 0 content views. On the live site, after the first page, `window.fbq.queue` kept growing (`track ViewContent`, `track PageView`): the stand-in `fbq` in `components/marketing/MetaPixel.tsx` only queued calls and never handed them to fbevents.js's `callMethod`. Only the first PageView ever reached Meta; ViewContent, AddToCart and later PageViews were lost. Also, on a direct product landing, ProductDetail's ViewContent ran before the Pixel was set up and was dropped.

@@ -5,6 +5,8 @@ import StoreImage from "@/components/commerce/StoreImage";
 import Money from "@/components/commerce/Money";
 import SeoProductGrid from "@/components/commerce/SeoProductGrid";
 import FaqSection from "@/components/commerce/FaqSection";
+import StoneShopBar from "@/components/commerce/StoneShopBar";
+import StoneShopLink from "@/components/commerce/StoneShopLink";
 import FollowBwa from "@/components/marketing/FollowBwa";
 import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
@@ -83,6 +85,7 @@ export default async function StoneMeaningPage({ params }: Props) {
   const lower = stone.name.toLowerCase();
   const path = stoneMeaningPath(stone.id);
   const lead = products[0];
+  const shortName = lead.title.replace(/ Stone Bracelet$| Bracelet$/, "");
   const hub = seoHubs.find(
     (item) =>
       item.field === "stone_type" &&
@@ -177,11 +180,16 @@ export default async function StoneMeaningPage({ params }: Props) {
           <h1>{name} meaning</h1>
           <p className="stone-meaning-headline">{stone.headline}</p>
           <p className="stone-page-pitch">{stone.pitch}</p>
-          <div className="stone-page-actions">
-            <Link className="btn btn-primary" href={`/product/${lead.slug}`}>
-              Shop {lead.title.replace(/ Stone Bracelet$| Bracelet$/, "")} ·{" "}
-              <Money prices={lead.prices} />
-            </Link>
+          <div id="stone-hero-actions" className="stone-page-actions">
+            <StoneShopLink
+              className="btn btn-primary"
+              href={`/product/${lead.slug}`}
+              placement="stone_page_hero"
+              stone={stone.id}
+              product={lead.slug}
+            >
+              Shop {shortName} · <Money prices={lead.prices} />
+            </StoneShopLink>
             <Link className="btn btn-outline" href="#beliefs">
               What people believe
             </Link>
@@ -218,12 +226,20 @@ export default async function StoneMeaningPage({ params }: Props) {
           <p className="eyebrow">Wear the story</p>
           <p className="stone-meaning-close">
             {stone.close}{" "}
-            <Link href={`/product/${lead.slug}`}>{lead.title}</Link>,{" "}
+            <StoneShopLink
+              href={`/product/${lead.slug}`}
+              placement="stone_page_close"
+              stone={stone.id}
+              product={lead.slug}
+            >
+              {lead.title}
+            </StoneShopLink>
+            ,{" "}
             <Money prices={lead.prices} />.
           </p>
         </section>
 
-        <section className="stone-page-section">
+        <section id="stone-bracelets" className="stone-page-section">
           <div className="stone-page-heading">
             <h2>
               Our {lower} bracelet{products.length > 1 ? "s" : ""}
@@ -294,6 +310,16 @@ export default async function StoneMeaningPage({ params }: Props) {
       </div>
 
       <FaqSection items={faqs} title={`${name}, answered.`} />
+
+      <StoneShopBar
+        stone={stone.id}
+        slug={lead.slug}
+        name={shortName}
+        image={lead.images[0]}
+        prices={lead.prices}
+        heroId="stone-hero-actions"
+        gridId="stone-bracelets"
+      />
     </main>
   );
 }
