@@ -32,6 +32,12 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-11-23] — Worldwide Shipping: Scrolling Line, Page, FAQ, SEO
+
+- **Owner decision, 2026-11-23**: ship worldwide on request; minimum 3 bracelets, shown clearly; announce with a short scrolling line above the menu. No delivery times.
+- **What**: `lib/commerce/shipping.ts` (path, minimum, guide prices from `../Strategy/2026-11-23-global-shipping-quotes.md`, WhatsApp quote link, FAQs). `components/layout/AnnouncementBar.tsx`: charcoal 34 px line above the header, scrolling ("Now shipping worldwide · Orders of 3 bracelets or more · Ask for a shipping quote on WhatsApp · Handmade in Kenya"), pauses on hover, still for reduced motion, the repeat hidden from screen readers, links to the page, GA4 `announcement_click`; the home header (absolute over the hero) sits below it. New `/worldwide-shipping` (how it works, couriers and guide costs in KES, duties, exchanges from abroad, FAQ with FAQPage JSON-LD, breadcrumb, canonical); in the sitemap, footer and `llms.txt`. Shopping FAQ gains "Do you ship outside Kenya?". Store JSON-LD `areaServed` now Kenya + "Worldwide" (no shipping rates given to Google).
+- **Checked**: tsc, tests, production build; local desktop and 375 px: line scrolls, home header below it, page metadata/canonical/FAQPage present, no sideways scroll, stone page Shop bar unaffected.
+
 ### [2026-11-21] — Stone Pages Lead to the Bracelets (Slim Cookie Line, Shop Bar, Cards First)
 
 - **Why**: Ahrefs (23 Oct–21 Nov) showed 94% of /stone-meanings visitors and 88% of /stone-meanings/tigers-eye visitors leaving from that page; the phone cookie notice (153 px) covered the hero Shop button, and the first bracelet on /stone-meanings sat 2.1 screens down behind a feelings text list. Notes: `../Website-data/seo/2026-11-21-stone-pages-to-bracelets.md`.

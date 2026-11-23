@@ -1,3 +1,8 @@
+import {
+  WORLDWIDE_MIN_BRACELETS,
+  WORLDWIDE_SHIPPING_PATH,
+} from "@/lib/commerce/shipping";
+
 export type FaqItem = {
   question: string;
   answer: string;
@@ -21,6 +26,11 @@ export const shoppingFaqs: FaqItem[] = [
     question: "How much is delivery in Kenya?",
     answer:
       "Doorstep delivery within Nairobi costs the same as an Uber or Bolt ride to your location. Outside Nairobi, include your location when you order and we confirm the delivery cost with you on WhatsApp. You can also collect your order from BWA for free.",
+  },
+  {
+    question: "Do you ship outside Kenya?",
+    answer: `Yes, worldwide, for orders of ${WORLDWIDE_MIN_BRACELETS} bracelets or more. Message us on WhatsApp with the bracelets you'd like and your country, and we quote the shipping (Posta EMS or DHL Express) before you pay. Import duties may apply in your country.`,
+    link: { href: WORLDWIDE_SHIPPING_PATH, label: "How worldwide shipping works" },
   },
   {
     question: "Which size should I choose?",

@@ -44,6 +44,7 @@ export async function GET() {
     .join(" and ")}. Directions: ${SITE_URL}/stockists
 - Not sure which bracelet? The Find Your Bracelet quiz recommends one: ${SITE_URL}/find-your-bracelet
 - Design your own bracelet (stones, pattern, spacers, letters or a charm, bead size), sent to us on WhatsApp: ${SITE_URL}/design-your-own
+- Worldwide shipping, on request: orders of 3 bracelets or more, shipping quoted per order on WhatsApp by Posta EMS or DHL Express; import duties may apply: ${SITE_URL}/worldwide-shipping
 - No refunds; if the size or fit isn't right, exchanges for another piece within 7 days of delivery, delivery paid by the customer: ${SITE_URL}/returns
 
 ## Collections
@@ -72,6 +73,7 @@ ${getAllPosts()
 
 ## Policies
 
+- [Worldwide shipping](${SITE_URL}/worldwide-shipping)
 - [Exchange policy](${SITE_URL}/returns)
 - [Terms](${SITE_URL}/terms)
 

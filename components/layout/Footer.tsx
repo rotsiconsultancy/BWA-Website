@@ -58,6 +58,7 @@ export default function Footer() {
               <Link href="/our-story">Our Story</Link>
               <Link href="/corporate-gifts">Corporate gifts</Link>
               <Link href="/#contact">Order help</Link>
+              <Link href="/worldwide-shipping">Worldwide shipping</Link>
               <Link href="/returns">Exchange Policy</Link>
               <Link href="/terms">Terms &amp; Conditions</Link>
               <Link href="/admin/login">BWA team login</Link>

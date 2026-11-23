@@ -1,4 +1,5 @@
 import "./globals.css";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NewsletterPopup from "@/components/marketing/NewsletterPopup";
@@ -35,7 +36,9 @@ const organizationJsonLd = {
   logo: `${SITE_URL}/brand/bwa-emblem.svg`,
   description:
     "Handmade bracelets from Kenya, made from natural stones and other materials and designed around personal style and intention.",
-  areaServed: { "@type": "Country", name: "Kenya" },
+  // Kenya for delivery; worldwide shipping on request (3+ bracelets, quoted
+  // per order, /worldwide-shipping), so no fixed shipping rates are given.
+  areaServed: [{ "@type": "Country", name: "Kenya" }, "Worldwide"],
   sameAs: [
     "https://instagram.com/beadsworldafrica",
     "https://facebook.com/beadsworldafrica",
@@ -166,6 +169,7 @@ export default function RootLayout({
         />
         <CurrencyProvider>
           <CartProvider>
+            <AnnouncementBar />
             <Header />
             {children}
             <Footer />
