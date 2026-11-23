@@ -8453,7 +8453,7 @@ body {
   }
 }
 
-/* 2026-11-23: worldwide shipping announcement (scrolling line above the menu) */
+/* 2026-11-23: worldwide shipping announcement (still line above the menu) */
 :root {
   --announce-h: 34px;
 }
@@ -8462,55 +8462,29 @@ body {
   z-index: 210;
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: var(--announce-h);
-  overflow: hidden;
+  padding: 0 12px;
   background: var(--charcoal);
   color: var(--ivory);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   text-decoration: none;
 }
-.announce-track {
-  display: flex;
-  width: max-content;
-  animation: announce-scroll 38s linear infinite;
+.announce-more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.announce-bar:hover .announce-track,
-.announce-bar:focus-visible .announce-track {
-  animation-play-state: paused;
+.announce-bar:hover .announce-more,
+.announce-bar:focus-visible .announce-more {
+  opacity: 0.8;
 }
-.announce-track-copy {
-  display: flex;
-  flex-shrink: 0;
-}
-.announce-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-}
-.announce-item b {
-  color: var(--gold, #c9a45c);
-  font-size: 9px;
-}
-@keyframes announce-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .announce-track {
-    animation: none;
-    margin-inline: auto;
-  }
-  .announce-track-copy[aria-hidden="true"] {
-    display: none;
+@media (max-width: 360px) {
+  .announce-bar {
+    font-size: 11px;
   }
 }
 /* The home header floats over the hero; keep it below the line. */
