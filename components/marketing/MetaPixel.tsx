@@ -19,7 +19,7 @@ import {
 const pixelId =
   process.env.NEXT_PUBLIC_META_PIXEL_ID || "2315602975933818";
 
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zmf0t8sqpb";
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zmeupykvkv";
 
 export default function MetaPixel() {
   const pathname = usePathname();
