@@ -48,6 +48,7 @@ export default function Footer() {
               <Link href="/find-your-bracelet">Find your bracelet</Link>
               <Link href="/design-your-own">Design your own</Link>
               <Link href="/stone-meanings">Stone meanings</Link>
+              <Link href="/stone-bracelet-prices-kenya">Price list</Link>
               <Link href="/stockists">Where to buy</Link>
             </div>
           </div>

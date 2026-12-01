@@ -317,6 +317,24 @@ export default function CorporateGiftsPage() {
           </figure>
         </div>
       </section>
+      <section className="container seo-hub-related">
+        <p className="eyebrow">Corporate gifting guides</p>
+        <div>
+          <Link href="/journal/corporate-gift-ideas-kenya">
+            Corporate gift ideas that people actually use
+          </Link>
+          <Link href="/journal/client-appreciation-gifts-kenya">
+            Client appreciation gifts
+          </Link>
+          <Link href="/journal/year-end-staff-gifts-kenya">
+            Year-end staff gifts
+          </Link>
+          <Link href="/journal/new-hire-welcome-kit-ideas-kenya">
+            Welcome kits for new hires
+          </Link>
+          <Link href="/stone-bracelet-prices-kenya">Stone bracelet prices</Link>
+        </div>
+      </section>
     </main>
   );
 }

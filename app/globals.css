@@ -8595,3 +8595,9 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.price-list-container {
+  max-width: 64rem;
+}
+.price-list-page .gift-table a {
+  color: var(--color-forest);
+}

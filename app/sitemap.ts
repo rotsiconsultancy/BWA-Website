@@ -3,6 +3,7 @@ import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { MENS_PAGE_PATH } from "@/lib/commerce/mens-stone-bracelets";
 import { giftOccasions, giftPath } from "@/lib/commerce/gifts";
+import { PRICE_LIST_PATH } from "@/lib/commerce/price-list";
 import { getAllPosts } from "@/lib/journal/posts";
 import {
   findStoneProducts,
@@ -93,6 +94,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
         priority: 0.75,
       })),
+    {
+      url: `${baseUrl}${PRICE_LIST_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     ...giftOccasions.map((occasion) => ({
       url: `${baseUrl}${giftPath(occasion.slug)}`,
       lastModified: new Date(`${occasion.updated}T00:00:00+03:00`),

@@ -39,9 +39,9 @@ Pink opal is a soft, milky pink stone from Peru. It has no old legend that we co
 
 {{product: bogoria-blush-pink-opal-stone-bracelet}}
 
-## Red jasper, the knot of Isis
+## Red jasper, the stone of the heart and the knot of Isis
 
-In ancient Egypt, a knot-shaped amulet of blood-red stone, the *tyet* or knot of Isis, was placed at the throat of the dead for the goddess's protection. Today red jasper is called a stone of stamina and grounding. **Tsavo Clay** is brick red, the colour of Tsavo's earth.
+In ancient Egypt, a knot-shaped amulet of blood-red stone, the *tyet* or knot of Isis, was placed at the throat of the dead for the goddess's protection. Today red jasper is often called a stone of the heart, and of stamina and grounding. **Tsavo Clay** is brick red, the colour of Tsavo's earth.
 
 {{product: tsavo-clay-red-jasper-stone-bracelet}}
 
