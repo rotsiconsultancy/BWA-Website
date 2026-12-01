@@ -235,7 +235,7 @@ function Bead({ stone, ready }: { stone: DesignStone; ready: boolean }) {
   return src ? (
     // Tiny WebP bead photos (or canvas data URLs): next/image adds nothing here.
     // eslint-disable-next-line @next/next/no-img-element
-    <img className="dyo-bead" src={src} alt="" width={56} height={56} loading="lazy" decoding="async" />
+    <img className="dyo-bead" src={src} alt={`${stone.stone} bead`} width={56} height={56} loading="lazy" decoding="async" />
   ) : (
     <span className="dyo-bead" style={{ background: stone.colour ?? "#8a8279" }} />
   );

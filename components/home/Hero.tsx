@@ -56,7 +56,11 @@ export default function Hero() {
         <Image
           key={slide.url}
           src={slide.url}
-          alt=""
+          alt={
+            slide.url.includes("woman")
+              ? "Woman wearing a Beads World Africa natural stone bracelet outdoors"
+              : "Man wearing a Beads World Africa natural stone bracelet outdoors"
+          }
           fill
           sizes="100vw"
           preload={idx === 0}

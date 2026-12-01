@@ -73,7 +73,7 @@ function Bead({ stone, sizes }: { stone?: DesignStone; sizes: string }) {
       {stone?.beads[0] && (
         <StoreImage
           src={stone.beads[0]}
-          alt=""
+          alt={`${stone.stone} bead`}
           sizes={sizes}
           width={256}
           height={256}

@@ -61,7 +61,7 @@ export default function StoneShopBar({
       data-shown={shown ? "true" : "false"}
       aria-hidden={!shown}
     >
-      <StoreImage src={image} alt="" sizes="44px" width={88} height={88} />
+      <StoreImage src={image} alt={name} sizes="44px" width={88} height={88} />
       <span className="stone-shop-bar-copy">
         <strong>{name}</strong>
         <small>
