@@ -26,6 +26,8 @@ export type CommerceProduct = ProductTaxonomy & {
   descriptor: string;
   /** Search-engine title from the catalogue; the page builds one when empty. */
   seoTitle?: string | null;
+  /** Google/Bing snippet; falls back to the descriptor. */
+  seoDescription?: string | null;
   prices: import("@/lib/commerce/money").Prices;
   category: string;
   collection: string;

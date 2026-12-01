@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title =
     product.seoTitle || `${product.title} — ${product.subtitle} | ${SITE_NAME}`;
   const description =
+    product.seoDescription ||
     product.descriptor ||
     product.story ||
     `Shop ${product.title}, a ${product.subtitle.toLowerCase()} natural stone bracelet by Beads World Africa.`;

@@ -32,6 +32,11 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-01] — Product Snippets From `seo_description`; Tiger Eye Titles; Quiz Title
+
+- **Why**: Search Console (3 months to 2026-11-29): "tiger eye bracelet" at position ~3.7 with 128 impressions and 1 click; Simba Gold 77 impressions at 4.4, 0 clicks. "bracelet quiz" 47 impressions at 24. Notes: `../Website-data/seo/2026-12-01-search-console-notes.md`.
+- **What**: product pages' meta description now uses `seo_description` (falls back to `descriptor`, which stays the on-page text); all 54 active products' `seo_description` checked 25–160 first. Supabase (owner OK): Simba Gold and Mara Dusk `seo_title` / `seo_description` rewritten around the searched words "tiger eye bracelet" with KES 1,500 and "gift bag included" (`../Website-data/tiger-eye-snippets-2026-12-01/apply.mjs`, `live-before.json` to revert). If their price changes, update these titles. `/find-your-bracelet` title now starts "Bracelet Quiz".
+
 ### [2026-12-01] — Find Your Bracelet Recommends KES 1,500 Stone Bracelets First
 
 - **Why**: the quiz's top match for dark/confident answers was Midnight Forge (glossy black + hematite, KES 300), not a stone bracelet. Owner: stone bracelets at KES 1,500 first, the others second.

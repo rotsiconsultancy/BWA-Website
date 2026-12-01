@@ -8,7 +8,7 @@ import { absoluteUrl, buildOgImages, SITE_NAME } from "@/lib/commerce/seo";
 
 export const dynamic = "force-dynamic";
 
-const title = "Find Your Bracelet — Quiz & Recommendation | Beads World Africa";
+const title = "Bracelet Quiz: Find Your Stone Bracelet | Beads World Africa";
 const description =
   "Answer 4 quick questions to find the natural stone bracelet that matches your energy, intention, style and fit. Handmade in Kenya.";
 const canonicalUrl = absoluteUrl("/find-your-bracelet");
