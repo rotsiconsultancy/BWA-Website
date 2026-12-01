@@ -60,6 +60,8 @@ export default function Footer() {
               <Link href="/gifts/fathers-day">Father&apos;s Day gifts</Link>
               <Link href="/gifts/eid">Eid gifts</Link>
               <Link href="/gifts/evil-eye-bracelet">Evil eye bracelets</Link>
+              <Link href="/gifts/wedding">Wedding gifts</Link>
+              <Link href="/gifts/graduation">Graduation gifts</Link>
               <Link href="/journal/christmas-gift-guide-a-stone-for-everyone">
                 Christmas gift guide
               </Link>

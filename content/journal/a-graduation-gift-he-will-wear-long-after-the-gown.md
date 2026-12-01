@@ -86,3 +86,5 @@ Give him something that feels grounded, something to keep him steady wherever he
 Years from now, someone will pull out the graduation photos. There he is, squinting in the sun, the cap still crooked, everyone squeezed in around him.
 
 And on his wrist, if you look closely, is the bracelet you gave him that morning. Still there in every photo that came after.
+
+Buying for her, or still choosing? See every pick on our [graduation gift guide](/gifts/graduation).

@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-02] — Wedding and Graduation Gift Pages
+
+- `/gifts/wedding` and `/gifts/graduation` added to `giftOccasions` (always-on, no year): six picks each, real photos (27 Oct shoot, 27 Nov orders), sections linking the groomsmen, bridesmaid, couples, promotion and diaspora guides. Footer Gifts column now: Valentine's, Father's Day, Eid, Evil eye, Wedding, Graduation, Christmas guide, Corporate. The graduation Journal guide now links to the graduation page.
+
 ### [2026-12-02] — Eleven Always-On Gift Guides
 
 - Journal (Gift guides): `birthday-gift-for-him-kenya`, `birthday-gift-for-her-kenya`, `anniversary-gifts-kenya`, `promotion-gift-kenya`, `farewell-gift-colleague-kenya`, `groomsmen-gifts-kenya`, `bridesmaid-gifts-kenya`, `gift-for-teacher-mentor-kenya`, `send-gift-to-kenya`, `gift-for-man-who-has-everything`, `thinking-of-you-gift-kenya` (no healing claims, says so). Covers reuse real photos already on the site. Owner facts used: card message is a paid extra; "we will find a way" for payments from abroad.

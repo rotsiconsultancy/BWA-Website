@@ -498,6 +498,248 @@ export const giftOccasions: GiftOccasion[] = [
     updated: "2026-12-01",
   },
   {
+    slug: "wedding",
+    name: "Wedding",
+    label: "Wedding gifts",
+    title: "Wedding Gifts in Kenya: Groomsmen, Bridesmaids and Couples",
+    description:
+      "Wedding gifts in Kenya: matching stone bracelets for groomsmen and bridesmaids, a pair for the couple. Handmade, made to each wrist, quoted on WhatsApp.",
+    heading: "Matched on the day. Worn long after.",
+    answer:
+      "Wedding gifts that outlast the reception: matching natural stone bracelets for the groomsmen and bridesmaids, or a pair for the couple, handmade in Kenya and made to each wrist.",
+    intro: [
+      "The suits are matched, the dresses are matched, the colours are chosen down to the napkins. The bracelets can be too.",
+      "Choose one stone for the whole party so every wrist matches in the photos, or a pair for the couple to wear from the day on. Tell us the numbers, stones, sizes and date on WhatsApp and we quote the set.",
+    ],
+    hero: {
+      src: "/gifts/wedding/hero.webp",
+      alt: "Two clasped hands, each wearing a black and white bead bracelet, against a red wall",
+    },
+    picks: [
+      {
+        productSlug: "chyulu-black-lava-stone-bracelet",
+        bestFor: "Groomsmen in black or charcoal",
+        tradition: "Black lava: traditionally associated with grounding.",
+      },
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "Groomsmen in navy",
+        tradition: "Tiger's eye: golden, with a band of light that moves.",
+      },
+      {
+        productSlug: "bogoria-blush-pink-opal-stone-bracelet",
+        bestFor: "Bridesmaids in blush or pink",
+        tradition: "Pink opal: today called a gentle stone.",
+      },
+      {
+        productSlug: "rose-murram-rhodonite-stone-bracelet",
+        bestFor: "Bridesmaids in dusty rose; the bride",
+        tradition: "Rhodonite: the rose stone, today called a stone of love.",
+      },
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "A royal-blue wedding party",
+        tradition: "Lapis lazuli: the royal blue of ancient Egypt.",
+      },
+      {
+        productSlug: "mau-evergreen-moss-agate-stone-bracelet",
+        bestFor: "Emerald or sage colours",
+        tradition: "Moss agate: today called a stone of growth.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "The groom's side",
+        title: "Groomsmen gifts.",
+        body: "One stone for every man, matched to the suits, and something extra for the groom.",
+        link: { href: "/journal/groomsmen-gifts-kenya", label: "Groomsmen gifts" },
+      },
+      {
+        eyebrow: "The bride's side",
+        title: "Bridesmaid gifts.",
+        body: "A stone matched to the dresses, with the maid of honour's initial added.",
+        link: { href: "/journal/bridesmaid-gifts-kenya", label: "Bridesmaid gifts" },
+      },
+      {
+        eyebrow: "For the couple",
+        title: "A pair for two.",
+        body: "The same stone on both wrists, or two that belong together, with your initials in letter beads.",
+        link: {
+          href: "/journal/matching-couple-bracelets-kenya",
+          label: "Matching couple bracelets",
+        },
+      },
+      {
+        eyebrow: "A guest's gift",
+        title: "For the couple from you.",
+        body: "Instead of another kitchen appliance: a matching pair they wear every day after.",
+        link: { href: "/journal/anniversary-gifts-kenya", label: "Anniversary gifts" },
+      },
+      {
+        eyebrow: "Make it yours",
+        title: "Initials on every bracelet.",
+        body: "Design the set with letter beads and send it to us on WhatsApp. We confirm the price and making time there.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/wedding/two-wrists.webp",
+        alt: "Two wrists side by side, each wearing a bead bracelet",
+        caption: "One for each wrist, each made to fit.",
+      },
+      {
+        src: "/gifts/wedding/gift-bag.webp",
+        alt: "Two bracelets in a BWA gift bag with a card",
+        caption: "Every bracelet: a gift bag and a card.",
+      },
+    ],
+    guides: [
+      "groomsmen-gifts-kenya",
+      "bridesmaid-gifts-kenya",
+      "matching-couple-bracelets-kenya",
+      "anniversary-gifts-kenya",
+    ],
+    faqs: [
+      {
+        question: "Can you make matching bracelets for a whole wedding party?",
+        answer:
+          "Yes. Tell us how many people, the stone, each wrist size and the wedding date on WhatsApp, and we quote the set and confirm timing.",
+      },
+      {
+        question: "How early should we order for a wedding?",
+        answer:
+          "As early as you can, especially for a large party. Message us with your date and we confirm what we can make in time.",
+      },
+      {
+        question: "Can each bracelet have a name or initial?",
+        answer:
+          "Yes. Add letter beads on our Design Your Own page and send the design to us on WhatsApp. We confirm the price there.",
+      },
+      {
+        question: "Can you add a personal message to each one?",
+        answer:
+          "Every bracelet comes in a gift bag with a card, and we can add your own message for a small extra fee.",
+      },
+    ],
+    updated: "2026-12-02",
+  },
+  {
+    slug: "graduation",
+    name: "Graduation",
+    label: "Graduation gifts",
+    title: "Graduation Gifts in Kenya: Stone Bracelets for the Graduate",
+    description:
+      "Graduation gifts in Kenya for him and her: a handmade natural stone bracelet worn long after the gown is returned. From KES 1,200, in a gift bag with a card.",
+    heading: "Worn long after the gown is returned.",
+    answer:
+      "A graduation gift they keep: a handmade natural stone bracelet, from KES 1,200, worn to the first interview, the first job and every day after. Made to the wrist, in a gift bag with a card.",
+    intro: [
+      "The gown goes back. The photos go on the wall. The flowers last a week. A bracelet goes to the first interview, the first day at work, the first pay cheque.",
+      "Many Kenyan universities and colleges hold graduations mid-year and again towards the end of the year. Here are the bracelets to give, for him and for her.",
+    ],
+    hero: {
+      src: "/gifts/graduation/hero.webp",
+      alt: "Two hands passing bead bracelets above a sunlit courtyard",
+    },
+    picks: [
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "Him, heading into the first job",
+        tradition: "Tiger's eye: today said to be a stone of courage and focus.",
+      },
+      {
+        productSlug: "taita-spark-bloodstone-bracelet",
+        bestFor: "The one who worked hardest for it",
+        tradition: "Bloodstone: carried into the First World War; a stone of courage.",
+      },
+      {
+        productSlug: "chyulu-black-lava-stone-bracelet",
+        bestFor: "Anyone, any outfit",
+        tradition: "Black lava: traditionally associated with grounding.",
+      },
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "Her or him, the one who stands out",
+        tradition: "Lapis lazuli: the royal blue of ancient Egypt.",
+      },
+      {
+        productSlug: "malindi-sunset-carnelian-agate-stone-bracelet",
+        bestFor: "Her, the bright one",
+        tradition: "Carnelian agate: banded orange and white.",
+      },
+      {
+        productSlug: "bogoria-blush-pink-opal-stone-bracelet",
+        bestFor: "Her, soft and understated",
+        tradition: "Pink opal: today called a gentle stone.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For him",
+        title: "A gift he will wear after the gown.",
+        body: "Why a bracelet outlasts the gown, and how to choose one for him.",
+        link: {
+          href: "/journal/a-graduation-gift-he-will-wear-long-after-the-gown",
+          label: "A graduation gift he will wear",
+        },
+      },
+      {
+        eyebrow: "For the first job",
+        title: "Into the new role.",
+        body: "The stone people wear against the envious look, for the graduate whose good news draws a few looks.",
+        link: { href: "/journal/promotion-gift-kenya", label: "Promotion and new-job gifts" },
+      },
+      {
+        eyebrow: "From family abroad",
+        title: "Can't make the ceremony?",
+        body: "Order from anywhere for delivery in Kenya, with your message on the card.",
+        link: { href: "/journal/send-gift-to-kenya", label: "Sending a gift to Kenya" },
+      },
+      {
+        eyebrow: "Make it theirs",
+        title: "Their initials on it.",
+        body: "Add letter beads on our design page and send the design to us on WhatsApp.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/graduation/pair.webp",
+        alt: "A tiger's eye bracelet beside a lapis lazuli bracelet",
+        caption: "Tiger's eye and lapis lazuli, packed for a client.",
+      },
+      {
+        src: "/gifts/graduation/gift-bag.webp",
+        alt: "A BWA card on a gift bag beside two bracelets",
+        caption: "Every order: a gift bag and a card.",
+      },
+    ],
+    guides: [
+      "a-graduation-gift-he-will-wear-long-after-the-gown",
+      "promotion-gift-kenya",
+      "send-gift-to-kenya",
+    ],
+    faqs: [
+      {
+        question: "What is a good graduation gift in Kenya?",
+        answer:
+          "Something they keep using after the day. A natural stone bracelet goes to interviews and the first job. Black lava starts at KES 1,200; most stone bracelets are KES 1,500.",
+      },
+      {
+        question: "Can I add a message for the graduate?",
+        answer:
+          "Yes. Every order comes with a card, and we can add your own message for a small extra fee.",
+      },
+      {
+        question: "Can I order before the ceremony date?",
+        answer:
+          "Yes. Order a few days ahead and tell us the date on WhatsApp; we confirm delivery timing with you there.",
+      },
+    ],
+    updated: "2026-12-02",
+  },
+  {
     slug: "evil-eye-bracelet",
     name: "Evil eye",
     label: "Evil eye bracelets",
