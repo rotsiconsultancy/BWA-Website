@@ -229,6 +229,147 @@ export const giftOccasions: GiftOccasion[] = [
     updated: "2026-12-01",
   },
   {
+    slug: "fathers-day",
+    year: 2027,
+    name: "Father's Day",
+    title: "Father's Day Gifts in Kenya: Stone Bracelets for Dad",
+    description:
+      "Father's Day gifts from Kenya for the dad who says he needs nothing: handmade natural stone bracelets from KES 1,200 that go with his watch, in a gift bag.",
+    heading: "For the dad who says he needs nothing.",
+    answer:
+      "A Father's Day gift he will actually wear: a handmade natural stone bracelet, from KES 1,200, that goes with his watch, made to his wrist and delivered in a gift bag with a card.",
+    intro: [
+      "He has said \"I don't need anything\" every June since you were six. He is right: he doesn't need anything. But he will wear this.",
+      "Father's Day 2027 is Sunday 20 June. Every bracelet here is handmade in Kenya from natural stone, sits easily beside a watch, and carries a story he can tell his friends.",
+    ],
+    hero: {
+      src: "/gifts/fathers-day/hero.webp",
+      alt: "A man's wrist with a black lava and green stone bracelet beside a laptop keyboard",
+    },
+    picks: [
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "The dad in a suit and a watch",
+        tradition: "Tiger's eye: today said to be a stone of courage and focus.",
+      },
+      {
+        productSlug: "chyulu-black-lava-stone-bracelet",
+        bestFor: "The dad who keeps it simple",
+        tradition: "Black lava: traditionally associated with grounding.",
+      },
+      {
+        productSlug: "taita-spark-bloodstone-bracelet",
+        bestFor: "The dad who likes a story",
+        tradition: "Bloodstone: carried into the First World War; called a stone of courage.",
+      },
+      {
+        productSlug: "chuma-link-hematite-stone-bracelet",
+        bestFor: "The dad who likes steel and grey",
+        tradition: "Hematite: metallic and heavy in the hand.",
+      },
+      {
+        productSlug: "mvua-slate-picasso-jasper-stone-bracelet",
+        bestFor: "The dad in grey and navy",
+        tradition: "Picasso jasper: grey and cream, like brushstrokes.",
+      },
+      {
+        productSlug: "samburu-map-picture-jasper-stone-bracelet",
+        bestFor: "The dad who loves the outdoors",
+        tradition: "Picture jasper: every bead holds a landscape.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For the dad who wants nothing",
+        title: "He will wear this.",
+        body: "By kind of dad: the suit, the farmer, the golfer, the retired one.",
+        link: {
+          href: "/journal/fathers-day-gifts-dad-wants-nothing-kenya",
+          label: "Father's Day gifts for the dad who wants nothing",
+        },
+      },
+      {
+        eyebrow: "Father and son",
+        title: "The same stone, two wrists.",
+        body: "Matching bracelets for a father and son, or a first bracelet for a teenage boy.",
+        link: {
+          href: "/journal/matching-dad-and-son-bracelets-kenya",
+          label: "Matching dad and son bracelets",
+        },
+      },
+      {
+        eyebrow: "His first Father's Day",
+        title: "For a new dad.",
+        body: "A bracelet for his first Father's Day, from his partner or from the baby.",
+        link: {
+          href: "/journal/gifts-for-new-dad-kenya",
+          label: "Gifts for a new dad",
+        },
+      },
+      {
+        eyebrow: "With his watch",
+        title: "How to wear it.",
+        body: "On the other wrist, or beside a slim watch. Our guide shows how.",
+        link: {
+          href: "/journal/how-to-wear-a-bracelet-with-a-watch",
+          label: "How to wear a bracelet with a watch",
+        },
+      },
+      {
+        eyebrow: "Dad abroad?",
+        title: "Send it overseas.",
+        body: "We ship worldwide on request, for orders of three bracelets or more.",
+        link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/fathers-day/stack.webp",
+        alt: "A bloodstone, a mahogany obsidian and a black lava bracelet laid together",
+        caption: "Bloodstone, mahogany obsidian and lava: a stack for Dad.",
+      },
+      {
+        src: "/gifts/fathers-day/pair.webp",
+        alt: "A tiger's eye bracelet beside a lapis lazuli bracelet",
+        caption: "Tiger's eye and lapis lazuli, packed for a client.",
+      },
+    ],
+    guides: [
+      "fathers-day-gifts-dad-wants-nothing-kenya",
+      "matching-dad-and-son-bracelets-kenya",
+      "gifts-for-new-dad-kenya",
+      "what-to-get-him-when-he-says-he-wants-nothing",
+      "how-to-wear-a-bracelet-with-a-watch",
+    ],
+    faqs: [
+      {
+        question: "When is Father's Day 2027 in Kenya?",
+        answer: "Father's Day 2027 is on Sunday 20 June.",
+      },
+      {
+        question: "What is a good Father's Day gift in Kenya?",
+        answer:
+          "Something he will wear every day. A natural stone bracelet goes with a watch, a suit and weekend clothes. Black lava starts at KES 1,200; most stone bracelets are KES 1,500.",
+      },
+      {
+        question: "Will Dad actually wear a bracelet?",
+        answer:
+          "Most men who wear a watch already like something on the wrist. A single dark or earthy stone, like black lava or tiger's eye, sits quietly beside it.",
+      },
+      {
+        question: "How do I get his wrist size?",
+        answer:
+          "Measure his watch strap, or loop a piece of string around his wrist. Not sure? Send us your best guess on WhatsApp and we will help.",
+      },
+      {
+        question: "Can I add a message from the family?",
+        answer:
+          "Yes, for a small extra fee. Send us your message on WhatsApp when you order and we confirm the price there.",
+      },
+    ],
+    updated: "2026-12-01",
+  },
+  {
     slug: "eid",
     year: 2027,
     name: "Eid",

@@ -353,6 +353,18 @@ export default function CorporateGiftsPage() {
           <Link href="/journal/ramadan-eid-corporate-gifts-kenya">
             Ramadan and Eid gifts for clients and staff
           </Link>
+          <Link href="/journal/long-service-retirement-gifts-kenya">
+            Long-service and retirement gifts
+          </Link>
+          <Link href="/journal/branded-corporate-gifts-logo-on-card-kenya">
+            Branded gifts without a logo on the gift
+          </Link>
+          <Link href="/journal/corporate-gift-etiquette-kenya">
+            Corporate gift etiquette in Kenya
+          </Link>
+          <Link href="/journal/handmade-in-kenya-corporate-gifts">
+            Handmade in Kenya corporate gifts
+          </Link>
           <Link href="/stone-bracelet-prices-kenya">Stone bracelet prices</Link>
         </div>
       </section>

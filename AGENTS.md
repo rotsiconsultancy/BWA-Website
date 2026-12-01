@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-01] — Father's Day Page and Guides; Corporate Guides C12–C15
+
+- `/gifts/fathers-day` (2027-06-20; six picks; footer Gifts column). Journal: `fathers-day-gifts-dad-wants-nothing-kenya`, `matching-dad-and-son-bracelets-kenya`, `gifts-for-new-dad-kenya` (smooth beads around babies), and corporate `long-service-retirement-gifts-kenya`, `branded-corporate-gifts-logo-on-card-kenya`, `corporate-gift-etiquette-kenya` (Bribery Act and IESBA linked; "general information, not legal advice"), `handmade-in-kenya-corporate-gifts` (Safaricom and KIPPRA linked), all linked from `/corporate-gifts`. Real photos only, cropped to hands where the red T-shirt print would show.
+
 ### [2026-12-01] — Product Snippets From `seo_description`; Tiger Eye Titles; Quiz Title
 
 - **Why**: Search Console (3 months to 2026-11-29): "tiger eye bracelet" at position ~3.7 with 128 impressions and 1 click; Simba Gold 77 impressions at 4.4, 0 clicks. "bracelet quiz" 47 impressions at 24. Notes: `../Website-data/seo/2026-12-01-search-console-notes.md`.

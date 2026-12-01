@@ -57,6 +57,7 @@ export default function Footer() {
             <h4>Gifts</h4>
             <div className="footer-links">
               <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
+              <Link href="/gifts/fathers-day">Father&apos;s Day gifts</Link>
               <Link href="/gifts/eid">Eid gifts</Link>
               <Link href="/gifts/evil-eye-bracelet">Evil eye bracelets</Link>
               <Link href="/journal/christmas-gift-guide-a-stone-for-everyone">
