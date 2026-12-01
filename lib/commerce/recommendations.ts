@@ -12,6 +12,22 @@ const matches = (product: CommerceProduct, token: string) => {
   return Array.isArray(values) && (values as string[]).includes(value);
 };
 
+/** Round natural stone bracelets priced from this amount lead the results. */
+export const PRIORITY_STONE_MIN_KES = 1500;
+
+const isStoneBracelet = (product: CommerceProduct) =>
+  / Stone( Chip)? Bracelet$/.test(product.title);
+
+/**
+ * 0: natural stone bracelets at KES 1,500 and up (the main range),
+ * 1: other stone bracelets (lava, chips),
+ * 2: everything else (glass, shell, mixed beads).
+ */
+export const recommendationTier = (product: CommerceProduct) => {
+  if (!isStoneBracelet(product)) return 2;
+  return product.prices.KES >= PRIORITY_STONE_MIN_KES ? 0 : 1;
+};
+
 export function recommendProducts(
   products: CommerceProduct[],
   answers: QuizAnswer[],
@@ -35,10 +51,11 @@ export function recommendProducts(
           ),
         0,
       );
-      return { product, score };
+      return { product, score, tier: recommendationTier(product) };
     })
     .sort(
       (a, b) =>
+        a.tier - b.tier ||
         b.score - a.score ||
         Number(b.product.featured) - Number(a.product.featured),
     );
