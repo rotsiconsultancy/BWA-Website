@@ -136,6 +136,24 @@ export const giftOccasions: GiftOccasion[] = [
         },
       },
       {
+        eyebrow: "What it means",
+        title: "Love stones.",
+        body: "Rhodonite, the rose stone. Bloodstone for the brave. Lapis, the royal blue. What each stone has meant to people, told as tradition.",
+        link: {
+          href: "/journal/valentines-stones-meanings",
+          label: "What each stone says",
+        },
+      },
+      {
+        eyebrow: "For your girls",
+        title: "Galentine's, the 13th.",
+        body: "Matching friendship bracelets from KES 300, or one stone for each friend.",
+        link: {
+          href: "/journal/gifts-for-best-friend-kenya",
+          label: "Gifts for your best friend",
+        },
+      },
+      {
         eyebrow: "Make it yours",
         title: "Their initials on it.",
         body: "Choose the stones, add letter beads or a charm, and send the design to us on WhatsApp. We confirm the price and making time there.",
@@ -145,7 +163,10 @@ export const giftOccasions: GiftOccasion[] = [
         eyebrow: "Far apart this year?",
         title: "Send it home, or abroad.",
         body: "Order online for delivery in Kenya from anywhere. Sending abroad? We ship worldwide on request, for orders of three bracelets or more.",
-        link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+        link: {
+          href: "/journal/long-distance-valentines-gift-kenya",
+          label: "A long-distance Valentine's gift",
+        },
       },
     ],
     photos: [
@@ -164,6 +185,9 @@ export const giftOccasions: GiftOccasion[] = [
       "valentines-gifts-for-him-kenya",
       "matching-couple-bracelets-kenya",
       "valentines-gifts-under-2000-kenya",
+      "valentines-stones-meanings",
+      "long-distance-valentines-gift-kenya",
+      "gifts-for-best-friend-kenya",
       "what-to-get-him-when-he-says-he-wants-nothing",
     ],
     faqs: [
