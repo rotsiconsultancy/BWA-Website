@@ -344,6 +344,15 @@ export default function CorporateGiftsPage() {
           <Link href="/journal/property-handover-gifts-kenya">
             Property handover gifts
           </Link>
+          <Link href="/journal/car-handover-gifts-kenya">
+            Car handover gifts
+          </Link>
+          <Link href="/journal/guest-farewell-gifts-hotels-safari-kenya">
+            Guest farewell gifts for hotels and lodges
+          </Link>
+          <Link href="/journal/ramadan-eid-corporate-gifts-kenya">
+            Ramadan and Eid gifts for clients and staff
+          </Link>
           <Link href="/stone-bracelet-prices-kenya">Stone bracelet prices</Link>
         </div>
       </section>

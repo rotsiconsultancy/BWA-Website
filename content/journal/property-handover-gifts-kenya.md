@@ -56,7 +56,7 @@ Moss agate was once hung on trees by European farmers for good crops, and is sti
 
 ## Car handovers too
 
-The same idea works for car dealers: a bracelet in the glovebox on handover day, with your card. Talk to us about it.
+The same idea works for car dealers: a bracelet in the glovebox on handover day, with your card. See [car handover gifts](/journal/car-handover-gifts-kenya).
 
 ## How it works
 

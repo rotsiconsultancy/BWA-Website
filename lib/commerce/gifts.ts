@@ -229,6 +229,134 @@ export const giftOccasions: GiftOccasion[] = [
     updated: "2026-12-01",
   },
   {
+    slug: "eid",
+    year: 2027,
+    name: "Eid",
+    title: "Eid Gifts in Kenya: Handmade Stone Bracelets",
+    description:
+      "Eid al-Fitr gifts from Kenya for family, friends and colleagues: handmade natural stone bracelets from KES 1,500, made to the wrist, in a gift bag with a card. Matching sets for the family too.",
+    heading: "An Eid gift they wear long after the celebrations.",
+    answer:
+      "An Eid gift that lasts past the day: a handmade natural stone bracelet, from KES 1,500, made to their wrist and delivered in a gift bag with a card.",
+    intro: [
+      "Eid al-Fitr closes a month of fasting with prayer, new clothes, family visits and gifts. In 2027 it is expected around 9 or 10 March, depending on the sighting of the moon.",
+      "Sweets are shared and finished; money is spent. A bracelet stays on the wrist through the year, a reminder of the family who gave it. Here are the bracelets people choose for Eid.",
+    ],
+    hero: {
+      src: "/gifts/eid/hero.webp",
+      alt: "One hand passing a bead bracelet to another against a warm red wall",
+    },
+    picks: [
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "Him or her, the one for new clothes",
+        tradition: "Lapis lazuli: the deep royal blue worn since ancient Egypt.",
+      },
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "Father, brother, husband",
+        tradition: "Tiger's eye: golden, with a band of light that moves.",
+      },
+      {
+        productSlug: "mau-evergreen-moss-agate-stone-bracelet",
+        bestFor: "Anyone who loves green",
+        tradition: "Moss agate: deep green, today called a stone of growth.",
+      },
+      {
+        productSlug: "kirinyaga-cloud-white-howlite-stone-bracelet",
+        bestFor: "Mother, sister, a quiet style",
+        tradition: "White howlite with fine grey veins: today called a calm stone.",
+      },
+      {
+        productSlug: "njorowa-ember-mahogany-obsidian-stone-bracelet",
+        bestFor: "The one who likes darker colours",
+        tradition: "Mahogany obsidian: volcanic glass in red-brown and black.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For the family",
+        title: "One for everyone.",
+        body: "A bracelet for each person, each in their own size, or matching bracelets for the whole family.",
+      },
+      {
+        eyebrow: "For the young ones",
+        title: "Small gifts from KES 300.",
+        body: "Natural stone chip bracelets start at KES 300, a gift beside the Eidi.",
+        link: {
+          href: "/stone-bracelet-prices-kenya",
+          label: "See every price",
+        },
+      },
+      {
+        eyebrow: "For clients and staff",
+        title: "Eid gifts for your company.",
+        body: "Your card in every box, a stone chosen for each person, quoted to fit your gift policy.",
+        link: {
+          href: "/journal/ramadan-eid-corporate-gifts-kenya",
+          label: "Ramadan and Eid corporate gifts",
+        },
+      },
+      {
+        eyebrow: "Make it yours",
+        title: "Their initials on it.",
+        body: "Choose the stones, add letter beads, and send the design to us on WhatsApp. We confirm the price and making time there.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+      {
+        eyebrow: "Family abroad?",
+        title: "Send it overseas.",
+        body: "We ship worldwide on request, for orders of three bracelets or more.",
+        link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/eid/gift-bag.webp",
+        alt: "A lapis lazuli and a tiger's eye bracelet in a BWA gift bag with a card",
+        caption: "Every order: a gift bag and a card.",
+      },
+      {
+        src: "/gifts/eid/pair.webp",
+        alt: "A lapis lazuli bracelet beside a tiger's eye bracelet",
+        caption: "Lapis lazuli and tiger's eye, a pair for two.",
+      },
+    ],
+    guides: [
+      "ramadan-eid-corporate-gifts-kenya",
+      "matching-couple-bracelets-kenya",
+      "long-distance-valentines-gift-kenya",
+    ],
+    faqs: [
+      {
+        question: "When is Eid al-Fitr in 2027?",
+        answer:
+          "Eid al-Fitr 2027 is expected around 9 or 10 March, depending on the sighting of the moon. Order early so the bracelet arrives in time.",
+      },
+      {
+        question: "What is a good Eid gift in Kenya?",
+        answer:
+          "A gift that is kept. A handmade natural stone bracelet is worn all year and comes ready to give, in a gift bag with a card.",
+      },
+      {
+        question: "Can I order bracelets for the whole family?",
+        answer:
+          "Yes. Add one bracelet per person to your bag, each in its own size. Every bracelet is made to the wrist.",
+      },
+      {
+        question: "Can I add my own message on the card?",
+        answer:
+          "Yes, for a small extra fee. Send us your message on WhatsApp when you order and we confirm the price there.",
+      },
+      {
+        question: "Do you deliver outside Nairobi?",
+        answer:
+          "Yes, across Kenya. We confirm the delivery cost with you on WhatsApp when you order.",
+      },
+    ],
+    updated: "2026-12-01",
+  },
+  {
     slug: "evil-eye-bracelet",
     name: "Evil eye",
     label: "Evil eye bracelets",
