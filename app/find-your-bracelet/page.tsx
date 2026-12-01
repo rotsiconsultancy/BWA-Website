@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const title = "Find Your Bracelet — Quiz & Recommendation | Beads World Africa";
 const description =
-  "Take the interactive Beads World Africa bracelet discovery quiz. Answer 4 quick questions to find the natural stone bracelet that matches your energy, intention, style, and fit.";
+  "Answer 4 quick questions to find the natural stone bracelet that matches your energy, intention, style and fit. Handmade in Kenya.";
 const canonicalUrl = absoluteUrl("/find-your-bracelet");
 const ogImages = buildOgImages(
   "/images/hero-find-your-vibe.webp",

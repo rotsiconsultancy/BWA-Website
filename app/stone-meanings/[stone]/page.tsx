@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = stoneMeaningPath(stone.id);
   const from = fromPriceKes(products);
   const title = `${name} Meaning: Beliefs, Style & Bracelets${from ? `, from ${from}` : ""} | ${SITE_NAME}`;
-  const description = `What ${stone.name.toLowerCase()} means: ${stone.headline} What people have believed about it, how to wear it, and our ${stone.name.toLowerCase()} bracelets, handmade in Kenya.`;
+  const description = `What ${stone.name.toLowerCase()} means: ${stone.headline} Its history, how to wear it, and our ${stone.name.toLowerCase()} bracelets from Kenya.`;
   const image = products[0].images[0];
 
   return {

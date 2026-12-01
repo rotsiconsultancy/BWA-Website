@@ -153,7 +153,7 @@ export default function Header() {
                   srcSet={`https://flagcdn.com/64x48/${flagCountry}.png 2x`}
                   width={16}
                   height={12}
-                  alt=""
+                  alt={`${flagCountry.toUpperCase()} flag`}
                   aria-hidden="true"
                   className="currency-pill__flag"
                 />
@@ -324,7 +324,7 @@ export default function Header() {
                   srcSet={`https://flagcdn.com/64x48/${flagCountry}.png 2x`}
                   width={16}
                   height={12}
-                  alt=""
+                  alt={`${flagCountry.toUpperCase()} flag`}
                   aria-hidden="true"
                   className="currency-pill__flag"
                 />

@@ -1,6 +1,7 @@
 ---
 title: "Corporate Gift Ideas in Kenya That People Actually Use"
 description: "Corporate gift ideas for Kenyan companies that won't end up in a drawer: handmade natural stone bracelets with your logo on the card, pouch and box, a stone chosen for each person. For clients, staff, new hires and events."
+seoDescription: "Corporate gift ideas in Kenya people actually use: handmade stone bracelets with your logo on the card and box, for clients, staff and events."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/corporate-gift-ideas-kenya/cover.webp

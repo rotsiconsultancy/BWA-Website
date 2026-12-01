@@ -38,11 +38,11 @@ export async function generateMetadata({
   if (!post) return {};
   return {
     title: `${post.title} | ${SITE_NAME}`,
-    description: post.description,
+    description: post.seoDescription,
     alternates: { canonical: `/journal/${post.slug}` },
     openGraph: {
       title: post.title,
-      description: post.description,
+      description: post.seoDescription,
       url: absoluteUrl(`/journal/${post.slug}`),
       siteName: SITE_NAME,
       type: "article",

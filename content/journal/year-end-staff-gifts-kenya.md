@@ -1,6 +1,7 @@
 ---
 title: "Year-End Staff Gifts That Aren't Another Mug"
 description: "Year-end gifts for your team in Kenya that people actually use: a handmade natural stone bracelet chosen for each person, with your card in every box. For HR teams and team leads."
+seoDescription: "Year-end staff gifts in Kenya that aren't another mug: a handmade stone bracelet chosen for each person, with your card in every box."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/year-end-staff-gifts-kenya/cover.webp

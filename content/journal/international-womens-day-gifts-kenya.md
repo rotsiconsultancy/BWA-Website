@@ -1,6 +1,7 @@
 ---
 title: "International Women's Day Gifts for Your Team in Kenya"
 description: "International Women's Day gifts for the women on your team in Kenya, 8 March: a handmade natural stone bracelet chosen for each person, with your card. For HR teams, women's networks and team leads."
+seoDescription: "International Women's Day gifts for your team in Kenya, 8 March: a handmade stone bracelet chosen for each woman, with your card."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/international-womens-day-gifts-kenya/cover.webp

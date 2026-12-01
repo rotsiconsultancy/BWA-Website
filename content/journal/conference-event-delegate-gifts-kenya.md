@@ -1,6 +1,7 @@
 ---
 title: "Conference and Event Delegate Gifts in Kenya"
 description: "Delegate, speaker and VIP gifts for conferences and events in Kenya: a handmade natural stone bracelet with your event message on the card. Small enough for any welcome bag, kept long after the event."
+seoDescription: "Conference and event gifts in Kenya for delegates, speakers and VIPs: a handmade stone bracelet with your event message on the card."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/conference-event-delegate-gifts-kenya/cover.webp

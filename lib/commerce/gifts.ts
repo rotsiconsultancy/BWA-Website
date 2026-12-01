@@ -57,7 +57,7 @@ export const giftOccasions: GiftOccasion[] = [
     name: "Valentine's Day",
     title: "Valentine's Gifts in Kenya: Stone Bracelets for Him and Her",
     description:
-      "Valentine's gifts from Kenya he and she will actually wear: handmade natural stone bracelets from KES 1,500, made to the wrist, in a gift bag with a card. Matching pairs too.",
+      "Valentine's gifts from Kenya they'll actually wear: handmade natural stone bracelets from KES 1,500, in a gift bag with a card. Matching pairs too.",
     heading: "Valentine's gifts they'll wear every day after the 14th.",
     answer:
       "A Valentine's gift that lasts past February: a handmade natural stone bracelet, from KES 1,500, made to their wrist and delivered in a gift bag with a card.",
@@ -234,7 +234,7 @@ export const giftOccasions: GiftOccasion[] = [
     name: "Eid",
     title: "Eid Gifts in Kenya: Handmade Stone Bracelets",
     description:
-      "Eid al-Fitr gifts from Kenya for family, friends and colleagues: handmade natural stone bracelets from KES 1,500, made to the wrist, in a gift bag with a card. Matching sets for the family too.",
+      "Eid al-Fitr gifts from Kenya for family, friends and colleagues: handmade natural stone bracelets from KES 1,500, in a gift bag with a card.",
     heading: "An Eid gift they wear long after the celebrations.",
     answer:
       "An Eid gift that lasts past the day: a handmade natural stone bracelet, from KES 1,500, made to their wrist and delivered in a gift bag with a card.",
@@ -362,7 +362,7 @@ export const giftOccasions: GiftOccasion[] = [
     label: "Evil eye bracelets",
     title: "Evil Eye Bracelets in Kenya: Tiger's Eye and the Old Belief",
     description:
-      "Evil eye bracelets from Kenya: natural tiger's eye, malachite and obsidian, the stones people have worn against the envious look. Handmade, from KES 1,500, in a gift bag with a card.",
+      "Evil eye bracelets from Kenya: natural tiger's eye, malachite and obsidian, the stones worn against the envious look. Handmade, from KES 1,500.",
     heading: "When things go well, not everyone claps.",
     answer:
       "For centuries people have answered the envious look with an eye of their own. Tiger's eye, with its moving band of light, is the stone many wear for it today. From KES 1,500, handmade in Kenya.",

@@ -26,7 +26,7 @@ import styles from "./corporate.module.css";
 const title =
   "Corporate Gifts in Kenya | Handmade Bracelets for Staff and Clients | Beads World Africa";
 const description =
-  "The Appreciation Collection: handmade Kenyan bracelets for staff appreciation, client thank-yous and events. Packs from KES 2,000. Tell us the occasion and we'll send a quote.";
+  "Corporate gifts from Kenya: handmade stone bracelets for staff, client thank-yous and events, with your logo on the card. Packs from KES 2,000.";
 const shareImage = {
   url: absoluteUrl("/images/our-story/share.jpg"),
   width: 1200,

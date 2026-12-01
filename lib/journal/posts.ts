@@ -8,6 +8,8 @@ export type JournalPost = {
   slug: string;
   title: string;
   description: string;
+  /** What Google and Bing show: 25–160 characters. Falls back to description. */
+  seoDescription: string;
   date: string;
   updated?: string;
   category: JournalCategory;
@@ -57,10 +59,22 @@ function readPost(file: string): JournalPost {
   const faq = Array.isArray(data.faq) ? data.faq : [];
   const words = body.split(/\s+/).filter(Boolean).length;
 
+  const description = requireText(file, data, "description");
+  const seoDescription =
+    typeof data.seoDescription === "string" && data.seoDescription.trim()
+      ? data.seoDescription.trim()
+      : description;
+  if (seoDescription.length < 25 || seoDescription.length > 160)
+    fail(
+      file,
+      `search description is ${seoDescription.length} characters; add a "seoDescription" of 25–160`,
+    );
+
   return {
     slug: file.replace(/\.md$/, ""),
     title: requireText(file, data, "title"),
-    description: requireText(file, data, "description"),
+    description,
+    seoDescription,
     date: dateText(file, data.date, "date"),
     updated: data.updated ? dateText(file, data.updated, "updated") : undefined,
     category: category as JournalCategory,

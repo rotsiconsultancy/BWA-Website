@@ -1,6 +1,7 @@
 ---
 title: "Bloodstone: The Soldier's Amulet"
 description: "The story of bloodstone, from Roman tales of a stone that turned the sun red, to the drops of red Christians saw in it, to a soldier who carried one into the First World War."
+seoDescription: "Bloodstone's story: Roman sun-stone, Christian legend and a First World War soldier's amulet. Natural bloodstone bracelets handmade in Kenya."
 date: 2026-11-10
 category: Stone guides
 cover: /journal/bloodstone-the-soldiers-amulet/cover.webp

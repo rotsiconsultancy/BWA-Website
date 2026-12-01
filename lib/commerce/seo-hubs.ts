@@ -125,7 +125,7 @@ export const seoHubs: SeoHub[] = [
     title: "Obsidian Bracelets in Kenya",
     eyebrow: "Stone guide / Obsidian",
     description:
-      "Black, mahogany and snowflake obsidian bracelets by Beads World Africa: natural volcanic glass, polished beads and chips, handmade in Kenya.",
+      "Black, mahogany and snowflake obsidian bracelets: natural volcanic glass, polished beads and chips, handmade in Kenya.",
     intro:
       "Obsidian is natural volcanic glass, and Kenya's Rift Valley is one of the richest obsidian landscapes on Earth. Glossy black chips, warm mahogany or flecked with snow.",
   },
@@ -158,7 +158,7 @@ export const seoHubs: SeoHub[] = [
     title: "Jasper Bracelets in Kenya",
     eyebrow: "Stone guide / Jasper",
     description:
-      "Natural jasper stone bracelets by Beads World Africa: picture, fancy, Picasso and pink zebra jasper, each bead patterned like the land. Handmade in Kenya.",
+      "Natural jasper bracelets: picture, fancy, Picasso and pink zebra jasper, each bead patterned like the land. Handmade in Kenya.",
     intro:
       "Every jasper bead carries its own pattern: little maps, forest greens, brush strokes and soft pink stripes. Explore BWA's jasper bracelets.",
   },

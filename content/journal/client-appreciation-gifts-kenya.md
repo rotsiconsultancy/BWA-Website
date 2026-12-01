@@ -1,6 +1,7 @@
 ---
 title: "Client Appreciation Gifts in Kenya"
 description: "Client appreciation gifts for Kenyan banks, law firms, insurers and agencies: a handmade natural stone bracelet with your logo on the card, pouch and box. Quoted per order to fit your gift policy."
+seoDescription: "Client appreciation gifts in Kenya: a handmade stone bracelet with your logo on the card, pouch and box. Quoted per order to fit gift policies."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/client-appreciation-gifts-kenya/cover.webp

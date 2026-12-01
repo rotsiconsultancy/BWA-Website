@@ -1,6 +1,7 @@
 ---
 title: "Welcome Kit Ideas for New Hires in Kenya"
 description: "Welcome kit ideas for new hires in Kenya: what to put in an onboarding pack, and why a handmade stone bracelet with your company card is the piece people keep. For HR and onboarding teams."
+seoDescription: "Welcome kit ideas for new hires in Kenya, and the one piece people keep: a handmade stone bracelet with your company card."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/new-hire-welcome-kit-ideas-kenya/cover.webp

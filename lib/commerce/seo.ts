@@ -32,7 +32,7 @@ export function fromPriceKes(products: CommerceProduct[]): string | null {
   return `KES ${Math.min(...prices).toLocaleString("en-KE")}`;
 }
 
-export const DELIVERY_SNIPPET = "Delivered in Nairobi and across Kenya.";
+export const DELIVERY_SNIPPET = "Delivered across Kenya.";
 
 // Breadcrumb trail for search results: Home › … › page.
 export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {

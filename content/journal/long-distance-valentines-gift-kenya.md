@@ -1,6 +1,7 @@
 ---
 title: "A Long-Distance Valentine's Gift: Sending Love to or from Kenya"
 description: "Apart this Valentine's? Order a handmade stone bracelet from anywhere for delivery in Kenya, or have us ship a set abroad. Matching pairs, one for each of you, in a gift bag with a card."
+seoDescription: "A long-distance Valentine's gift to or from Kenya: order from anywhere, or ship a set abroad. Matching stone bracelets, one for each of you."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/long-distance-valentines-gift-kenya/cover.webp

@@ -1,6 +1,7 @@
 ---
 title: "An Easter Gift With a Story: Bloodstone and the Legend of the Cross"
 description: "An Easter gift from Kenya with meaning: bloodstone, the green stone flecked with red that a Christian legend ties to the crucifixion. Handmade bracelets from KES 1,500, in a gift bag with a card."
+seoDescription: "An Easter gift with a story: bloodstone and the legend of the cross. Handmade natural bloodstone bracelets from Kenya, in a gift bag with a card."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/easter-gifts-bloodstone-kenya/cover.webp

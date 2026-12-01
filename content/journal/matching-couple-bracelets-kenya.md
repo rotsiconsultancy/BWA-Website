@@ -1,6 +1,7 @@
 ---
 title: "Matching Couple Bracelets in Kenya: His and Hers"
 description: "Matching couple bracelets, handmade in Kenya from natural stone. Wear the same stone on two wrists, or two stones that belong together. Made to each wrist, in a gift bag with a card."
+seoDescription: "Matching couple bracelets in Kenya: the same natural stone on two wrists, or two that belong together. Handmade, made to each wrist."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/matching-couple-bracelets-kenya/cover.webp

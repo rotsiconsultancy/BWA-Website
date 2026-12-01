@@ -1,6 +1,7 @@
 ---
 title: "Property Handover Gifts for New Homeowners in Kenya"
 description: "Handover gifts for new homeowners in Kenya: a handmade natural stone bracelet with your company's card in the handover pack. For developers, agents and property managers. Worn long after the keys."
+seoDescription: "Property handover gifts for new homeowners in Kenya: a handmade stone bracelet with your company card in the handover pack."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/property-handover-gifts-kenya/cover.webp

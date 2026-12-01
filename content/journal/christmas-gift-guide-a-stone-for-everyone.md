@@ -1,6 +1,7 @@
 ---
 title: "The Christmas Gift Guide: A Stone for Everyone on Your List"
 description: "Christmas gift ideas from Kenya for him, for her, for Dad, for couples, for your team and for family abroad: handmade natural stone bracelets, made to their wrist, in a gift bag with a card."
+seoDescription: "Christmas gift ideas from Kenya for him, her, Dad, couples, teams and family abroad: handmade natural stone bracelets in a gift bag with a card."
 date: 2026-11-29
 category: Gift guides
 cover: /journal/christmas-gift-guide-a-stone-for-everyone/cover.webp

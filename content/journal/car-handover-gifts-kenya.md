@@ -1,6 +1,7 @@
 ---
 title: "Car Handover Gifts for New Owners in Kenya"
 description: "Handover gifts for new car owners in Kenya: a handmade natural stone bracelet with your dealership's card, waiting in the glovebox. For dealers, showrooms and fleet sellers. Worn long after the first drive."
+seoDescription: "Car handover gifts for new owners in Kenya: a handmade stone bracelet in the glovebox, with your dealership's card. For dealers and showrooms."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/car-handover-gifts-kenya/cover.webp

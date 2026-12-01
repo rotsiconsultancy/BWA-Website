@@ -18,7 +18,7 @@ import {
 export const revalidate = 3600;
 
 const description =
-  "Every BWA stone bracelet and its price in Kenya: tiger's eye, lava stone, bloodstone, lapis lazuli, rhodonite and more. Chip bracelets from KES 300, round natural stone from KES 1,500. Handmade in Kenya.";
+  "Stone bracelet prices in Kenya: tiger's eye, lava, bloodstone, lapis lazuli and more. Chip bracelets from KES 300, natural stone from KES 1,500.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = `Stone Bracelet Prices in Kenya (${priceListMonth()}) | ${SITE_NAME}`;

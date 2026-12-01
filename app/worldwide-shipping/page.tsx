@@ -11,7 +11,7 @@ import {
 } from "@/lib/commerce/shipping";
 
 const title = `Worldwide Shipping: Handmade Stone Bracelets from Kenya | ${SITE_NAME}`;
-const description = `We ship our handmade natural stone bracelets from Nairobi, Kenya to the USA, UK, Europe and worldwide. Orders of ${WORLDWIDE_MIN_BRACELETS} bracelets or more, shipping quoted per order by Posta EMS or DHL Express.`;
+const description = `Handmade stone bracelets shipped from Kenya to the USA, UK, Europe and worldwide. Orders of ${WORLDWIDE_MIN_BRACELETS}+ bracelets, quoted by Posta EMS or DHL Express.`;
 
 export const metadata: Metadata = {
   title,

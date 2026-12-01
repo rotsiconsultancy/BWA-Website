@@ -1,6 +1,7 @@
 ---
 title: "Gifts for Executives and Board Members in Kenya"
 description: "Gifts for executives, directors and board members in Kenya: a handmade natural stone bracelet or a stack of two or three, chosen for the person, with your card. Considered, not lavish, and quoted to fit gift policies."
+seoDescription: "Gifts for executives and board members in Kenya: a handmade stone bracelet or stack chosen for each person. Considered, not lavish."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/gifts-for-executives-board-members-kenya/cover.webp

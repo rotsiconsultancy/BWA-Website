@@ -1,6 +1,7 @@
 ---
 title: "Valentine's Gifts for Him in Kenya That He'll Actually Wear"
 description: "Stuck on a Valentine's gift for him? Skip the cologne. Handmade natural stone bracelets from Kenya that go with his watch, his suit and his Saturday, in a gift bag with a card."
+seoDescription: "Valentine's gifts for him in Kenya he'll actually wear: tiger's eye, lava and bloodstone bracelets that go with his watch. From KES 1,200."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/valentines-gifts-for-him-kenya/cover.webp

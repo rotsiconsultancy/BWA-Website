@@ -1,6 +1,7 @@
 ---
 title: "Galentine's: Gifts for Your Best Friend in Kenya"
 description: "Gifts for your best friend for Galentine's or any day: matching friendship bracelets, handmade in Kenya from natural stone, from KES 300. Each in a gift bag with a card."
+seoDescription: "Galentine's gifts for your best friend in Kenya: matching friendship bracelets from KES 300, handmade from natural stone, in a gift bag."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/gifts-for-best-friend-kenya/cover.webp

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Exchange Policy | Beads World Africa",
   description:
-    "Beads World Africa exchange policy: no money back, but if the size or fit isn't right you can switch your bracelet for another piece within 7 days of delivery. Delivery for exchanges is paid by the customer.",
+    "Our exchange policy: if the size or fit isn't right, switch your bracelet for another piece within 7 days of delivery. No refunds; you pay delivery.",
   alternates: { canonical: "/returns" },
   robots: { index: true, follow: true },
   openGraph: {

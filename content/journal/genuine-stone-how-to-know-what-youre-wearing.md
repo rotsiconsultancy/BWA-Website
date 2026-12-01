@@ -1,6 +1,7 @@
 ---
 title: "Genuine Stone: How to Know What You're Wearing"
 description: "How to recognise a genuine stone bracelet with your hands and eyes: the cool touch, the weight, and the signs every stone carries, from lava's pores to tiger's eye's moving light."
+seoDescription: "How to know a stone bracelet is genuine: the cool touch, the weight, and the signs each stone carries, from lava's pores to tiger's eye's light."
 date: 2026-10-25
 category: Stone guides
 cover: /journal/genuine-stone-how-to-know-what-youre-wearing/cover.webp

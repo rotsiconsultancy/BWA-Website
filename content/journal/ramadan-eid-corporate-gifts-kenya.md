@@ -1,6 +1,7 @@
 ---
 title: "Ramadan and Eid Gifts for Clients and Staff in Kenya"
 description: "Eid gifts for clients and colleagues in Kenya: a handmade natural stone bracelet with your company card, chosen for each person and quoted to fit your gift policy. For HR teams and client relationship managers."
+seoDescription: "Ramadan and Eid gifts for clients and staff in Kenya: a handmade stone bracelet with your card and Eid greeting, quoted to fit gift policies."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/ramadan-eid-corporate-gifts-kenya/cover.webp

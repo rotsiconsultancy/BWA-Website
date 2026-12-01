@@ -1,6 +1,7 @@
 ---
 title: "Valentine's Gifts Under KES 2,000 in Kenya"
 description: "Valentine's gifts in Kenya under KES 2,000 that don't look cheap: natural stone chip bracelets from KES 300, black lava from KES 800 and round stone bracelets at KES 1,500, each in a gift bag with a card."
+seoDescription: "Valentine's gifts under KES 2,000 in Kenya: stone chip bracelets from KES 300, black lava from KES 800 and natural stone at KES 1,500."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/valentines-gifts-under-2000-kenya/cover.webp

@@ -1,6 +1,7 @@
 ---
 title: "The Stone Worn Against the Evil Eye"
 description: "Why people across the Mediterranean, the Middle East, South Asia and East Africa wear eye-like stones against envy, which stones they chose, and how tiger's eye became one of them."
+seoDescription: "The stone worn against the evil eye: why people wear eye-like stones against envy, and how tiger's eye became one. Bracelets from Kenya."
 date: 2026-11-09
 category: Stone guides
 cover: /journal/the-stone-worn-against-the-evil-eye/cover.webp

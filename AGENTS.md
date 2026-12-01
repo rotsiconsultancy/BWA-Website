@@ -32,6 +32,12 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-01] — Search Descriptions Under 160; Flag Alt Text (Bing SEO/GEO report)
+
+- **Why**: Bing Webmaster's "Analyze SEO/GEO issues" flagged the homepage description (177 chars) and two images without alt (the currency-pill flags). A scan of all 138 sitemap URLs found 47 descriptions over 160.
+- **What**: Journal posts get an optional `seoDescription` (frontmatter) for metadata; `lib/journal/posts.ts` now **fails the build** if a post's search description is outside 25–160 characters. 24 posts given one; the on-page lead (`description`) is unchanged. Shortened: home (`HOME_DESCRIPTION`), our story, corporate gifts, bracelets, men's page (also "onyx" → "obsidian"), find your bracelet, design your own, stone meanings (+ the per-stone template), price list, the three gift pages, worldwide shipping, returns, obsidian and jasper hubs; `DELIVERY_SNIPPET` is now "Delivered across Kenya." Flags in `Header.tsx` get `alt="KE flag"` style text.
+- **Checked**: tsc, 40 tests, build; every prerendered page 25–160.
+
 ### [2026-12-01] — Gift Occasion Pages (/gifts/<occasion>) and Three Valentine's Guides
 
 - **Why**: owner approved the gifting SEO plan (`../Strategy/2026-12-01-gifting-seo-plan.md`): pages need 2–3 months to rank, so Valentine's goes live 10 weeks out. Tracker: `../Strategy/gifting-tracker.md`.

@@ -1,6 +1,7 @@
 ---
 title: "Guest Farewell Gifts for Hotels and Safari Lodges in Kenya"
 description: "Farewell gifts for hotel and safari guests in Kenya: a handmade natural stone bracelet named for a Kenyan place, with your lodge's card. Light to fly home with, and worn long after the trip."
+seoDescription: "Farewell gifts for hotel and safari guests in Kenya: a handmade stone bracelet named for a Kenyan place, with your lodge's card."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/guest-farewell-gifts-hotels-safari-kenya/cover.webp

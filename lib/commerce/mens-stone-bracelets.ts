@@ -9,7 +9,7 @@ import type { CommerceProduct } from "@/lib/commerce/types";
 export const MENS_PAGE_PATH = "/bracelets/mens-stone-bracelets";
 export const MENS_PAGE_TITLE = "Men's Stone Bracelets in Kenya";
 export const MENS_PAGE_DESCRIPTION =
-  "Handmade natural stone bracelets for men in Kenya: tiger eye, lava stone, onyx and hematite. Order online, confirm on WhatsApp, delivered in Nairobi and across Kenya.";
+  "Handmade natural stone bracelets for men in Kenya: tiger eye, lava stone, obsidian and hematite. Order online, delivered across Kenya.";
 
 export type MensStone = {
   name: string;

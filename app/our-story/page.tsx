@@ -30,7 +30,7 @@ export const revalidate = 3600;
 
 const title = "Our Story | Handmade Bracelets in Kenya | Beads World Africa";
 const description =
-  "A bracelet goes where you go. Beads World Africa makes handmade bracelets in Kenya, named for Kenyan places: for everyday wear, matching sets, gifts and team appreciation.";
+  "A bracelet goes where you go. Handmade stone bracelets from Kenya, named for Kenyan places: for everyday wear, matching sets, gifts and teams.";
 const shareImage = {
   url: absoluteUrl("/images/our-story/share.jpg"),
   width: 1200,

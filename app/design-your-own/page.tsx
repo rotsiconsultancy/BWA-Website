@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const title = "Design Your Own Stone Bracelet | Beads World Africa";
 const description =
-  "Design your own natural stone bracelet: pick the stones, the pattern, spacers, letters or a charm, and the bead size. Handmade in Kenya and confirmed with you on WhatsApp.";
+  "Design your own natural stone bracelet: pick the stones, pattern, spacers, letters or a charm. Handmade in Kenya, confirmed with you on WhatsApp.";
 const canonicalUrl = absoluteUrl("/design-your-own");
 const ogImages = buildOgImages(
   "/images/wear-sth-that-story-section.webp",

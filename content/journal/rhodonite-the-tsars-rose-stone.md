@@ -1,6 +1,7 @@
 ---
 title: "Rhodonite: The Tsars' Rose Stone"
 description: "How a rose-pink stone from Russia's Ural Mountains became a stone for palaces and an empress's tomb, what its black veins are, and why it is now called the stone of compassion."
+seoDescription: "Rhodonite, the tsars' rose stone: the Ural mountains, an empress's tomb and today's stone of compassion. Rhodonite bracelets from Kenya."
 date: 2026-11-11
 category: Stone guides
 cover: /journal/rhodonite-the-tsars-rose-stone/cover.webp

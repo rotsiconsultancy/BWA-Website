@@ -1,6 +1,7 @@
 ---
 title: "Love Stones: What Each Stone Says on Valentine's Day"
 description: "Which stone to give for Valentine's: rhodonite, the rose stone; pink opal; red jasper; bloodstone; tiger's eye; lapis lazuli. What each has meant to people, told as tradition, with handmade bracelets from Kenya."
+seoDescription: "Love stones for Valentine's: rhodonite, pink opal, red jasper, bloodstone, tiger's eye and lapis lazuli, and what each has meant to people."
 date: 2026-12-01
 category: Gift guides
 cover: /journal/valentines-stones-meanings/cover.webp

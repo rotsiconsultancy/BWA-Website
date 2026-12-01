@@ -78,7 +78,7 @@ const websiteJsonLd = {
 const HOME_TITLE =
   "Beads World Africa | Natural Stone Bracelets Handmade in Kenya";
 const HOME_DESCRIPTION =
-  "Handmade natural stone bracelets for men and women in Kenya: tiger eye, lava stone, malachite and more. Order online, confirm on WhatsApp, delivered in Nairobi and across Kenya.";
+  "Handmade natural stone bracelets for men and women in Kenya: tiger eye, lava stone, malachite and more. Order online, delivered across Kenya.";
 
 import GoogleAnalytics from "@/components/marketing/GoogleAnalytics";
 import Script from "next/script";

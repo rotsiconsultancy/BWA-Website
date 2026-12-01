@@ -32,7 +32,7 @@ const heroImage = "/journal/tigers-eye-the-stone-with-light-inside/cover.webp";
 const pageTitle = "Stone Meanings";
 const title = `Stone Meanings: What Tiger's Eye, Lava, Lapis & More Mean | ${SITE_NAME}`;
 const description =
-  "What each stone in our bracelets means: the beliefs people have held about tiger's eye, lava stone, lapis lazuli, obsidian and 15 more, and how to wear them. Handmade in Kenya.";
+  "Stone meanings: what people have believed about tiger's eye, lava stone, lapis lazuli, obsidian and 15 more, and how to wear them.";
 
 export const metadata: Metadata = {
   title,
