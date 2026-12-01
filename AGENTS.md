@@ -32,6 +32,11 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-01] — Find Your Bracelet Recommends KES 1,500 Stone Bracelets First
+
+- **Why**: the quiz's top match for dark/confident answers was Midnight Forge (glossy black + hematite, KES 300), not a stone bracelet. Owner: stone bracelets at KES 1,500 first, the others second.
+- **What**: `lib/commerce/recommendations.ts` ranks in tiers before the quiz score: 0 = title ends "Stone (Chip) Bracelet" and KES ≥ 1,500 (`PRIORITY_STONE_MIN_KES`), 1 = other stone (lava, chips), 2 = everything else. The score orders within a tier. Test: `recommendations.test.ts`.
+
 ### [2026-12-01] — Search Descriptions Under 160; Flag Alt Text (Bing SEO/GEO report)
 
 - **Why**: Bing Webmaster's "Analyze SEO/GEO issues" flagged the homepage description (177 chars) and two images without alt (the currency-pill flags). A scan of all 138 sitemap URLs found 47 descriptions over 160.
