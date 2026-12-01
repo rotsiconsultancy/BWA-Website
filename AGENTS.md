@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-02] — Eleven Always-On Gift Guides
+
+- Journal (Gift guides): `birthday-gift-for-him-kenya`, `birthday-gift-for-her-kenya`, `anniversary-gifts-kenya`, `promotion-gift-kenya`, `farewell-gift-colleague-kenya`, `groomsmen-gifts-kenya`, `bridesmaid-gifts-kenya`, `gift-for-teacher-mentor-kenya`, `send-gift-to-kenya`, `gift-for-man-who-has-everything`, `thinking-of-you-gift-kenya` (no healing claims, says so). Covers reuse real photos already on the site. Owner facts used: card message is a paid extra; "we will find a way" for payments from abroad.
+
 ### [2026-12-01] — Father's Day Page and Guides; Corporate Guides C12–C15
 
 - `/gifts/fathers-day` (2027-06-20; six picks; footer Gifts column). Journal: `fathers-day-gifts-dad-wants-nothing-kenya`, `matching-dad-and-son-bracelets-kenya`, `gifts-for-new-dad-kenya` (smooth beads around babies), and corporate `long-service-retirement-gifts-kenya`, `branded-corporate-gifts-logo-on-card-kenya`, `corporate-gift-etiquette-kenya` (Bribery Act and IESBA linked; "general information, not legal advice"), `handmade-in-kenya-corporate-gifts` (Safaricom and KIPPRA linked), all linked from `/corporate-gifts`. Real photos only, cropped to hands where the red T-shirt print would show.
