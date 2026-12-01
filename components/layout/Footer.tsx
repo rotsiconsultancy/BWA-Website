@@ -57,6 +57,7 @@ export default function Footer() {
             <div className="footer-links">
               <Link href="/our-story">Our Story</Link>
               <Link href="/corporate-gifts">Corporate gifts</Link>
+              <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
               <Link href="/#contact">Order help</Link>
               <Link href="/worldwide-shipping">Worldwide shipping</Link>
               <Link href="/returns">Exchange Policy</Link>

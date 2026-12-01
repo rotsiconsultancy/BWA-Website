@@ -8501,3 +8501,97 @@ body {
 .worldwide-page .btn {
   margin-top: 8px;
 }
+
+/* Gift occasion pages (/gifts/<occasion>) */
+.gift-intro {
+  max-width: 46rem;
+}
+.gift-intro p {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+}
+.gift-table-wrap {
+  overflow-x: auto;
+  border-top: var(--rule) solid var(--color-line);
+}
+.gift-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.gift-table th,
+.gift-table td {
+  padding: 0.85rem 0.75rem 0.85rem 0;
+  border-bottom: var(--rule) solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.gift-table thead th {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gift-table tbody th a {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+.gift-table td:last-child {
+  white-space: nowrap;
+}
+.gift-sections p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.gift-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.gift-photos figure {
+  margin: 0;
+}
+.gift-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.gift-photos figcaption {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 48rem) {
+  .gift-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.journal-prose table {
+  width: 100%;
+  margin: var(--space-4) 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.journal-prose th,
+.journal-prose td {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: var(--rule) solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+.journal-prose thead th {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,223 @@
+import type { FaqItem } from "@/lib/commerce/faq";
+import { isProductSlug } from "@/lib/commerce/product-redirects";
+import type { CommerceProduct } from "@/lib/commerce/types";
+
+// Occasion gift pages at /gifts/<occasion> (plan: ../Strategy/2026-12-01-gifting-seo-plan.md).
+// The address never carries a year: only `year` changes, so the page keeps its ranking.
+// Stone meanings stay "traditionally associated with" or "said to", never stated as fact.
+// Prices in copy must match the live catalogue; the grid shows live prices itself.
+
+export type GiftPick = {
+  /** Live product slug; a pick whose product is missing is dropped. */
+  productSlug: string;
+  bestFor: string;
+  tradition: string;
+};
+
+export type GiftSection = {
+  eyebrow: string;
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+};
+
+export type GiftPhoto = { src: string; alt: string; caption: string };
+
+export type GiftOccasion = {
+  slug: string;
+  /** Shown in the title; bump each year. */
+  year: number;
+  name: string;
+  title: string;
+  description: string;
+  heading: string;
+  answer: string;
+  intro: string[];
+  hero: { src: string; alt: string };
+  picks: GiftPick[];
+  sections: GiftSection[];
+  photos: GiftPhoto[];
+  guides: string[];
+  faqs: FaqItem[];
+  /** When the page was last meaningfully updated, for the sitemap. */
+  updated: string;
+};
+
+export const giftPath = (slug: string) => `/gifts/${slug}`;
+
+const HOW_IT_ARRIVES =
+  "Every order comes in a complimentary gift bag with a card. Every bracelet can be made to their wrist (about 14 to 22 cm). If the fit is wrong, an unworn piece can be exchanged within 7 days of delivery.";
+
+export const giftOccasions: GiftOccasion[] = [
+  {
+    slug: "valentines",
+    year: 2027,
+    name: "Valentine's Day",
+    title: "Valentine's Gifts in Kenya: Stone Bracelets for Him and Her",
+    description:
+      "Valentine's gifts from Kenya he and she will actually wear: handmade natural stone bracelets from KES 1,500, made to the wrist, in a gift bag with a card. Matching pairs too.",
+    heading: "Valentine's gifts they'll wear every day after the 14th.",
+    answer:
+      "A Valentine's gift that lasts past February: a handmade natural stone bracelet, from KES 1,500, made to their wrist and delivered in a gift bag with a card.",
+    intro: [
+      "Flowers last a week. Chocolate lasts a day. A bracelet goes where they go: to work on Monday, to the wedding in March, on the trip you take together in August.",
+      "Every bracelet here is handmade in Kenya from natural stone, and every stone carries a story people have told for centuries. Pick one for him, one for her, or a pair you both wear.",
+    ],
+    hero: {
+      src: "/gifts/valentines/hero.webp",
+      alt: "Two clasped hands, his and hers, each wearing a bead bracelet against a red wall",
+    },
+    picks: [
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "Him, if he wears a watch",
+        tradition:
+          "Tiger's eye: today said to be a stone of courage and focus.",
+      },
+      {
+        productSlug: "chyulu-black-lava-stone-bracelet",
+        bestFor: "Him, if he only wears black",
+        tradition: "Lava stone: traditionally associated with grounding.",
+      },
+      {
+        productSlug: "taita-spark-bloodstone-bracelet",
+        bestFor: "Him, the ambitious one",
+        tradition:
+          "Bloodstone: carried into the First World War and carved into images of Christ; said to bring courage.",
+      },
+      {
+        productSlug: "rose-murram-rhodonite-stone-bracelet",
+        bestFor: "Her, soft and understated",
+        tradition:
+          "Rhodonite: named from the Greek for rose, today called a stone of compassion and love.",
+      },
+      {
+        productSlug: "waridi-shadow-rhodonite-stone-bracelet",
+        bestFor: "Her, pink with an edge",
+        tradition: "Rhodonite, in a bolder pink and black.",
+      },
+      {
+        productSlug: "bogoria-blush-pink-opal-stone-bracelet",
+        bestFor: "Her, for every day",
+        tradition: "Pink opal: today called a gentle stone.",
+      },
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "Either of you, the one to show off",
+        tradition: "Lapis lazuli: the royal blue of ancient Egypt.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For him",
+        title: "He says he wants nothing.",
+        body: "Give him something that goes with his watch, his suit and his Saturday. Tiger's eye, lava or bloodstone: one bracelet, worn every day.",
+        link: {
+          href: "/journal/valentines-gifts-for-him-kenya",
+          label: "Valentine's gifts for him",
+        },
+      },
+      {
+        eyebrow: "For both of you",
+        title: "One for each wrist.",
+        body: "Matching bracelets, or two stones that belong together. You spend the day apart; this is a small way of going together anyway.",
+        link: {
+          href: "/journal/matching-couple-bracelets-kenya",
+          label: "Matching couple bracelets",
+        },
+      },
+      {
+        eyebrow: "On a budget",
+        title: "Under KES 2,000.",
+        body: "Natural stone chip bracelets start at KES 300, black lava at KES 800, and most of our round stone bracelets are KES 1,500. Every one comes in the same gift bag with a card.",
+        link: {
+          href: "/journal/valentines-gifts-under-2000-kenya",
+          label: "Valentine's gifts under KES 2,000",
+        },
+      },
+      {
+        eyebrow: "Make it yours",
+        title: "Their initials on it.",
+        body: "Choose the stones, add letter beads or a charm, and send the design to us on WhatsApp. We confirm the price and making time there.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+      {
+        eyebrow: "Far apart this year?",
+        title: "Send it home, or abroad.",
+        body: "Order online for delivery in Kenya from anywhere. Sending abroad? We ship worldwide on request, for orders of three bracelets or more.",
+        link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/valentines/gift-bag.webp",
+        alt: "A lapis lazuli and a tiger's eye bracelet in a BWA gift bag with a card",
+        caption: "How it arrives: gift bag and card, every order.",
+      },
+      {
+        src: "/gifts/valentines/small-gifts.webp",
+        alt: "Two black obsidian chip bracelets above a bloodstone bracelet",
+        caption: "Chip bracelets from KES 300, beside a bloodstone bracelet.",
+      },
+    ],
+    guides: [
+      "valentines-gifts-for-him-kenya",
+      "matching-couple-bracelets-kenya",
+      "valentines-gifts-under-2000-kenya",
+      "what-to-get-him-when-he-says-he-wants-nothing",
+    ],
+    faqs: [
+      {
+        question: "What is a good Valentine's gift for a man in Kenya?",
+        answer:
+          "A gift he will wear every day. A tiger's eye, black lava or bloodstone bracelet goes with a watch, a suit and weekend clothes. Our natural stone bracelets start at KES 1,200 for black lava.",
+      },
+      {
+        question: "Do you have matching couple bracelets?",
+        answer:
+          "Yes. Choose any two bracelets, one for each wrist, or design a pair with your initials on our Design Your Own page.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+      {
+        question: "What if I don't know their wrist size?",
+        answer:
+          "Measure a watch strap they already wear, or loop a piece of string around their wrist, and choose that size on the bracelet's page. Not sure? Send us your best guess on WhatsApp and we will help.",
+      },
+      {
+        question: "When should I order for 14 February?",
+        answer:
+          "Order early in February. Each bracelet is made to the wrist, and we confirm delivery timing with you on WhatsApp when you order.",
+      },
+      {
+        question: "Does it come ready to give?",
+        answer:
+          "Yes. Every order comes in a complimentary gift bag with a card.",
+      },
+      {
+        question: "Can I send a Valentine's bracelet outside Kenya?",
+        answer:
+          "Yes. We ship worldwide on request, for orders of three bracelets or more, quoted per order by Posta EMS or DHL Express.",
+        link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+      },
+    ],
+    updated: "2026-12-01",
+  },
+];
+
+export const howItArrives = HOW_IT_ARRIVES;
+
+export function getGiftOccasion(slug: string): GiftOccasion | undefined {
+  return giftOccasions.find((occasion) => occasion.slug === slug);
+}
+
+export function giftPicks(
+  occasion: GiftOccasion,
+  catalogue: CommerceProduct[],
+): { pick: GiftPick; product: CommerceProduct }[] {
+  return occasion.picks.flatMap((pick) => {
+    const product = catalogue.find((item) =>
+      isProductSlug(item.slug, pick.productSlug),
+    );
+    return product ? [{ pick, product }] : [];
+  });
+}

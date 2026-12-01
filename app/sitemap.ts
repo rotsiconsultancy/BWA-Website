@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { MENS_PAGE_PATH } from "@/lib/commerce/mens-stone-bracelets";
+import { giftOccasions, giftPath } from "@/lib/commerce/gifts";
 import { getAllPosts } from "@/lib/journal/posts";
 import {
   findStoneProducts,
@@ -92,6 +93,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
         priority: 0.75,
       })),
+    ...giftOccasions.map((occasion) => ({
+      url: `${baseUrl}${giftPath(occasion.slug)}`,
+      lastModified: new Date(`${occasion.updated}T00:00:00+03:00`),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/worldwide-shipping`,
       lastModified: new Date("2026-11-23T00:00:00+03:00"),

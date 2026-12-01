@@ -4,6 +4,7 @@ import {
   MENS_PAGE_PATH,
   MENS_PAGE_TITLE,
 } from "@/lib/commerce/mens-stone-bracelets";
+import { giftOccasions, giftPath } from "@/lib/commerce/gifts";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { SITE_URL } from "@/lib/commerce/seo";
 import { stockists } from "@/lib/commerce/stockists";
@@ -51,6 +52,7 @@ export async function GET() {
 
 - [All bracelets](${SITE_URL}/bracelets)
 - [${MENS_PAGE_TITLE}](${SITE_URL}${MENS_PAGE_PATH}): ${MENS_PAGE_DESCRIPTION}
+${giftOccasions.map((occasion) => `- [${occasion.title} (${occasion.year})](${SITE_URL}${giftPath(occasion.slug)}): ${occasion.description}`).join("\n")}
 ${hubs.map((hub) => `- [${hub.title}](${SITE_URL}/bracelets/${hub.slug}): ${hub.description}`).join("\n")}
 
 ## Bracelets

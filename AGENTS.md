@@ -32,6 +32,14 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-01] — Gift Occasion Pages (/gifts/<occasion>) and Three Valentine's Guides
+
+- **Why**: owner approved the gifting SEO plan (`../Strategy/2026-12-01-gifting-seo-plan.md`): pages need 2–3 months to rank, so Valentine's goes live 10 weeks out. Tracker: `../Strategy/gifting-tracker.md`.
+- **What**: `lib/commerce/gifts.ts` holds each occasion as data (title, year, answer line, picks with "best for" and a tradition line, sections, photos, guides, FAQs); `app/gifts/[occasion]/page.tsx` renders hero, intro, a price table (live prices via `Money`), the product grid, linked sections, "How it arrives" with real photos, guides and FAQ (CollectionPage + Breadcrumb + FAQPage JSON-LD). The address never has a year; bump `year` each season. Adding Mother's Day = one more object in `giftOccasions`.
+- **Live first**: `/gifts/valentines` (7 picks: Simba Gold, Chyulu Black, Taita Spark, Rose Murram, Waridi Shadow, Bogoria Blush, Watamu Deep). Journal: `valentines-gifts-for-him-kenya`, `matching-couple-bracelets-kenya`, `valentines-gifts-under-2000-kenya` (has a markdown table; `.journal-prose table` styles added). Photos are real: 27 Oct shoot and the owner's order photos (`../Assets/orders/`, `../Assets/customers/Nov27-Orders/`), in `public/gifts/valentines/` and each post's folder.
+- **Wired**: sitemap (weekly, 0.8), `llms.txt` collections, footer "Valentine's gifts".
+- **Checked**: tsc, 40 tests, production build; local: page and three posts 200, 7 picks from the live catalogue, no horizontal scroll, sitemap and llms.txt list them.
+
 ### [2026-11-23] — Worldwide Shipping: Scrolling Line, Page, FAQ, SEO
 
 - **Owner decision, 2026-11-23**: ship worldwide on request; minimum 3 bracelets, shown clearly; announce with a short scrolling line above the menu. No delivery times.
