@@ -332,6 +332,18 @@ export default function CorporateGiftsPage() {
           <Link href="/journal/new-hire-welcome-kit-ideas-kenya">
             Welcome kits for new hires
           </Link>
+          <Link href="/journal/gifts-for-executives-board-members-kenya">
+            Gifts for executives and board members
+          </Link>
+          <Link href="/journal/international-womens-day-gifts-kenya">
+            International Women&apos;s Day gifts
+          </Link>
+          <Link href="/journal/conference-event-delegate-gifts-kenya">
+            Conference and event delegate gifts
+          </Link>
+          <Link href="/journal/property-handover-gifts-kenya">
+            Property handover gifts
+          </Link>
           <Link href="/stone-bracelet-prices-kenya">Stone bracelet prices</Link>
         </div>
       </section>

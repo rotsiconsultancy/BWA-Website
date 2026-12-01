@@ -25,9 +25,11 @@ export type GiftPhoto = { src: string; alt: string; caption: string };
 
 export type GiftOccasion = {
   slug: string;
-  /** Shown in the title; bump each year. */
-  year: number;
+  /** Shown in the title; bump each year. Leave out for always-on pages. */
+  year?: number;
   name: string;
+  /** Breadcrumb, FAQ and guides label; defaults to "<name> gifts". */
+  label?: string;
   title: string;
   description: string;
   heading: string;
@@ -226,9 +228,136 @@ export const giftOccasions: GiftOccasion[] = [
     ],
     updated: "2026-12-01",
   },
+  {
+    slug: "evil-eye-bracelet",
+    name: "Evil eye",
+    label: "Evil eye bracelets",
+    title: "Evil Eye Bracelets in Kenya: Tiger's Eye and the Old Belief",
+    description:
+      "Evil eye bracelets from Kenya: natural tiger's eye, malachite and obsidian, the stones people have worn against the envious look. Handmade, from KES 1,500, in a gift bag with a card.",
+    heading: "When things go well, not everyone claps.",
+    answer:
+      "For centuries people have answered the envious look with an eye of their own. Tiger's eye, with its moving band of light, is the stone many wear for it today. From KES 1,500, handmade in Kenya.",
+    intro: [
+      "The promotion. The new car. The house, the wedding, the baby. Good news draws a few looks, and not all of them are kind.",
+      "Across the Mediterranean, the Middle East, South Asia and the coast of East Africa, people have long believed envy travels through a look, and they have worn an eye of their own to look back. These are the stones they chose. We share the belief as a belief: wear it for the story, or because the light on your wrist looks good.",
+    ],
+    hero: {
+      src: "/gifts/evil-eye-bracelet/hero.webp",
+      alt: "Three strands of tiger's eye beads held in an open hand, the gold bands catching the light",
+    },
+    picks: [
+      {
+        productSlug: "simba-gold-tigers-eye-stone-bracelet",
+        bestFor: "The classic: gold tiger's eye",
+        tradition:
+          "Its band of light moves like an opening eye; many wear it today against envy.",
+      },
+      {
+        productSlug: "mara-dusk-red-tigers-eye-stone-bracelet",
+        bestFor: "A deeper, wine-brown eye",
+        tradition: "Red tiger's eye: the same moving light, in a darker tone.",
+      },
+      {
+        productSlug: "msitu-malachite-stone-bracelet",
+        bestFor: "The old Italian charm",
+        tradition:
+          "In parts of Italy, eye-shaped malachite set in silver was worn against the evil eye.",
+      },
+      {
+        productSlug: "usiku-black-obsidian-stone-chip-bracelet",
+        bestFor: "A small, everyday shield",
+        tradition: "Black obsidian: traditionally associated with protection.",
+      },
+      {
+        productSlug: "njorowa-ember-mahogany-obsidian-stone-bracelet",
+        bestFor: "Obsidian, red and black",
+        tradition: "Mahogany obsidian: volcanic glass, traditionally associated with protection.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "The story",
+        title: "The stone worn against the evil eye.",
+        body: "Pliny's wolf's eye and goat's eye, Italy's malachite eyes, and how tiger's eye became the stone that watches back.",
+        link: {
+          href: "/journal/the-stone-worn-against-the-evil-eye",
+          label: "Read the story",
+        },
+      },
+      {
+        eyebrow: "The stone",
+        title: "What tiger's eye means.",
+        body: "Where it comes from, what people have believed, and how to wear it.",
+        link: { href: "/stone-meanings/tigers-eye", label: "Tiger's eye meaning" },
+      },
+      {
+        eyebrow: "As a gift",
+        title: "For their good news.",
+        body: "A promotion, a new job, a new home, a wedding, a newborn: the gift for the person whose good news drew a few looks.",
+      },
+      {
+        eyebrow: "Make it yours",
+        title: "Tiger's eye, your way.",
+        body: "Pair tiger's eye with lava or lapis, add letter beads or a charm, and send the design to us on WhatsApp.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/evil-eye-bracelet/strands.webp",
+        alt: "Tiger's eye strands held in a hand at the bead stall",
+        caption: "Tiger's eye strands, chosen bead by bead.",
+      },
+      {
+        src: "/gifts/evil-eye-bracelet/pair.webp",
+        alt: "A tiger's eye bracelet beside a lapis lazuli bracelet",
+        caption: "Tiger's eye with lapis lazuli, packed for a client.",
+      },
+    ],
+    guides: [
+      "the-stone-worn-against-the-evil-eye",
+      "tigers-eye-the-stone-with-light-inside",
+      "malachite-africas-copper-green",
+    ],
+    faqs: [
+      {
+        question: "What is an evil eye bracelet?",
+        answer:
+          "A bracelet worn against the evil eye, the old belief that envy or a jealous look can bring bad luck. Many are blue glass eye charms; ours are natural stones with an eye-like light of their own, such as tiger's eye.",
+      },
+      {
+        question: "Does an evil eye bracelet really protect you?",
+        answer:
+          "We don't claim it does. The evil eye is a belief held across many cultures, and we share it as a belief. People wear these stones for the story, the meaning, or simply the look.",
+      },
+      {
+        question: "Which stone is best against the evil eye?",
+        answer:
+          "Tiger's eye is the stone many people wear for it today, because its band of light moves like an opening eye. Malachite has an older history: in parts of Italy it was cut into eye shapes and set in silver.",
+      },
+      {
+        question: "Which wrist should I wear it on?",
+        answer:
+          "There is no fixed rule. Wear it on whichever wrist you will see it, often the one without a watch.",
+      },
+      {
+        question: "Is it a good gift?",
+        answer:
+          "Yes, especially for good news: a promotion, a new job, a new home, a wedding or a newborn. Every order comes in a gift bag with a card.",
+      },
+    ],
+    updated: "2026-12-01",
+  },
 ];
 
 export const howItArrives = HOW_IT_ARRIVES;
+
+export const giftLabel = (occasion: GiftOccasion) =>
+  occasion.label ?? `${occasion.name} gifts`;
+
+export const giftTitle = (occasion: GiftOccasion) =>
+  occasion.year ? `${occasion.title} (${occasion.year})` : occasion.title;
 
 export function getGiftOccasion(slug: string): GiftOccasion | undefined {
   return giftOccasions.find((occasion) => occasion.slug === slug);

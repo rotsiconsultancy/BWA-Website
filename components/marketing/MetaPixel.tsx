@@ -19,6 +19,8 @@ import {
 const pixelId =
   process.env.NEXT_PUBLIC_META_PIXEL_ID || "2315602975933818";
 
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zmeupykvkv";
+
 export default function MetaPixel() {
   const pathname = usePathname();
   const trackedPath = useRef<string | null>(null);
@@ -74,6 +76,23 @@ export default function MetaPixel() {
     trackMetaEvent("PageView");
     flushPendingMetaEvents();
   }, [allowed, isAdmin, pathname]);
+  // Microsoft Clarity (heatmaps, session replays): same opt-out as the Pixel,
+  // never on admin pages. Clarity masks form inputs by default.
+  useEffect(() => {
+    if (isAdmin || !allowed || document.getElementById("bwa-clarity")) return;
+    type Clarity = ((...args: unknown[]) => void) & { q?: unknown[][] };
+    const w = window as unknown as { clarity?: Clarity };
+    w.clarity =
+      w.clarity ||
+      (function (...args: unknown[]) {
+        (w.clarity!.q = w.clarity!.q || []).push(args);
+      } as Clarity);
+    const script = document.createElement("script");
+    script.id = "bwa-clarity";
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${CLARITY_ID}?ref=bwt`;
+    document.head.appendChild(script);
+  }, [allowed, isAdmin]);
   useEffect(() => {
     if (!isAdmin && allowed && window.fbq && trackedPath.current !== pathname) {
       trackedPath.current = pathname;
@@ -119,6 +138,11 @@ export default function MetaPixel() {
     updateGa4Consent(value);
     // Already loaded this visit: tell Meta to stop (or resume) sending.
     window.fbq?.("consent", value === "declined" ? "revoke" : "grant");
+    const state = value === "declined" ? "denied" : "granted";
+    (window as unknown as { clarity?: (...args: unknown[]) => void }).clarity?.(
+      "consentv2",
+      { ad_Storage: state, analytics_Storage: state },
+    );
   };
   return (
     <aside

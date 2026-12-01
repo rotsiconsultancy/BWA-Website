@@ -10,7 +10,9 @@ import {
   getGiftOccasion,
   giftOccasions,
   giftPath,
+  giftLabel,
   giftPicks,
+  giftTitle,
   howItArrives,
 } from "@/lib/commerce/gifts";
 import {
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const occasion = getGiftOccasion((await params).occasion);
   if (!occasion) return {};
   const path = giftPath(occasion.slug);
-  const title = `${occasion.title} (${occasion.year}) | ${SITE_NAME}`;
+  const title = `${giftTitle(occasion)} | ${SITE_NAME}`;
   const images = buildOgImages(occasion.hero.src, occasion.hero.alt);
   return {
     title,
@@ -74,7 +76,7 @@ export default async function GiftOccasionPage({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `${occasion.title} (${occasion.year})`,
+      name: giftTitle(occasion),
       description: occasion.description,
       url: absoluteUrl(path),
       mainEntity: {
@@ -87,7 +89,7 @@ export default async function GiftOccasionPage({ params }: Props) {
         })),
       },
     },
-    breadcrumbJsonLd([{ name: `${occasion.name} gifts`, path }]),
+    breadcrumbJsonLd([{ name: giftLabel(occasion), path }]),
   ];
 
   return (
@@ -108,7 +110,8 @@ export default async function GiftOccasionPage({ params }: Props) {
         <div className="bracelet-hub-hero-shade" aria-hidden="true" />
         <div className="bracelet-hub-hero-copy">
           <p>
-            {occasion.name} {occasion.year} · Handmade in Kenya
+            {occasion.year ? `${occasion.name} ${occasion.year}` : giftLabel(occasion)}{" "}
+            · Handmade in Kenya
           </p>
           <h1>{occasion.heading}</h1>
           <div>
@@ -220,7 +223,7 @@ export default async function GiftOccasionPage({ params }: Props) {
 
       {guides.length > 0 && (
         <section className="container seo-hub-related">
-          <p className="eyebrow">{occasion.name} guides</p>
+          <p className="eyebrow">Read more</p>
           <div>
             {guides.map((post) => (
               <Link key={post.slug} href={`/journal/${post.slug}`}>
@@ -233,7 +236,7 @@ export default async function GiftOccasionPage({ params }: Props) {
 
       <FaqSection
         items={occasion.faqs}
-        title={`${occasion.name} gifts, answered.`}
+        title={`${giftLabel(occasion)}, answered.`}
       />
     </main>
   );
