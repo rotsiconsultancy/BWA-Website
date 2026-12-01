@@ -54,12 +54,22 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
+            <h4>Gifts</h4>
+            <div className="footer-links">
+              <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
+              <Link href="/gifts/eid">Eid gifts</Link>
+              <Link href="/gifts/evil-eye-bracelet">Evil eye bracelets</Link>
+              <Link href="/journal/christmas-gift-guide-a-stone-for-everyone">
+                Christmas gift guide
+              </Link>
+              <Link href="/corporate-gifts">Corporate gifts</Link>
+            </div>
+          </div>
+
+          <div className="footer-col">
             <h4>About</h4>
             <div className="footer-links">
               <Link href="/our-story">Our Story</Link>
-              <Link href="/corporate-gifts">Corporate gifts</Link>
-              <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
-              <Link href="/gifts/evil-eye-bracelet">Evil eye bracelets</Link>
               <Link href="/#contact">Order help</Link>
               <Link href="/worldwide-shipping">Worldwide shipping</Link>
               <Link href="/returns">Exchange Policy</Link>

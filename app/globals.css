@@ -1031,8 +1031,12 @@ footer,
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
   }
+  /* Tablet: brand on its own row, then Shop, Gifts, About, Join. */
   .footer-grid {
-    grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+    grid-template-columns: repeat(3, minmax(0, 0.8fr)) minmax(0, 1.2fr);
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1056,7 +1060,11 @@ footer,
     padding: 90px;
   }
   .footer-grid {
-    gap: 60px;
+    gap: 48px;
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.2fr);
+  }
+  .footer-brand {
+    grid-column: auto;
   }
 }
 
