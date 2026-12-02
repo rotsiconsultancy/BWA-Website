@@ -229,6 +229,260 @@ export const giftOccasions: GiftOccasion[] = [
     updated: "2026-12-01",
   },
   {
+    slug: "womens-day",
+    year: 2027,
+    name: "International Women's Day",
+    label: "Women's Day gifts",
+    title: "International Women's Day Gifts in Kenya: Stone Bracelets",
+    description:
+      "International Women's Day gifts in Kenya, 8 March: handmade natural stone bracelets for her, for friends and for your team, from KES 1,500, in a gift bag.",
+    heading: "For the women who hold it all together.",
+    answer:
+      "A Women's Day gift she keeps: a handmade natural stone bracelet, from KES 1,500, made to her wrist and delivered in a gift bag with a card. For her, for your friends, or for the women on your team.",
+    intro: [
+      "International Women's Day is on 8 March. Some mark it with flowers, some with a lunch, some with a gift that is gone by evening.",
+      "Give her something she wears every day after: a natural stone bracelet in a colour that suits her, with a few words on the card about what she means to you.",
+    ],
+    hero: {
+      src: "/gifts/womens-day/hero.webp",
+      alt: "A woman's hand holding a stack of bead bracelets in the sun",
+    },
+    picks: [
+      {
+        productSlug: "bogoria-blush-pink-opal-stone-bracelet",
+        bestFor: "The one who holds everyone together",
+        tradition: "Pink opal: today called a gentle stone.",
+      },
+      {
+        productSlug: "rose-murram-rhodonite-stone-bracelet",
+        bestFor: "The one who leads with care",
+        tradition: "Rhodonite: the rose stone, today called a stone of compassion.",
+      },
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "The one nobody forgets",
+        tradition: "Lapis lazuli: the royal blue of ancient Egypt.",
+      },
+      {
+        productSlug: "malindi-sunset-carnelian-agate-stone-bracelet",
+        bestFor: "The one who brings the energy",
+        tradition: "Carnelian agate: banded orange and white.",
+      },
+      {
+        productSlug: "mau-evergreen-moss-agate-stone-bracelet",
+        bestFor: "The one who keeps growing",
+        tradition: "Moss agate: today called a stone of growth.",
+      },
+      {
+        productSlug: "lenana-crackle-howlite-stone-bracelet",
+        bestFor: "The one who loves neutrals",
+        tradition: "Howlite: white with bold black veins; today called a calm stone.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For your team",
+        title: "Women's Day at work.",
+        body: "A stone chosen for each woman on the team, with your card in every box.",
+        link: {
+          href: "/journal/international-womens-day-gifts-kenya",
+          label: "Women's Day gifts for your team",
+        },
+      },
+      {
+        eyebrow: "For your friends",
+        title: "Matching bracelets.",
+        body: "Friendship bracelets from KES 300, or one stone each that suits her.",
+        link: {
+          href: "/journal/gifts-for-best-friend-kenya",
+          label: "Gifts for your best friend",
+        },
+      },
+      {
+        eyebrow: "For her",
+        title: "By her style.",
+        body: "Soft colours, bright colours or neutrals: how to choose.",
+        link: {
+          href: "/journal/birthday-gift-for-her-kenya",
+          label: "Gift ideas for her",
+        },
+      },
+      {
+        eyebrow: "Make it hers",
+        title: "Her initial on it.",
+        body: "Add letter beads on our design page and send the design to us on WhatsApp.",
+        link: { href: "/design-your-own", label: "Design your own" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/womens-day/stack.webp",
+        alt: "A woman's hands, a bracelet on her wrist and a stack in her hand",
+        caption: "One on the wrist, a stack in hand.",
+      },
+      {
+        src: "/gifts/womens-day/gift-bag.webp",
+        alt: "Two bracelets in a BWA gift bag with a card",
+        caption: "Every order: a gift bag and a card.",
+      },
+    ],
+    guides: [
+      "international-womens-day-gifts-kenya",
+      "gifts-for-best-friend-kenya",
+      "birthday-gift-for-her-kenya",
+      "valentines-stones-meanings",
+    ],
+    faqs: [
+      {
+        question: "When is International Women's Day?",
+        answer: "International Women's Day is on 8 March every year.",
+      },
+      {
+        question: "What is a good Women's Day gift in Kenya?",
+        answer:
+          "Something she keeps. A natural stone bracelet in a colour she loves, made to her wrist and delivered in a gift bag with a card. Most are KES 1,500.",
+      },
+      {
+        question: "Can I order for all the women on my team?",
+        answer:
+          "Yes. Tell us the numbers and the date; we quote per order and put your card in every box. See our Women's Day gifts for teams.",
+        link: {
+          href: "/journal/international-womens-day-gifts-kenya",
+          label: "Women's Day gifts for teams",
+        },
+      },
+      {
+        question: "Can I add a message?",
+        answer:
+          "Yes, for a small extra fee. Send it to us on WhatsApp when you order.",
+      },
+    ],
+    updated: "2026-12-02",
+  },
+  {
+    slug: "mothers-day",
+    year: 2027,
+    name: "Mother's Day",
+    title: "Mother's Day Gifts in Kenya: Stone Bracelets for Mum",
+    description:
+      "Mother's Day gifts in Kenya for Mum, Cucu and new mums: handmade natural stone bracelets from KES 1,500, made to her wrist, in a gift bag with a card.",
+    heading: "She carried you. Give her something she carries.",
+    answer:
+      "A Mother's Day gift she wears every day: a handmade natural stone bracelet, from KES 1,500, made to her wrist and delivered in a gift bag with a card.",
+    intro: [
+      "Mother's Day 2027 is Sunday 9 May. Every year she says \"don't waste your money\". Every year she keeps the card.",
+      "Give her something she wears to the market, to church and to every family lunch, and every time she looks down, it is you.",
+    ],
+    hero: {
+      src: "/gifts/mothers-day/hero.webp",
+      alt: "Two hands resting together, each wearing bead bracelets",
+    },
+    picks: [
+      {
+        productSlug: "bogoria-blush-pink-opal-stone-bracelet",
+        bestFor: "The mum who loves soft colours",
+        tradition: "Pink opal: today called a gentle stone.",
+      },
+      {
+        productSlug: "rose-murram-rhodonite-stone-bracelet",
+        bestFor: "The mum in earth tones",
+        tradition: "Rhodonite: the rose stone, today called a stone of love.",
+      },
+      {
+        productSlug: "watamu-deep-lapis-lazuli-stone-bracelet",
+        bestFor: "The mum who dresses up on Sundays",
+        tradition: "Lapis lazuli: the royal blue of ancient Egypt.",
+      },
+      {
+        productSlug: "mau-evergreen-moss-agate-stone-bracelet",
+        bestFor: "The mum in the shamba",
+        tradition: "Moss agate: once hung on trees for a good harvest.",
+      },
+      {
+        productSlug: "malindi-sunset-carnelian-agate-stone-bracelet",
+        bestFor: "The mum who loves colour",
+        tradition: "Carnelian agate: banded orange and white.",
+      },
+      {
+        productSlug: "kirinyaga-cloud-white-howlite-stone-bracelet",
+        bestFor: "The mum with a quiet style",
+        tradition: "White howlite: today called a calm stone.",
+      },
+    ],
+    sections: [
+      {
+        eyebrow: "For Mum",
+        title: "By kind of mum.",
+        body: "The church mum, the businesswoman, the gardener, the one who says \"don't waste your money\".",
+        link: {
+          href: "/journal/mothers-day-gifts-for-mum-kenya",
+          label: "Mother's Day gifts for Mum",
+        },
+      },
+      {
+        eyebrow: "From the whole family",
+        title: "One bracelet per child.",
+        body: "A stack she wears together, one stone from each of you.",
+        link: {
+          href: "/journal/mothers-day-gift-from-the-kids-kenya",
+          label: "A gift from the kids",
+        },
+      },
+      {
+        eyebrow: "Her first Mother's Day",
+        title: "For a new mum.",
+        body: "Something for her, not for the baby.",
+        link: { href: "/journal/gifts-for-new-mum-kenya", label: "Gifts for a new mum" },
+      },
+      {
+        eyebrow: "Mum in Kenya, you abroad?",
+        title: "Send it home.",
+        body: "Order from anywhere for delivery in Kenya, with your message on the card.",
+        link: { href: "/journal/send-gift-to-kenya", label: "Sending a gift to Kenya" },
+      },
+    ],
+    photos: [
+      {
+        src: "/gifts/mothers-day/hand.webp",
+        alt: "A hand holding a stack of bead bracelets",
+        caption: "One from each of you: a stack she wears together.",
+      },
+      {
+        src: "/gifts/mothers-day/gift-bag.webp",
+        alt: "A BWA card on a gift bag beside two bracelets",
+        caption: "Every order: a gift bag and a card.",
+      },
+    ],
+    guides: [
+      "mothers-day-gifts-for-mum-kenya",
+      "mothers-day-gift-from-the-kids-kenya",
+      "gifts-for-new-mum-kenya",
+      "send-gift-to-kenya",
+    ],
+    faqs: [
+      {
+        question: "When is Mother's Day 2027 in Kenya?",
+        answer: "Mother's Day 2027 is on Sunday 9 May.",
+      },
+      {
+        question: "What is a good Mother's Day gift in Kenya?",
+        answer:
+          "Something she wears every day. A natural stone bracelet in a colour she loves, made to her wrist, in a gift bag with a card. Most are KES 1,500.",
+      },
+      {
+        question: "What if I don't know Mum's wrist size?",
+        answer:
+          "Measure a bracelet or watch she already wears, or ask a sibling. Send us your best guess on WhatsApp and we will help.",
+      },
+      {
+        question: "Can the card be from all of us?",
+        answer:
+          "Yes. We can add the family's message to the card for a small extra fee.",
+      },
+    ],
+    updated: "2026-12-02",
+  },
+  {
     slug: "fathers-day",
     year: 2027,
     name: "Father's Day",

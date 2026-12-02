@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-02] — Women's Day and Mother's Day Pages; Mother's Day and Men's Day Guides
+
+- `/gifts/womens-day` (2027-03-08) and `/gifts/mothers-day` (2027-05-09) added to `giftOccasions`, both in the footer Gifts column. Journal: `mothers-day-gifts-for-mum-kenya`, `mothers-day-gift-from-the-kids-kenya` (family stack table), `gifts-for-new-mum-kenya` (smooth beads around babies), `international-mens-day-gifts-kenya` (19 November). Photos are placeholders from the 27 Oct shoot (the photographer's hands); swap in the owner's women's shoot when it lands (`../Assets/shoot-briefs/womens-gifting-shoot.md`).
+
 ### [2026-12-02] — Wedding and Graduation Gift Pages
 
 - `/gifts/wedding` and `/gifts/graduation` added to `giftOccasions` (always-on, no year): six picks each, real photos (27 Oct shoot, 27 Nov orders), sections linking the groomsmen, bridesmaid, couples, promotion and diaspora guides. Footer Gifts column now: Valentine's, Father's Day, Eid, Evil eye, Wedding, Graduation, Christmas guide, Corporate. The graduation Journal guide now links to the graduation page.
