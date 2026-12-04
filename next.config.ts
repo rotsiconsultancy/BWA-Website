@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     "/sitemap.xml": ["./content/journal/**"],
     "/llms.txt": ["./content/journal/**"],
   },
+  // The shareable stone guide is a static page in public/stone-guide/.
+  async rewrites() {
+    return [{ source: "/stone-guide", destination: "/stone-guide/index.html" }];
+  },
   images: {
     // Some local networks (NAT64 DNS) resolve Supabase to 64:ff9b:: addresses,
     // which Next treats as private. Production optimises images on Vercel.
