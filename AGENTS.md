@@ -35,6 +35,7 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 ### [2026-12-04] — Shareable Stone Guide at /stone-guide
 
 - **What**: `public/stone-guide/index.html` + `img/` is a static copy of the sales stone guide (`Assets/stones/guides/sales-stone-guide.html`), served at `/stone-guide` by a rewrite in `next.config.ts`. Added viewport, share-preview tags (og image Simba Gold), canonical, `noindex, follow` (so it doesn't compete with `/stone-meanings`), centred on desktop. Images use absolute `/stone-guide/img/` paths, since the page is served without a trailing slash. Regenerate with `python3 publish_web.py` in `Assets/stones/guides/` after `build_sales.py`. No GA4/Pixel on this page (plain HTML). Commit `b26fc41`, live: 150 images load, no sideways scroll on phones.
+- **Web layer (`5904c36`)**: `publish_web.py` now injects responsive CSS (cards ≥640px, two-column sticky-photo spreads ≥1024px, full-screen cover), share and next/top buttons, GA4 (`share`, `stone_guide_view_stone`, `stone_guide_scroll`, `stone_guide_order_click`, `whatsapp_click`) + Pixel gated on `bwa_marketing_consent`, product links for Order buttons (from the live sitemap), deterrents (user-select none, contextmenu/copy/drag/Ctrl+S/P/C blocked, print shows only the link), robots `noindex, nofollow, noarchive, noimageindex`.
 
 ### [2026-12-04] — Meta Pixel IDs Match the Catalogue Feed
 
