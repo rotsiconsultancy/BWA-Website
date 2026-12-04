@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What people have believed about each stone for centuries, and the Beads World Africa bracelet that carries it. Handmade in Kenya.">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <link rel="canonical" href="https://beadsworldafrica.co.ke/stone-guide">
 <link rel="icon" href="/brand/bwa-favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
@@ -81,12 +81,107 @@ p { margin: 0 0 2mm; }
 .foot { position:absolute; bottom: 4mm; left: 7mm; right: 7mm; display:flex; justify-content:space-between; align-items:center; font-size: 7pt; color:#7d6b5c; border-top: 1px solid #e3d8c8; padding-top: 1.5mm; }
 .foot img { height: 5mm; }
 </style><style>
+/* ---------- Web layer (screen only; the print layout is above) ---------- */
 @media screen {
-  html { background:#e9e1d4; }
-  body { max-width:108mm; margin:0 auto; box-shadow:0 0 24px rgba(42,31,23,.18); }
+  html { background:#efe6d8; scroll-behavior:smooth; }
+  body { background:#efe6d8; font-size: 15px; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  img { -webkit-user-drag:none; user-select:none; pointer-events:none; }
+  .page, .cover { min-height:auto; }
+  .page { background:#fbf7f0; }
+
+  /* cover: full screen */
+  .cover:first-of-type { min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding: 48px 20px 96px; }
+  .cover:first-of-type > * { width:100%; max-width: 640px; }
+  .cover:first-of-type > img.cover-logo { width: 56px; max-width: 56px; }
+  .cover:first-of-type > .btn { width:auto; }
+  .scrollcue { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:none; border:0; color:#e8c98f; font: 800 11px Manrope, sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; width:auto !important; }
+  .scrollcue svg { animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(7px) } }
+
+  /* floating buttons */
+  .fab { position:fixed; right:18px; z-index:50; width:52px; height:52px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; box-shadow:0 6px 18px rgba(36,21,9,.35); transition: transform .2s; }
+  .fab:hover { transform: translateY(-2px); }
+  .fab-next { bottom:18px; background:#2a1f17; color:#e8c98f; }
+  .fab-next svg { transition: transform .25s; }
+  .fab-next.up svg { transform: rotate(180deg); }
+  .fab-share { bottom:80px; background:#e8c98f; color:#2a1f17; }
+  .toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#2a1f17; color:#f0e7db; font: 600 14px Manrope, sans-serif; padding:10px 18px; border-radius:24px; opacity:0; transition:.25s; z-index:60; pointer-events:none; }
+  .toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+  .sharebox { position:fixed; right:18px; bottom:142px; z-index:55; background:#fbf7f0; border-radius:14px; box-shadow:0 10px 30px rgba(36,21,9,.3); padding:8px; display:flex; flex-direction:column; min-width:200px; }
+  .sharebox[hidden] { display:none; }
+  .sharebox button, .sharebox a { all:unset; cursor:pointer; padding:10px 12px; border-radius:8px; font: 600 14px Manrope, sans-serif; color:#2a1f17; }
+  .sharebox button:hover, .sharebox a:hover { background:#efe6d8; }
+}
+
+/* ---------- Tablet and up: pages become cards ---------- */
+@media screen and (min-width: 640px) {
+  body { font-size: 16px; }
+  .page, .cover.end { max-width: 720px; margin: 40px auto; border-radius: 18px; overflow:hidden; box-shadow: 0 12px 40px rgba(42,31,23,.14); }
+  .page { padding-bottom: 56px; }
+  .inner { padding: 22px 36px 8px; }
+  .hero { height: 420px; }
+  .herotext { left:36px; right:36px; bottom:24px; }
+  .herotext h2 { font-size: 54px; }
+  .hero .logo { width: 44px; top: 24px; right: 24px; }
+  .foot { left:36px; right:36px; bottom:18px; font-size:12px; }
+  .foot img { height: 22px; }
+  .cover:first-of-type h1 { font-size: 84px; }
+  .cover:first-of-type .lead { font-size: 18px; }
+  .cover:first-of-type > img.cover-logo { width: 76px; max-width: 76px; }
+  .mosaic { grid-template-columns: repeat(8,1fr); gap: 12px; }
+  .headline { font-size: 30px; }
+  .belief ul, .wear, .ns p { font-size: 15px; }
+  .belief { padding: 18px 22px 8px; border-radius: 12px; }
+  .bh { font-size: 24px; }
+  .band { padding: 36px; }
+  .band h2 { font-size: 44px; max-width: none; }
+  .band .logo { top:28px; right:32px; width:44px; }
+  .lead2 { font-size: 17px; }
+  .feel b { font-size: 17px; } .feel small { font-size: 13px; }
+  .trio img { width: 52px; height: 52px; margin-right: -12px; }
+  .rits { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .rit { padding: 14px 16px 6px; border-radius: 12px; }
+  .rit b { font-size: 21px; } .rit p { font-size: 14px; }
+  .cover.end { padding: 48px; }
+  .cover.end h1 { font-size: 56px; }
+  .how li { font-size: 16px; }
+  .social { font-size: 14px; }
+  .btn { font-size: 15px; padding: 11px 22px; border-radius: 30px; }
+  .btn.small { font-size: 14px; padding: 9px 18px; }
+  .chip { font-size: 13px; padding: 4px 12px 4px 4px; border-radius: 20px; } .chip img { width: 24px; height: 24px; }
+  .kick { font-size: 12px; }
+  .disc, .tiny { font-size: 13px; }
+}
+
+/* ---------- Desktop: stone pages become two-column spreads ---------- */
+@media screen and (min-width: 1024px) {
+  .page, .cover.end { max-width: 1080px; margin: 56px auto; }
+  .page.stone { display:grid; grid-template-columns: 46% 54%; align-items:start; padding-bottom:0; }
+  .page.stone .hero { height: auto; aspect-ratio: 1 / 1.08; position: sticky; top: 0; }
+  .page.stone .inner { padding: 44px 52px 80px; }
+  .page.stone .foot { left: calc(46% + 52px); right: 52px; }
+  .page:not(.stone) .inner { padding: 32px 64px 16px; }
+  .page:not(.stone) .band { padding: 48px 64px; }
+  .herotext h2 { font-size: 64px; }
+  .cover:first-of-type h1 { font-size: 112px; }
+  .cover:first-of-type > *:not(.cover-logo) { max-width: 880px; }
+  .mosaic { grid-template-columns: repeat(10,1fr); gap: 14px; }
+  .headline { font-size: 36px; }
+  .rits { grid-template-columns: repeat(4, 1fr); }
+  .feel { padding: 14px 0; }
+  .ns { gap: 24px; } .ns img { width: 120px; height: 120px; }
+  .ns b { font-size: 20px; } .mat { font-size: 12px; }
+  .cover.end { padding: 64px 96px; }
+  .cover.end .btn { display:inline-block; margin: 8px 8px 8px 0; }
+}
+
+/* ---------- Printing is off: send people to the link ---------- */
+@media print {
+  body > * { display:none !important; }
+  body::after { content:"This guide is available online at beadsworldafrica.co.ke/stone-guide"; display:block; padding:40mm 10mm; font: 14pt Manrope, sans-serif; text-align:center; }
 }
 </style>
-</head><body><section class="cover">
+</head><body><section class="cover"><button class="scrollcue" type="button" aria-label="Scroll down">Scroll<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <img class="cover-logo" src="/stone-guide/img/bwa-mark-white.png" alt="Beads World Africa">
   <div class="kick">Beads World Africa</div>
   <h1>Find your stone.</h1>
@@ -108,7 +203,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Gold that moves when you move.</p>
     <p>Turn your wrist and a band of light slides across every bead. That's tiger's eye: warm gold and brown, and one of Africa's most famous stones, from South Africa's Northern Cape.</p>
     <p class="wear"><b>Wear it with:</b> Navy suit, white shirt, steel watch. Or a plain tee on a Saturday. It works with both.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Simba Gold</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/simba-gold-tigers-eye-stone-bracelet?utm_source=stone_guide">Order Simba Gold</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Across the Mediterranean, the Middle East, South Asia and East Africa:</b> many people believe in the evil eye, and wear a stone with an "eye" of light inside as a shield against envy and bad intentions.</li><li><b>Today,</b> crystal lovers call it the stone of courage, focus and confidence, and wear it for luck and prosperity because of its gold.</li></ul>
@@ -126,7 +221,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Dark green, with sparks of red.</p>
     <p>Deep green with red flecks like sparks. Roman writers said the best bloodstone came from Æthiopia, in Africa.</p>
     <p class="wear"><b>Wear it with:</b> Charcoal or grey suits, white linen, earthy tones.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Taita Spark</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/taita-spark-bloodstone-bracelet?utm_source=stone_guide">Order Taita Spark</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Rome:</b> some people believed bloodstone dropped into sunlit water turned the sun's reflection blood-red, and that with the right prayers it could even make its wearer invisible.</li><li><b>Medieval Europe:</b> people believed bloodstone held back the flow of blood and drove out poisons. Christians saw its red spots as drops of Christ's blood.</li><li><b>First World War Britain:</b> a soldier carried a bloodstone amulet into battle (now in London's Science Museum).</li><li><b>Today,</b> some crystal healers say bloodstone supports the blood and circulation, and call it a stone of courage and strength under pressure. It's also the birthstone of March.</li></ul>
@@ -144,7 +239,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">A volcano, on your wrist.</p>
     <p>Light, textured and full of tiny holes: every one is a gas bubble trapped the moment fire turned to rock. Black, or naturally rust-red where hot iron met air. Our lava is not dyed.</p>
     <p class="wear"><b>Wear it with:</b> Black lava with a black watch for the full dark look. Rust lava to warm up denim and khaki.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Chyulu Black</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/chyulu-black-lava-stone-bracelet?utm_source=stone_guide">Order Chyulu Black</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Hawaiʻi:</b> people believe volcanic rock belongs to Pele, goddess of fire, and that taking lava rock home brings bad luck until it's returned. Packages of rock are still posted back to the national park every year.</li><li><b>Today,</b> crystal lovers call lava a grounding stone that keeps you steady when life moves fast. Add a drop of perfume or essential oil: the pores hold the scent all day.</li></ul>
@@ -162,7 +257,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Glass, made by a volcano.</p>
     <p>Obsidian is natural volcanic glass, and Kenya's Rift Valley is one of the richest obsidian landscapes on Earth. People here were shaping it a million years ago. Mahogany obsidian mixes glossy black with warm red-brown.</p>
     <p class="wear"><b>Wear it with:</b> Rich browns, cream, gold jewellery, evening wear. It shines like a polished watch face.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Njorowa Ember</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/njorowa-ember-mahogany-obsidian-stone-bracelet?utm_source=stone_guide">Order Njorowa Ember</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Aztec Mexico:</b> polished obsidian mirrors belonged to Tezcatlipoca, the "Smoking Mirror", a god of sorcerers.</li><li><b>Elizabethan England:</b> Queen Elizabeth I's adviser John Dee used an Aztec obsidian mirror to try to see spirits. It's now in the British Museum.</li><li><b>Today,</b> crystal lovers call obsidian a protective stone that shows you the truth about yourself. Mahogany obsidian is linked with strength and steadiness.</li></ul>
@@ -180,7 +275,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">The green that grew from copper.</p>
     <p>Rings and swirls of deep green, built layer by layer over thousands of years. Much of the world's malachite comes from Africa's Copperbelt in Congo and Zambia. Ancient Egyptians ground it into green eye paint.</p>
     <p class="wear"><b>Wear it with:</b> Bold enough to wear alone. Lovely with white, gold and black.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Msitu Malachite</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/msitu-malachite-stone-bracelet?utm_source=stone_guide">Order Msitu Malachite</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Rome:</b> people believed malachite worn as an amulet guarded children and kept danger away.</li><li><b>Europe:</b> parents hung malachite beads on babies' cradles to keep off evil spirits and bring calm sleep.</li><li><b>Parts of Italy:</b> people wore eye-shaped malachite set in silver against the evil eye.</li><li><b>Today,</b> crystal lovers call it the stone of transformation and protection.</li></ul>
@@ -198,7 +293,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">The blue of pharaohs.</p>
     <p>Deep royal blue with flecks that shine like gold. Lapis has been mined in the mountains of Afghanistan for 6,000 years, and it's the blue around the eyes of Tutankhamun's golden mask.</p>
     <p class="wear"><b>Wear it with:</b> Navy, white and gold. One lapis bracelet with a white shirt is all it takes.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Watamu Deep</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/watamu-deep-lapis-lazuli-stone-bracelet?utm_source=stone_guide">Order Watamu Deep</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Egypt:</b> people carved lapis into scarabs, believing they protected and renewed the wearer. Its blue was tied to the night sky and the gods.</li><li><b>Ancient Sumer (today's Iraq):</b> people believed lapis kept sadness away and guarded against evil.</li><li><b>Today,</b> crystal lovers call lapis the stone of wisdom and truth, a stone for kings.</li></ul>
@@ -216,7 +311,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Calm, in two shades of blue.</p>
     <p>Lapis lazuli's cousin: a rich blue stone with white veins like clouds. Choose Diani Denim (blue and white, like denim on white sand) or Anga Blue (soft sky blue).</p>
     <p class="wear"><b>Wear it with:</b> The easiest blue to wear: jeans, white shirts, linen, beachwear.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Diani Denim</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/diani-denim-sodalite-stone-bracelet?utm_source=stone_guide">Order Diani Denim</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Royal Britain, early 1900s:</b> sodalite from Bancroft, Canada is said to have been chosen to decorate Marlborough House in London after the Princess of Wales admired it. It's still called "Princess Blue".</li><li><b>Today,</b> crystal lovers call sodalite the stone of calm, clear thinking and honest words.</li></ul>
@@ -234,7 +329,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Iron, polished to a mirror.</p>
     <p>Heavy, cool and shining like polished steel. Hematite is iron oxide, and its name comes from the Greek for blood, because crushed it turns blood-red.</p>
     <p class="wear"><b>Wear it with:</b> Silver watches, black and grey suits, monochrome outfits.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Chuma Link</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/chuma-link-hematite-stone-bracelet?utm_source=stone_guide">Order Chuma Link</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Rome:</b> some people believed hematite, made into an ointment, helped soldiers win battles and eased eye and liver troubles. They said the best came from Ethiopia, Arabia and Africa.</li><li><b>Since the Stone Age:</b> people have ground it into red ochre for cave art and body paint, among the oldest colours humans used.</li><li><b>Today,</b> some crystal healers say hematite supports blood circulation, and call it the most grounding stone of all.</li></ul>
@@ -252,7 +347,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">White, with a crackle of black.</p>
     <p>Clean white stone traced with fine grey and black veins, like cracks in fresh snow. First described in Nova Scotia, Canada, in 1868.</p>
     <p class="wear"><b>Wear it with:</b> Brilliant with all-black outfits and summer whites. A calm, clean look.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Lenana Crackle</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/lenana-crackle-howlite-stone-bracelet?utm_source=stone_guide">Order Lenana Crackle</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Today,</b> crystal lovers call howlite the stone of calm and patience, and keep it close for a quiet mind.</li></ul>
@@ -270,7 +365,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">The colour of Tsavo's red earth.</p>
     <p>Brick-red, solid and hard-wearing: red jasper is fine-grained quartz coloured by iron. One of the oldest amulet stones in the world.</p>
     <p class="wear"><b>Wear it with:</b> Earth tones, olive, denim and white. Stacks well with lava and tiger's eye.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Tsavo Clay</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/tsavo-clay-red-jasper-stone-bracelet?utm_source=stone_guide">Order Tsavo Clay</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Egypt:</b> a knot of blood-red jasper, the tyet or "knot of Isis", was placed at the throat of the dead in the belief that it gave them the protection of the goddess Isis.</li><li><b>Today,</b> crystal lovers call red jasper the stone of endurance and stamina, for days that run long.</li></ul>
@@ -288,7 +383,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">A sunset in every bead.</p>
     <p>Warm orange and red with soft bands of light. Carnelian has been treasured for at least 4,600 years: carnelian beads from the Indus Valley were buried in the royal graves of Ur.</p>
     <p class="wear"><b>Wear it with:</b> Whites, denim, khaki and beach days. A natural for coast season.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Malindi Sunset</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/malindi-sunset-carnelian-agate-stone-bracelet?utm_source=stone_guide">Order Malindi Sunset</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Islamic tradition:</b> the Prophet Muhammad is reported to have worn a silver ring set with an Abyssinian stone, taken to be carnelian (aqeeq). Aqeeq rings are loved across the Muslim world to this day.</li><li><b>Ancient Sicily and Rome:</b> people believed agate protected against the bites of spiders and scorpions, and that it could turn away storms.</li><li><b>Today,</b> crystal lovers call carnelian the stone of energy, motivation and confidence.</li></ul>
@@ -306,7 +401,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">A forest inside every bead.</p>
     <p>Soft green threads inside clear stone, like moss or tiny trees. No two beads hold the same garden.</p>
     <p class="wear"><b>Wear it with:</b> Greens, browns, cream and linen. Lovely for anyone who loves plants.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Mau Evergreen</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/mau-evergreen-moss-agate-stone-bracelet?utm_source=stone_guide">Order Mau Evergreen</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Farming communities in Europe:</b> people believed moss agate brought good crops, and hung it on trees and on the horns of cattle.</li><li><b>Today,</b> it's sometimes called the gardener's stone, and crystal lovers call it the stone of growth, new beginnings and patience.</li></ul>
@@ -324,7 +419,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Pink and green, growing together.</p>
     <p>Two colours in one stone: pink feldspar and green epidote, side by side. Named after the Unaka Mountains in the USA, where it was first described in 1874.</p>
     <p class="wear"><b>Wear it with:</b> Perfect for matching sets: one for you, one for the person you're building a life with.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Pwani Sand</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/pwani-sand-unakite-stone-bracelet?utm_source=stone_guide">Order Pwani Sand</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Today,</b> crystal lovers call unakite the stone of balance between heart and mind, and of love and partnership.</li></ul>
@@ -342,7 +437,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Pink, with strength running through it.</p>
     <p>Rose pink with bold black veins. Its name comes from the Greek for rose. Russia's tsars prized it: the tomb of Empress Maria Alexandrovna in St Petersburg is carved from rhodonite.</p>
     <p class="wear"><b>Wear it with:</b> Gorgeous with white, navy and black. A gift that says love without saying it.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Rose Murram</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/rose-murram-rhodonite-stone-bracelet?utm_source=stone_guide">Order Rose Murram</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Imperial Russia:</b> rhodonite from the Ural Mountains was carved for palaces and imperial tombs, a stone fit for royalty.</li><li><b>Today,</b> crystal lovers call rhodonite the stone of compassion, forgiveness and love.</li></ul>
@@ -360,7 +455,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Every bead holds a landscape.</p>
     <p>Tan, cream and brown patterns that look like hills, rivers and deserts. Look closely: each bead is its own little map.</p>
     <p class="wear"><b>Wear it with:</b> Earth tones, safari colours, linen and leather.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Samburu Map</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/samburu-map-picture-jasper-stone-bracelet?utm_source=stone_guide">Order Samburu Map</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Egypt:</b> jasper was one of the great protective stones; a red jasper knot was worn for the protection of Isis.</li><li><b>Today,</b> crystal lovers call picture jasper the landscape stone, for calm, grounding and seeing the bigger picture.</li></ul>
@@ -378,7 +473,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">All the colours of the land.</p>
     <p>Swirls of forest green, earth red and cream in one stone. Aberdare Pine goes deep green; Kerio Earth carries the warm earth tones of the valley.</p>
     <p class="wear"><b>Wear it with:</b> Olive, khaki, brown leather, weekend wear.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Aberdare Pine</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/aberdare-pine-fancy-jasper-stone-bracelet?utm_source=stone_guide">Order Aberdare Pine</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Ancient Egypt:</b> jasper was one of the great protective stones; a red jasper knot was worn for the protection of Isis.</li><li><b>Today,</b> crystal lovers call jasper the nurturing, grounding stone that steadies you through long days.</li></ul>
@@ -396,7 +491,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Brush strokes in stone.</p>
     <p>Matte grey with dark lines that look painted by hand, which is how it got its name. A quiet, modern look.</p>
     <p class="wear"><b>Wear it with:</b> Grey suits, black tees, minimalist outfits.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Mvua Slate</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/mvua-slate-picasso-jasper-stone-bracelet?utm_source=stone_guide">Order Mvua Slate</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Today,</b> crystal lovers call it the artist's stone, for creativity and fresh starts.</li></ul>
@@ -414,7 +509,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Soft pink, with stripes.</p>
     <p>Blush pink with dark stripes and speckles, like the flats of Lake Magadi.</p>
     <p class="wear"><b>Wear it with:</b> Pastels, white, denim. Sweet stacked with pink opal.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Magadi Dust</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/magadi-dust-pink-zebra-jasper-stone-bracelet?utm_source=stone_guide">Order Magadi Dust</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Today,</b> crystal lovers call it a stone of love and kindness.</li></ul>
@@ -432,7 +527,7 @@ p { margin: 0 0 2mm; }
     <p class="headline">Soft pink, like Bogoria's flamingos.</p>
     <p>A gentle, milky pink stone. Pink opal is best known from the Andes in Peru.</p>
     <p class="wear"><b>Wear it with:</b> White, cream and soft colours. Lovely as a gift.</p>
-    <a class="btn small" href="https://beadsworldafrica.co.ke">Order Bogoria Blush</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
+    <a class="btn small" href="https://beadsworldafrica.co.ke/product/bogoria-blush-pink-opal-stone-bracelet?utm_source=stone_guide">Order Bogoria Blush</a> <a class="btn small ghost" href="https://wa.me/254745474586">Ask on WhatsApp</a>
     <div class="belief">
       <div class="bh">What people believe</div>
       <ul><li><b>Today,</b> crystal lovers call pink opal the stone of gentle love and calm, kind to the heart.</li></ul>
@@ -466,4 +561,109 @@ p { margin: 0 0 2mm; }
   <a class="btn ghostlight" href="https://wa.me/254745474586">WhatsApp +254 745 474 586</a>
   <p class="social">Instagram · Facebook · TikTok: @beadsworldafrica</p>
   <p class="disc light">Beliefs are shared as history and culture, not as medical advice. No stone treats or cures any condition.</p>
-</section></body></html>
+</section>
+<button class="fab fab-share" id="shareBtn" aria-label="Share this guide"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+<div class="sharebox" id="shareBox" hidden>
+  <a id="shareWa" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <button id="shareCopy" type="button">Copy link</button>
+</div>
+<button class="fab fab-next" id="nextBtn" aria-label="Next section"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var URL_ = "https://beadsworldafrica.co.ke/stone-guide";
+  var TEXT = "Find your stone: what people have believed about each stone for centuries, from Beads World Africa.";
+
+  /* analytics, honouring the site's Turn off */
+  var allowed = true;
+  try { allowed = localStorage.getItem("bwa_marketing_consent") !== "declined"; } catch (e) {}
+  function ev(name, params) { if (window.gtag) gtag("event", name, params || {}); }
+  if (allowed) {
+    var g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-4HNRWEMRVY";
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-4HNRWEMRVY", { page_title: "Stone guide" });
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq("init", "2315602975933818"); fbq("track", "PageView");
+  }
+
+  /* toast */
+  var toastEl = document.getElementById("toast"), tt;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove("on"); }, 1800); }
+
+  /* light copy protection */
+  ["contextmenu", "dragstart", "copy", "cut", "selectstart"].forEach(function (t) {
+    document.addEventListener(t, function (e) { e.preventDefault(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ["s", "p", "c", "u", "a"].indexOf(k) > -1) { e.preventDefault(); toast("Share the link instead"); }
+  });
+
+  /* share */
+  var box = document.getElementById("shareBox");
+  var wa = document.getElementById("shareWa");
+  wa.href = "https://wa.me/?text=" + encodeURIComponent(TEXT + " " + URL_ + "?utm_source=whatsapp&utm_medium=share");
+  wa.addEventListener("click", function () { ev("share", { method: "whatsapp", content_type: "stone_guide" }); box.hidden = true; });
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      navigator.share({ title: "Find Your Stone", text: TEXT, url: URL_ + "?utm_source=share&utm_medium=native" })
+        .then(function () { ev("share", { method: "native", content_type: "stone_guide" }); }).catch(function () {});
+    } else { box.hidden = !box.hidden; }
+  });
+  document.getElementById("shareCopy").addEventListener("click", function () {
+    var link = URL_ + "?utm_source=link&utm_medium=share";
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast("Link copied"); }, function () { prompt("Copy this link:", link); });
+    ev("share", { method: "copy_link", content_type: "stone_guide" }); box.hidden = true;
+  });
+
+  /* scroll: next section, then back to top */
+  var secs = Array.prototype.slice.call(document.querySelectorAll("body > section"));
+  var next = document.getElementById("nextBtn");
+  function nextSection() {
+    var y = window.scrollY + 12;
+    for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top + window.scrollY > y) return secs[i];
+    return null;
+  }
+  function update() {
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    next.classList.toggle("up", atEnd);
+    next.setAttribute("aria-label", atEnd ? "Back to top" : "Next section");
+  }
+  next.addEventListener("click", function () {
+    if (next.classList.contains("up")) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    var s = nextSection(); if (s) s.scrollIntoView({ behavior: "smooth" });
+  });
+  var cue = document.querySelector(".scrollcue");
+  if (cue) cue.addEventListener("click", function () { if (secs[1]) secs[1].scrollIntoView({ behavior: "smooth" }); });
+  window.addEventListener("scroll", update, { passive: true }); update();
+
+  /* how far people read, which stones they reach, what they tap */
+  var seen = {};
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var h = en.target.querySelector(".herotext h2");
+        var name = h ? h.textContent : null;
+        if (name && !seen[name]) { seen[name] = 1; ev("stone_guide_view_stone", { stone: name }); }
+      });
+    }, { threshold: 0.4 });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+  var marks = [25, 50, 75, 100], hit = {};
+  window.addEventListener("scroll", function () {
+    var pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+    marks.forEach(function (m) { if (pct >= m - 1 && !hit[m]) { hit[m] = 1; ev("stone_guide_scroll", { percent: m }); } });
+  }, { passive: true });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a || !a.href) return;
+    if (a.href.indexOf("wa.me/254") > -1) ev("whatsapp_click", { source: "stone_guide" });
+    else if (a.href.indexOf("/product/") > -1) ev("stone_guide_order_click", { bracelet: a.textContent.replace("Order ", "") });
+  });
+})();
+</script>
+</body></html>
