@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-04] — Admin Catalogue Search
+
+- `/admin/products?q=` searches title or SKU (case-insensitive, `ilike`), keeps the query across pages, and has a Clear link. Characters other than letters, numbers, spaces, apostrophes and hyphens are dropped so they can't break the PostgREST `or` filter.
+
 ### [2026-12-04] — Stock Status Set by Hand; "I Want This One" on Sold-Out Bracelets
 
 - **Why**: owner: some pieces sell out fast, a new supplier can be found any day, and many requests for one bracelet are a signal to source it. No stock numbers on the site.

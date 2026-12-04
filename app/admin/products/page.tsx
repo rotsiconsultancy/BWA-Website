@@ -13,15 +13,27 @@ const PAGE_SIZE = 10;
 export default async function AdminProducts({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string; error?: string; page?: string }>;
+  searchParams: Promise<{
+    created?: string;
+    error?: string;
+    page?: string;
+    q?: string;
+  }>;
 }) {
   const params = await searchParams;
   const page = Math.max(1, parseInt(params.page || "1", 10));
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
+  // Search by name or SKU; characters that would break the filter are dropped.
+  const q = (params.q || "")
+    .replace(/[^\p{L}\p{N}\s'-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+
   const { admin } = await requireAdmin();
-  const { data: products, count: totalCount } = await admin
+  let query = admin
     .from("products")
     .select(
       "id,title,sku,active,availability,price,price_kes,price_usd",
@@ -29,6 +41,8 @@ export default async function AdminProducts({
     )
     .order("created_at", { ascending: false })
     .range(from, to);
+  if (q) query = query.or(`title.ilike.%${q}%,sku.ilike.%${q}%`);
+  const { data: products, count: totalCount } = await query;
 
   const totalPages = Math.ceil((totalCount || 0) / PAGE_SIZE);
 
@@ -51,14 +65,28 @@ export default async function AdminProducts({
           unique SKU/slug.
         </p>
       )}
-      <div className="admin-list-toolbar">
+      <form
+        className="admin-list-toolbar admin-designs-search"
+        action="/admin/products"
+      >
         <p>
           {totalCount || 0} product{totalCount === 1 ? "" : "s"}
+          {q ? ` matching “${q}”` : ""}
+          {q && (
+            <>
+              {" · "}
+              <Link href="/admin/products">Clear</Link>
+            </>
+          )}
         </p>
-        <span className="admin-toolbar-note">
-          Select Edit to manage product copy, imagery, tags, pricing, and stock.
-        </span>
-      </div>
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          placeholder="Search by name or SKU, e.g. Simba"
+          aria-label="Search products by name or SKU"
+        />
+      </form>
       <div className="admin-table admin-products-table">
         <div className="admin-table-head">
           <span>Product</span>
@@ -127,7 +155,12 @@ export default async function AdminProducts({
               Edit product →
             </Link>
           </div>
-        )) || <p className="admin-table-empty">No products yet.</p>}
+        ))}
+        {!products?.length && (
+          <p className="admin-table-empty">
+            {q ? `No product matches “${q}”.` : "No products yet."}
+          </p>
+        )}
       </div>
       <AdminPagination
         currentPage={page}
