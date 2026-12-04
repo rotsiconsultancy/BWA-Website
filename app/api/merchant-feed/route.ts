@@ -135,7 +135,6 @@ function buildItem(args: ItemArgs): string {
     image,
     additionalImages,
     kesPrice,
-    usdPrice,
     availability,
     stoneTypes,
   } = args;
@@ -157,11 +156,9 @@ function buildItem(args: ItemArgs): string {
 
   // Google requires price in "AMOUNT CURRENCY" format, e.g. "3500 KES"
   const priceTag = `    <g:price>${kesPrice.toFixed(2)} KES</g:price>`;
-  // Optional: also submit USD if we have it (helps with international shopping)
-  const usdTag =
-    usdPrice !== null
-      ? `    <g:sale_price>${usdPrice.toFixed(2)} USD</g:sale_price>`
-      : "";
+  // KES only. Every price attribute must share one currency, and sale_price
+  // means a discount, so the USD price is never sent here (it made Google
+  // reject 50 of 64 items as "Inconsistent currencies", 2026-12-04).
 
   return `  <item>
     <g:id>${x(id)}</g:id>${itemGroupId ? `\n    <g:item_group_id>${x(itemGroupId)}</g:item_group_id>` : ""}
@@ -170,7 +167,7 @@ function buildItem(args: ItemArgs): string {
     <g:link>${BASE_URL}/product/${x(slug)}</g:link>
     <g:image_link>${x(absoluteImage(image))}</g:image_link>
 ${additionalImageTags ? additionalImageTags + "\n" : ""}${priceTag}
-${usdTag ? usdTag + "\n" : ""}    <g:availability>${availability}</g:availability>
+    <g:availability>${availability}</g:availability>
     <g:condition>new</g:condition>
     <g:brand>${x(BRAND)}</g:brand>
     <g:google_product_category>${GOOGLE_CATEGORY}</g:google_product_category>
