@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-04] — Shareable Stone Guide at /stone-guide
+
+- **What**: `public/stone-guide/index.html` + `img/` is a static copy of the sales stone guide (`Assets/stones/guides/sales-stone-guide.html`), served at `/stone-guide` by a rewrite in `next.config.ts`. Added viewport, share-preview tags (og image Simba Gold), canonical, `noindex, follow` (so it doesn't compete with `/stone-meanings`), centred on desktop. Images use absolute `/stone-guide/img/` paths, since the page is served without a trailing slash. Regenerate with `python3 publish_web.py` in `Assets/stones/guides/` after `build_sales.py`. No GA4/Pixel on this page (plain HTML). Commit `b26fc41`, live: 150 images load, no sideways scroll on phones.
+
 ### [2026-12-04] — Meta Pixel IDs Match the Catalogue Feed
 
 - **Why**: Meta's catalogue (Catalogue_Products 2063580904304141) now reads `/api/merchant-feed`, where each size option is an item (`g:id` = variant id) grouped by bracelet (`g:item_group_id` = product id). Pixel events must name the same IDs for catalogue matching and retargeting.
