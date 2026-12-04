@@ -64,6 +64,7 @@ export default function ProductDetail({
         value: price,
         currency,
         content_ids: [product.id],
+        content_type: "product_group",
         contents: [{ id: product.id, item_price: price }],
       });
   }, [currency, product.id, prices.KES, prices.USD]);

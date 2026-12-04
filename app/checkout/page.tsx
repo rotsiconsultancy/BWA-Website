@@ -105,6 +105,7 @@ export default function CheckoutPage() {
       value: subtotal,
       currency,
       content_ids: items.map((line) => line.variantId),
+      content_type: "product",
       contents: items.map((line) => ({
         id: line.variantId,
         quantity: line.quantity,
@@ -246,6 +247,7 @@ export default function CheckoutPage() {
         value: Number(data.total),
         currency,
         content_ids: items.map((line) => line.variantId),
+        content_type: "product",
         contents: items.map((line) => ({
           id: line.variantId,
           quantity: line.quantity,

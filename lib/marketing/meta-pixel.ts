@@ -31,6 +31,9 @@ export function trackMetaEvent(
     currency?: StoreCurrency;
     content_ids?: string[];
     contents?: MetaContent[];
+    // Must match the catalogue feed: each size option is an item (variant id),
+    // grouped by bracelet (product id). "product_group" when sending product ids.
+    content_type?: "product" | "product_group";
   },
 ) {
   if (window.fbq) window.fbq("track", event, parameters);
