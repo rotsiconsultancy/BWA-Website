@@ -32,6 +32,15 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-04] — Stock Status Set by Hand; "I Want This One" on Sold-Out Bracelets
+
+- **Why**: owner: some pieces sell out fast, a new supplier can be found any day, and many requests for one bracelet are a signal to source it. No stock numbers on the site.
+- **What**: `products.availability` now drives the storefront (`in_stock` Available, new `low_stock` "Only a few left", `unavailable` "Sold out for now"); stock numbers are kept in admin for records only and never shown or checked. `lib/commerce/stock-status.ts` maps values; `CommerceProduct.stockStatus`; variant `available` = active and not sold out. Product page: status line under the price; sold out swaps the fit and bag controls for `StockInterestForm` (first name, WhatsApp, optional news consent, honeypot) and "Wear one of these while you wait" picks the closest available stones (shared stone, colour, style). Catalogue cards use `ProductBadge`; Journal cards link "Sold out for now · Want it?" to `#want-this`. Removed the old "Only N remaining" text and the stock cap on quantity (now 10). Checkout refuses only sold-out products, not counts. JSON-LD: LimitedAvailability for low, OutOfStock for sold out.
+- **Data**: `POST /api/stock-interest` → `register_stock_interest` RPC (one waiting row per number per bracelet, 10 a day per number) into `stock_interest` (RLS, service role only). GA4 `stock_interest_submit`.
+- **Admin**: Catalogue list has a status select per product (`updateProductAvailability`, audit-logged); the edit form has "Status on the site". New `/admin/waiting` ranks bracelets by people waiting, with a WhatsApp button per person (back-in-stock text once the status is no longer sold out) and Mark messaged. Overview card now counts people waiting.
+- **SQL**: `../Website-data/stock-status-2026-12-04/1-add-stock-status.sql` (owner runs; until then "Running low" can't be saved and the form shows a try-again error).
+- **Checked**: tsc, 45 tests, production build; local at 375 px with two forced states (reverted): badges, low note, sold-out form, similar stones, no sideways scroll.
+
 ### [2026-12-02] — Women's Day and Mother's Day Pages; Mother's Day and Men's Day Guides
 
 - `/gifts/womens-day` (2027-03-08) and `/gifts/mothers-day` (2027-05-09) added to `giftOccasions`, both in the footer Gifts column. Journal: `mothers-day-gifts-for-mum-kenya`, `mothers-day-gift-from-the-kids-kenya` (family stack table), `gifts-for-new-mum-kenya` (smooth beads around babies), `international-mens-day-gifts-kenya` (19 November). Photos are placeholders from the 27 Oct shoot (the photographer's hands); swap in the owner's women's shoot when it lands (`../Assets/shoot-briefs/womens-gifting-shoot.md`).

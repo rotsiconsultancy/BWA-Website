@@ -9,11 +9,15 @@ export type ProductTaxonomy = {
   recipient?: string[];
 };
 
+/** Set by hand in admin (owner, 2026-12-04); the site shows no stock numbers. */
+export type StockStatus = "available" | "low" | "sold_out";
+
 export type CommerceVariant = {
   id: string;
   name: string;
   sku: string;
   priceAdjustments: import("@/lib/commerce/money").Prices;
+  /** Kept from the database but never shown or used to decide what sells. */
   stock: number;
   available: boolean;
 };
@@ -37,6 +41,8 @@ export type CommerceProduct = ProductTaxonomy & {
   featured: boolean;
   trending: boolean;
   active: boolean;
+  /** Missing on the built-in fallback catalogue: treated as available. */
+  stockStatus?: StockStatus;
   variants: CommerceVariant[];
 };
 

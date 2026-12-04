@@ -1,6 +1,10 @@
 import PageHeader from "@/components/admin/PageHeader";
 import AdminPagination from "@/components/admin/AdminPagination";
-import { updateProductPrices } from "@/app/admin/products/actions";
+import {
+  updateProductAvailability,
+  updateProductPrices,
+} from "@/app/admin/products/actions";
+import { STOCK_STATUS_OPTIONS } from "@/lib/commerce/stock-status";
 import { requireAdmin } from "@/lib/admin/auth";
 import Link from "next/link";
 
@@ -20,7 +24,7 @@ export default async function AdminProducts({
   const { data: products, count: totalCount } = await admin
     .from("products")
     .select(
-      "id,title,sku,active,price,price_kes,price_usd,product_variants(title,stock_quantity,reserved_quantity)",
+      "id,title,sku,active,availability,price,price_kes,price_usd",
       { count: "exact" },
     )
     .order("created_at", { ascending: false })
@@ -32,8 +36,8 @@ export default async function AdminProducts({
     <div className="admin-page">
       <PageHeader
         eyebrow="Catalogue"
-        title="Products & stock"
-        description="Manage live BWA storefront products, prices, stock, and variants."
+        title="Products & status"
+        description="Manage live BWA storefront products, prices and stock status. The site never shows stock numbers."
         action={{ href: "/admin/products/new", label: "Create product" }}
       />
       {params.created && (
@@ -60,7 +64,7 @@ export default async function AdminProducts({
           <span>Product</span>
           <span>State</span>
           <span>Store prices</span>
-          <span>Variants</span>
+          <span>Status on site</span>
           <span>Manage</span>
         </div>
         {products?.map((product: any) => (
@@ -99,16 +103,23 @@ export default async function AdminProducts({
               </label>
               <button type="submit">Save</button>
             </form>
-            <span>
-              {product.product_variants
-                ?.map(
-                  (variant: any) =>
-                    variant.title +
-                    ": " +
-                    (variant.stock_quantity - variant.reserved_quantity),
-                )
-                .join(" · ")}
-            </span>
+            <form
+              action={updateProductAvailability}
+              className="admin-price-editor"
+            >
+              <input type="hidden" name="product_id" value={product.id} />
+              <label>
+                <span>Status</span>
+                <select name="availability" defaultValue={product.availability}>
+                  {STOCK_STATUS_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label.split(" (")[0]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="submit">Set</button>
+            </form>
             <Link
               className="admin-table-action"
               href={`/admin/products/${product.id}`}

@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { TAXONOMIES } from "@/lib/commerce/taxonomy";
 import { requireAdmin } from "@/lib/admin/auth";
 import { DESIGN_FIELDS, readDesignFields } from "@/lib/admin/design-fields";
+import { isStockStatusDb } from "@/lib/commerce/stock-status";
 
 const taxonomies = TAXONOMIES.map((t) => t.name);
 
@@ -154,7 +155,10 @@ export async function createProduct(
     featured: formData.get("featured") === "on",
     is_trending: formData.get("trending") === "on",
     active: publish,
-    availability: stock > 0 ? "in_stock" : "unavailable",
+    // Set by hand (owner, 2026-12-04); stock numbers no longer decide it.
+    availability: isStockStatusDb(value(formData, "availability"))
+      ? value(formData, "availability")
+      : "in_stock",
     seo_title: value(formData, "seo_title") || title,
     seo_description:
       value(formData, "seo_description") ||
@@ -318,7 +322,10 @@ export async function updateProduct(
     featured: formData.get("featured") === "on",
     is_trending: formData.get("trending") === "on",
     active: publish,
-    availability: stock > 0 ? "in_stock" : "unavailable",
+    // Set by hand (owner, 2026-12-04); stock numbers no longer decide it.
+    availability: isStockStatusDb(value(formData, "availability"))
+      ? value(formData, "availability")
+      : "in_stock",
     seo_title: value(formData, "seo_title") || title,
     seo_description:
       value(formData, "seo_description") ||
@@ -460,4 +467,38 @@ export async function updateProductPrices(formData: FormData) {
   revalidatePath("/bracelets");
   revalidatePath("/shop");
   revalidatePath("/admin/products");
+}
+
+/** Quick status change from the catalogue list (owner, 2026-12-04). */
+export async function updateProductAvailability(formData: FormData) {
+  const { admin, profile, user } = await requireAdmin();
+  if (!["owner", "commerce_manager"].includes(profile.role)) return;
+  const productId = value(formData, "product_id");
+  const availability = value(formData, "availability");
+  if (!productId || !isStockStatusDb(availability)) return;
+  const { data: previous } = await admin
+    .from("products")
+    .select("slug,availability")
+    .eq("id", productId)
+    .maybeSingle();
+  if (!previous) return;
+  const { error } = await admin
+    .from("products")
+    .update({ availability })
+    .eq("id", productId);
+  if (error) return;
+  await admin.from("admin_audit_log").insert({
+    actor_id: user.id,
+    entity_type: "product",
+    entity_id: productId,
+    action: "updated_stock_status",
+    before_value: { availability: previous.availability },
+    after_value: { availability },
+  });
+  revalidatePath("/");
+  revalidatePath("/bracelets");
+  revalidatePath("/shop");
+  revalidatePath(`/product/${previous.slug}`);
+  revalidatePath("/admin/products");
+  revalidatePath("/admin/waiting");
 }

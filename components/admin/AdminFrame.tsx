@@ -15,6 +15,7 @@ import {
   Users,
   Star,
   QrCode,
+  BellRing,
 } from "lucide-react";
 
 const navigation = [
@@ -22,6 +23,7 @@ const navigation = [
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/products", label: "Catalogue", icon: Package },
+  { href: "/admin/waiting", label: "Waiting lists", icon: BellRing },
   { href: "/admin/pricing", label: "Pricing", icon: Calculator },
   { href: "/admin/discounts", label: "Offers", icon: TicketPercent },
   { href: "/admin/designs", label: "Designs", icon: Palette },

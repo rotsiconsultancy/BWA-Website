@@ -13,7 +13,7 @@ export default async function AdminProductEdit({
   const { productId } = await params;
   const { admin } = await requireAdmin();
   const fields =
-    "id,title,slug,sku,subtitle,descriptor,story,details,price,price_kes,price_usd,featured,is_trending,active,seo_title,seo_description,energy_vibe,intention,stone_type,color_palette,style_tags,wrist_fits,occasion,recipient,product_images(url,alt_text,kind,sort_order),product_variants(id,title,sku,price_adjustment_kes,price_adjustment_usd,stock_quantity)";
+    "id,title,slug,sku,subtitle,descriptor,story,details,price,price_kes,price_usd,featured,is_trending,active,availability,seo_title,seo_description,energy_vibe,intention,stone_type,color_palette,style_tags,wrist_fits,occasion,recipient,product_images(url,alt_text,kind,sort_order),product_variants(id,title,sku,price_adjustment_kes,price_adjustment_usd,stock_quantity)";
   // The Design Your Own fields exist once supabase/schema.sql's 2026-10-30
   // block has been run; until then the form leaves them out.
   const withDesign = await admin

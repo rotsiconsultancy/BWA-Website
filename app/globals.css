@@ -8609,3 +8609,71 @@ body {
 .price-list-page .gift-table a {
   color: var(--color-forest);
 }
+
+/* Stock status (owner, 2026-12-04): no numbers, a status set by hand. */
+.product-stock-note {
+  margin: calc(var(--space-2) * -1) 0 var(--space-3);
+  color: var(--color-forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.product-stock-note--out {
+  color: var(--color-muted);
+}
+.stock-interest {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--rule) solid var(--color-line);
+  background: var(--color-paper-deep);
+  scroll-margin-top: 120px;
+}
+.stock-interest p {
+  margin: 0;
+  line-height: 1.6;
+}
+.stock-interest-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-forest);
+}
+.stock-interest .btn {
+  width: 100%;
+}
+.catalogue-product-media span.catalogue-badge--out {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.admin-waiting {
+  margin-bottom: var(--space-4);
+}
+.admin-waiting-list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.admin-waiting-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+.admin-waiting-list span {
+  display: grid;
+  gap: 2px;
+}
+.admin-waiting-list small {
+  color: var(--color-muted);
+}
+.admin-waiting-all {
+  margin-top: var(--space-3);
+}
+@media (max-width: 640px) {
+  .admin-waiting-list li {
+    grid-template-columns: 1fr;
+  }
+}

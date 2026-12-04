@@ -62,6 +62,15 @@ export default function JournalProductCard({
           <Money prices={product.prices} />
         </strong>
         <div className="journal-product-actions">
+          {!variant ? (
+            <Link
+              href={`/product/${product.slug}#want-this`}
+              className="btn btn-primary"
+              onClick={() => track("view_product")}
+            >
+              Sold out for now · Want it?
+            </Link>
+          ) : (
           <button
             type="button"
             className="btn btn-primary"
@@ -81,8 +90,9 @@ export default function JournalProductCard({
               });
             }}
           >
-            {variant ? "Add to bag" : "Sold out"}
+            Add to bag
           </button>
+          )}
           <Link
             href={`/product/${product.slug}`}
             onClick={() => track("view_product")}

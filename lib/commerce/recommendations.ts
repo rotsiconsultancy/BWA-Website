@@ -36,9 +36,7 @@ export function recommendProducts(
     .filter(
       (product) =>
         product.active &&
-        product.variants.some(
-          (variant) => variant.available && variant.stock > 0,
-        ),
+        product.variants.some((variant) => variant.available),
     )
     .map((product) => {
       const score = answers.reduce(

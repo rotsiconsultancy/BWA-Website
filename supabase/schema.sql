@@ -14,7 +14,7 @@ create table if not exists public.products (
   price numeric(10,2) not null check (price >= 0), price_kes numeric(10,2) not null check (price_kes >= 0), price_usd numeric(10,2) check (price_usd >= 0), cost_price numeric(10,2), currency text not null default 'KES',
   story text, description text, details text[] not null default '{}', featured boolean not null default false,
   is_trending boolean not null default false, active boolean not null default false,
-  availability text not null default 'in_stock' check (availability in ('in_stock','made_to_order','preorder','unavailable')),
+  availability text not null default 'in_stock' check (availability in ('in_stock','low_stock','made_to_order','preorder','unavailable')),
   seo_title text, seo_description text, energy_vibe text[] not null default '{}',
   intention text[] not null default '{}', stone_type text[] not null default '{}',
   color_palette text[] not null default '{}', style_tags text[] not null default '{}',
@@ -822,3 +822,67 @@ select
 from public.qr_links l;
 revoke all on public.qr_link_stats from anon, authenticated;
 grant select on public.qr_link_stats to service_role;
+
+-- Stock status and "I want this one" (2026-12-04): availability is set by hand in admin;
+-- stock numbers are not used by the storefront or checkout.
+-- 2. One row per person asking for a sold-out bracelet.
+create table if not exists public.stock_interest (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.products(id) on delete cascade,
+  first_name text not null check (char_length(first_name) between 1 and 60),
+  phone text not null check (phone ~ '^254[17][0-9]{8}$'),
+  marketing_consent boolean not null default false,
+  consent_text text,
+  status text not null default 'waiting' check (status in ('waiting','messaged')),
+  created_at timestamptz not null default now(),
+  messaged_at timestamptz
+);
+-- The same number asking twice for the same bracelet is one person waiting.
+create unique index if not exists stock_interest_waiting_once
+  on public.stock_interest (product_id, phone) where status = 'waiting';
+create index if not exists stock_interest_product_idx
+  on public.stock_interest (product_id, status, created_at);
+create index if not exists stock_interest_phone_idx
+  on public.stock_interest (phone, created_at desc);
+-- Only the server (service role) reads or writes it; no public access.
+alter table public.stock_interest enable row level security;
+
+-- 3. Save a request. Returns 'saved' or 'already'. Caps one number at 10 requests a day.
+create or replace function public.register_stock_interest(
+  p_product_id uuid,
+  p_first_name text,
+  p_phone text,
+  p_consent boolean,
+  p_consent_text text
+) returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_status text;
+begin
+  select availability into v_status from products where id = p_product_id and active;
+  if v_status is null then
+    raise exception 'INTEREST_NOT_FOUND';
+  end if;
+  if (select count(*) from stock_interest
+      where phone = p_phone and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'INTEREST_TOO_MANY';
+  end if;
+  if exists (select 1 from stock_interest
+             where product_id = p_product_id and phone = p_phone and status = 'waiting') then
+    update stock_interest
+       set first_name = p_first_name,
+           marketing_consent = marketing_consent or p_consent,
+           consent_text = case when p_consent then p_consent_text else consent_text end
+     where product_id = p_product_id and phone = p_phone and status = 'waiting';
+    return 'already';
+  end if;
+  insert into stock_interest (product_id, first_name, phone, marketing_consent, consent_text)
+  values (p_product_id, p_first_name, p_phone, p_consent, case when p_consent then p_consent_text end);
+  return 'saved';
+end;
+$$;
+revoke all on function public.register_stock_interest(uuid, text, text, boolean, text) from public;
+grant execute on function public.register_stock_interest(uuid, text, text, boolean, text) to service_role;

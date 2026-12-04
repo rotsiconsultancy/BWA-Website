@@ -21,9 +21,13 @@ import { shoppingFaqs } from "@/lib/commerce/faq";
 import { trackMetaEvent } from "@/lib/marketing/meta-pixel";
 import { productToGa4Item, trackGa4Event } from "@/lib/marketing/ga4";
 import { useEffect, useRef } from "react";
+import StockInterestForm from "@/components/product/StockInterestForm";
+import { LOW_STOCK_LABEL, SOLD_OUT_LABEL } from "@/lib/commerce/stock-status";
 
 // Wrist sizes we make to order (owner, 2026-11-16: any size, about 30 minutes).
 const WRIST_SIZES = [14, 15, 16, 17, 18, 19, 20, 21, 22];
+// No stock numbers on the site (owner, 2026-12-04); a sensible cap per line.
+const MAX_QUANTITY = 10;
 
 export default function ProductDetail({
   product,
@@ -50,6 +54,9 @@ export default function ProductDetail({
         : product.prices.USD + variant.priceAdjustments.USD,
   };
   const discoveryHubs = hubsForProduct(product).slice(0, 3);
+  const soldOut =
+    product.stockStatus === "sold_out" ||
+    !product.variants.some((v) => v.available);
   useEffect(() => {
     const price = prices[currency];
     if (price !== null)
@@ -124,8 +131,24 @@ export default function ProductDetail({
           <p className="product-price">
             <Money prices={prices} />
           </p>
+          {soldOut ? (
+            <p className="product-stock-note product-stock-note--out">
+              {SOLD_OUT_LABEL}
+            </p>
+          ) : (
+            product.stockStatus === "low" && (
+              <p className="product-stock-note">{LOW_STOCK_LABEL}</p>
+            )
+          )}
           <p className="product-story">{product.story}</p>
           <div className="product-rule" />
+          {soldOut ? (
+            <StockInterestForm
+              productId={product.id}
+              productTitle={product.title}
+            />
+          ) : (
+          <>
           <fieldset>
             <legend>Choose your fit</legend>
             <div className="variant-list">
@@ -137,13 +160,7 @@ export default function ProductDetail({
                   className={variantId === item.id ? "is-selected" : ""}
                 >
                   {item.name}
-                  <small>
-                    {item.available
-                      ? item.stock <= 3
-                        ? `Only ${item.stock} remaining`
-                        : "Available"
-                      : "Sold out"}
-                  </small>
+                  <small>{item.available ? "Available" : SOLD_OUT_LABEL}</small>
                 </button>
               ))}
             </div>
@@ -182,7 +199,7 @@ export default function ProductDetail({
               <span>{quantity}</span>
               <button
                 onClick={() =>
-                  setQuantity(Math.min(variant.stock, quantity + 1))
+                  setQuantity(Math.min(MAX_QUANTITY, quantity + 1))
                 }
                 aria-label="Increase quantity"
               >
@@ -212,6 +229,8 @@ export default function ProductDetail({
               Add to bag
             </button>
           </div>
+          </>
+          )}
           <div className="product-assurances">
             <span>
               <ShieldCheck size={17} /> Handmade in Africa
@@ -264,8 +283,14 @@ export default function ProductDetail({
       <section className="container product-related">
         <div className="product-related-head">
           <div>
-            <p className="eyebrow">Wear & stack</p>
-            <h2>Other ways to wear your story.</h2>
+            <p className="eyebrow">
+              {soldOut ? "While you wait" : "Wear & stack"}
+            </p>
+            <h2>
+              {soldOut
+                ? "Wear one of these while you wait."
+                : "Other ways to wear your story."}
+            </h2>
           </div>
           <Link href="/bracelets">View the collection →</Link>
         </div>

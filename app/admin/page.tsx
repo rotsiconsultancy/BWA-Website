@@ -14,7 +14,7 @@ export default async function AdminDashboard() {
   const [
     { count: orders },
     { count: pendingSync },
-    { count: lowStock },
+    { count: waiting },
     { data: recentOrders },
   ] = await Promise.all([
     admin
@@ -31,10 +31,9 @@ export default async function AdminDashboard() {
       .select("*", { count: "exact", head: true })
       .in("status", ["pending", "failed"]),
     admin
-      .from("product_variants")
+      .from("stock_interest")
       .select("*", { count: "exact", head: true })
-      .lte("stock_quantity", 3)
-      .eq("active", true),
+      .eq("status", "waiting"),
     admin
       .from("orders")
       .select(
@@ -63,14 +62,14 @@ export default async function AdminDashboard() {
             Open fulfilment queue <ArrowRight aria-hidden="true" size={14} />
           </small>
         </Link>
-        <Link href="/admin/products" className="admin-stat-card">
+        <Link href="/admin/waiting" className="admin-stat-card">
           <span className="admin-stat-icon">
             <Package aria-hidden="true" size={18} />
           </span>
-          <span>Low stock variants</span>
-          <strong>{lowStock ?? 0}</strong>
+          <span>People waiting for a bracelet</span>
+          <strong>{waiting ?? 0}</strong>
           <small>
-            Review inventory <ArrowRight aria-hidden="true" size={14} />
+            See what to source <ArrowRight aria-hidden="true" size={14} />
           </small>
         </Link>
         <Link href="/admin/sync" className="admin-stat-card">

@@ -147,7 +147,7 @@ export async function calculateCheckout(
   const { data: variants, error } = await supabase
     .from("product_variants")
     .select(
-      "id,title,sku,stock_quantity,reserved_quantity,price_adjustment,price_adjustment_kes,price_adjustment_usd,product_id,products!inner(id,title,price,price_kes,price_usd,active)",
+      "id,title,sku,price_adjustment,price_adjustment_kes,price_adjustment_usd,product_id,products!inner(id,title,price,price_kes,price_usd,active,availability)",
     )
     .in("id", variantIds)
     .eq("active", true);
@@ -165,12 +165,12 @@ export async function calculateCheckout(
     if (
       !line ||
       !product?.active ||
-      Number(variant.stock_quantity) - Number(variant.reserved_quantity) <
-        line.quantity
+      // Stock numbers aren't used (owner, 2026-12-04); only "sold out" stops a sale.
+      product.availability === "unavailable"
     )
       return {
         ok: false,
-        error: "A selected bracelet is no longer available in that quantity.",
+        error: `${product?.title || "A bracelet in your bag"} is sold out for now. Remove it to continue, or ask us on WhatsApp.`,
       };
     const productPrice =
       currency === "USD"

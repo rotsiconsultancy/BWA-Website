@@ -1,4 +1,5 @@
 "use client";
+import ProductBadge from "@/components/commerce/ProductBadge";
 import StoreImage from "@/components/commerce/StoreImage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -119,7 +120,7 @@ export default function ShopCatalogue({
                   alt={`${p.title} bracelet`}
                   sizes="(max-width: 760px) 50vw, (max-width: 1200px) 33vw, 25vw"
                 />
-                {p.trending && <span>In focus</span>}
+                <ProductBadge product={p} />
               </div>
               <div className="catalogue-product-copy">
                 <p>{p.collection}</p>

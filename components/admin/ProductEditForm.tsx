@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  isStockStatusDb,
+  STOCK_STATUS_OPTIONS,
+} from "@/lib/commerce/stock-status";
 import { useActionState, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
 import {
@@ -231,7 +235,24 @@ export default function ProductEditForm({
             />
           </label>
           <label>
-            Current stock
+            Status on the site
+            <select
+              name="availability"
+              defaultValue={
+                isStockStatusDb(product.availability)
+                  ? product.availability
+                  : "in_stock"
+              }
+            >
+              {STOCK_STATUS_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Stock count (your records only, never shown)
             <input
               name="stock"
               required

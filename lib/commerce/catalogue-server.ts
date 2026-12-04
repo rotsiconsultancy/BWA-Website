@@ -3,6 +3,7 @@ import "server-only";
 import { catalogue } from "@/lib/commerce/catalogue";
 import type { CommerceProduct } from "@/lib/commerce/types";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { toStockStatus } from "@/lib/commerce/stock-status";
 
 type ProductRow = {
   id: string;
@@ -21,6 +22,7 @@ type ProductRow = {
   featured: boolean;
   is_trending: boolean;
   active: boolean;
+  availability: string | null;
   energy_vibe: string[];
   intention: string[];
   stone_type: string[];
@@ -48,6 +50,7 @@ type ProductRow = {
 };
 
 function mapProduct(product: ProductRow): CommerceProduct {
+  const stockStatus = toStockStatus(product.availability);
   const variants = (product.product_variants || []).map((variant) => {
     const stock = Math.max(
       0,
@@ -65,7 +68,8 @@ function mapProduct(product: ProductRow): CommerceProduct {
             : Number(variant.price_adjustment_usd),
       },
       stock,
-      available: variant.active && stock > 0,
+      // Stock numbers no longer decide anything; the owner's status does.
+      available: variant.active && stockStatus !== "sold_out",
     };
   });
 
@@ -93,6 +97,7 @@ function mapProduct(product: ProductRow): CommerceProduct {
     featured: product.featured,
     trending: product.is_trending,
     active: product.active,
+    stockStatus,
     energy_vibe: product.energy_vibe || [],
     intention: product.intention || [],
     stone_type: product.stone_type || [],
@@ -112,7 +117,7 @@ async function loadProducts(slug?: string): Promise<CommerceProduct[] | null> {
   let query = admin
     .from("products")
     .select(
-      "id,slug,title,subtitle,descriptor,seo_title,seo_description,price,price_kes,price_usd,category,story,details,featured,is_trending,active,energy_vibe,intention,stone_type,color_palette,style_tags,wrist_fits,occasion,recipient,collections(title),product_images(url,alt_text,sort_order),product_variants(id,title,sku,price_adjustment,price_adjustment_kes,price_adjustment_usd,stock_quantity,reserved_quantity,active)",
+      "id,slug,title,subtitle,descriptor,seo_title,seo_description,price,price_kes,price_usd,category,story,details,featured,is_trending,active,availability,energy_vibe,intention,stone_type,color_palette,style_tags,wrist_fits,occasion,recipient,collections(title),product_images(url,alt_text,sort_order),product_variants(id,title,sku,price_adjustment,price_adjustment_kes,price_adjustment_usd,stock_quantity,reserved_quantity,active)",
     )
     .eq("active", true)
     .order("featured", { ascending: false })

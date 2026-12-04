@@ -6,6 +6,7 @@ import {
   getStorefrontCatalogue,
   getStorefrontProduct,
 } from "@/lib/commerce/catalogue-server";
+import type { CommerceProduct } from "@/lib/commerce/types";
 import { PRODUCT_REDIRECTS } from "@/lib/commerce/product-redirects";
 import {
   absoluteUrl,
@@ -16,6 +17,18 @@ import {
 } from "@/lib/commerce/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Shared stones count most, then colours, then style. */
+function similarity(a: CommerceProduct, b: CommerceProduct) {
+  const shared = (x: string[], y: string[]) =>
+    x.filter((value) => y.includes(value)).length;
+  return (
+    shared(a.stone_type, b.stone_type) * 4 +
+    shared(a.color_palette, b.color_palette) * 2 +
+    shared(a.style_tags, b.style_tags) +
+    (b.prices.KES >= 1500 ? 0.5 : 0)
+  );
+}
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -66,9 +79,19 @@ export default async function ProductPage({ params }: Props) {
     if (moved) permanentRedirect(`/product/${moved}`);
     notFound();
   }
-  const related = (await getStorefrontCatalogue())
-    .filter((item) => item.id !== product.id)
-    .slice(0, 3);
+  const others = (await getStorefrontCatalogue()).filter(
+    (item) => item.id !== product.id,
+  );
+  const soldOut = !product.variants.some((v) => v.available);
+  // Sold out: offer the closest available stones instead (owner, 2026-12-04).
+  const related = soldOut
+    ? others
+        .filter((item) => item.variants.some((v) => v.available))
+        .map((item) => ({ item, score: similarity(product, item) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3)
+        .map(({ item }) => item)
+    : others.slice(0, 3);
 
   // Shared by both offers. No shippingDetails: delivery is the Uber/Bolt fare
   // in Nairobi and quoted on WhatsApp elsewhere, so there is no fixed rate to
@@ -89,6 +112,11 @@ export default async function ProductPage({ params }: Props) {
       merchantReturnLink: absoluteUrl("/returns"),
     },
   };
+  const schemaAvailability = product.variants.some((v) => v.available)
+    ? product.stockStatus === "low"
+      ? "https://schema.org/LimitedAvailability"
+      : "https://schema.org/InStock"
+    : "https://schema.org/OutOfStock";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -105,9 +133,7 @@ export default async function ProductPage({ params }: Props) {
         "@type": "Offer",
         priceCurrency: "KES",
         price: product.prices.KES,
-        availability: product.variants.some((v) => v.available && v.stock > 0)
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
+        availability: schemaAvailability,
         ...offerExtras,
       },
       ...(product.prices.USD !== null
@@ -116,11 +142,7 @@ export default async function ProductPage({ params }: Props) {
               "@type": "Offer",
               priceCurrency: "USD",
               price: product.prices.USD,
-              availability: product.variants.some(
-                (v) => v.available && v.stock > 0,
-              )
-                ? "https://schema.org/InStock"
-                : "https://schema.org/OutOfStock",
+              availability: schemaAvailability,
               ...offerExtras,
             },
           ]
