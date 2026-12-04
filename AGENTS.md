@@ -32,6 +32,11 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-04] — Meta Pixel IDs Match the Catalogue Feed
+
+- **Why**: Meta's catalogue (Catalogue_Products 2063580904304141) now reads `/api/merchant-feed`, where each size option is an item (`g:id` = variant id) grouped by bracelet (`g:item_group_id` = product id). Pixel events must name the same IDs for catalogue matching and retargeting.
+- **What**: `trackMetaEvent` takes `content_type`. Product page ViewContent sends the product id as `product_group`; InitiateCheckout and Lead send variant ids as `product`. Commit `2408a50`, live (checked in the served JS).
+
 ### [2026-12-04] — Admin Catalogue Search
 
 - `/admin/products?q=` searches title or SKU (case-insensitive, `ilike`), keeps the query across pages, and has a Clear link. Characters other than letters, numbers, spaces, apostrophes and hyphens are dropped so they can't break the PostgREST `or` filter.
