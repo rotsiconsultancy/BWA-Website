@@ -160,6 +160,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         value: price * quantity,
         currency,
         content_ids: [newLine.variantId],
+        content_type: "product",
         contents: [{ id: newLine.variantId, quantity, item_price: price }],
       });
   };

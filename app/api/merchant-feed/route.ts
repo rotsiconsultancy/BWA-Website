@@ -52,7 +52,11 @@ export async function GET() {
           return buildItem({
             id: variant.id,           // 36 chars — within Google's 50-char limit
             itemGroupId: product.id,
-            title: `${product.title} — ${variant.name}`,
+            // Size only when there is a choice (most bracelets come in one size).
+            title:
+              (product.variants ?? []).length > 1
+                ? `${product.title} — ${variant.name}`
+                : product.title,
             description: product.descriptor,
             slug: product.slug,
             image: product.images[0],
