@@ -37,6 +37,12 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 - **What**: `public/stone-guide/index.html` + `img/` is a static copy of the sales stone guide (`Assets/stones/guides/sales-stone-guide.html`), served at `/stone-guide` by a rewrite in `next.config.ts`. Added viewport, share-preview tags (og image Simba Gold), canonical, `noindex, follow` (so it doesn't compete with `/stone-meanings`), centred on desktop. Images use absolute `/stone-guide/img/` paths, since the page is served without a trailing slash. Regenerate with `python3 publish_web.py` in `Assets/stones/guides/` after `build_sales.py`. No GA4/Pixel on this page (plain HTML). Commit `b26fc41`, live: 150 images load, no sideways scroll on phones.
 - **Web layer (`5904c36`)**: `publish_web.py` now injects responsive CSS (cards ≥640px, two-column sticky-photo spreads ≥1024px, full-screen cover), share and next/top buttons, GA4 (`share`, `stone_guide_view_stone`, `stone_guide_scroll`, `stone_guide_order_click`, `whatsapp_click`) + Pixel gated on `bwa_marketing_consent`, product links for Order buttons (from the live sitemap), deterrents (user-select none, contextmenu/copy/drag/Ctrl+S/P/C blocked, print shows only the link), robots `noindex, nofollow, noarchive, noimageindex`.
 
+### [2026-12-05] — AddToCart Tagged as Product; Feed Titles Without Single Size
+
+- `context/CartContext.tsx`: the existing Meta `AddToCart` now sends `content_type: "product"` (its ids are variant ids, the feed's `g:id`).
+- `app/api/merchant-feed/route.ts`: the title gets " — <size>" only when the product has more than one variant. Checked live: 54 items, no "— M / 18 cm".
+- Commit `0775f74`, pushed and live.
+
 ### [2026-12-04] — Meta Pixel IDs Match the Catalogue Feed
 
 - **Why**: Meta's catalogue (Catalogue_Products 2063580904304141) now reads `/api/merchant-feed`, where each size option is an item (`g:id` = variant id) grouped by bracelet (`g:item_group_id` = product id). Pixel events must name the same IDs for catalogue matching and retargeting.
