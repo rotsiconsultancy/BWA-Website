@@ -149,7 +149,7 @@ export default function Footer() {
             Site by{" "}
             <a
               className="footer-credit"
-              href="https://malaikastudios.co.ke/?utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit"
+              href="https://malaikastudios.co.ke/our-work/work/beads-world-africa?utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit"
               target="_blank"
               rel="noopener"
             >

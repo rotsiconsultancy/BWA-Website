@@ -1,5 +1,7 @@
 /* TEAM */
-  Design & development: Malaika Studios
+  Design, development, SEO, email marketing, WhatsApp integration,
+  analytics and ads management: Malaika Studios
+  Case study: https://malaikastudios.co.ke/our-work/work/beads-world-africa
   Site: https://malaikastudios.co.ke
 
 /* SITE */

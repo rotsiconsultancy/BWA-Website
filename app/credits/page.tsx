@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Credits | Beads World Africa",
   description:
-    "Who designed and built the Beads World Africa website: Malaika Studios.",
+    "Who designed and built the Beads World Africa website and runs its email, WhatsApp ordering and ads: Malaika Studios.",
   alternates: { canonical: "/credits" },
   robots: { index: true, follow: true },
 };
@@ -27,9 +27,17 @@ export default function CreditsPage() {
             .
           </p>
           <p>
-            Malaika Studios handled the design, development and search
-            optimisation of the site, from the shop and product pages to the
-            Journal and stone guides.
+            Malaika Studios handles the design, development and search
+            optimisation of the site, along with email marketing, WhatsApp
+            ordering, analytics and ads management for Beads World Africa.{" "}
+            <a
+              href="https://malaikastudios.co.ke/our-work/work/beads-world-africa"
+              target="_blank"
+              rel="noopener"
+            >
+              Read the case study
+            </a>
+            .
           </p>
           <p>
             The bracelets and the stories behind them are Beads World

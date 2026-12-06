@@ -34,7 +34,7 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ### [2026-12-06] — Malaika Studios Site Credit
 
-- Footer bottom bar: "Site by Malaika Studios" after the copyright, in the bar's muted 10px colour, linking to https://malaikastudios.co.ke with `utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit` (no case-study page known yet), `target="_blank" rel="noopener"`. A "Credits" link joins Exchange Policy and Terms in the same bar.
+- Footer bottom bar: "Site by Malaika Studios" after the copyright, in the bar's muted 10px colour, linking to the case study https://malaikastudios.co.ke/our-work/work/beads-world-africa with `utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit`, `target="_blank" rel="noopener"`. A "Credits" link joins Exchange Policy and Terms in the same bar.
 - `/credits` (`app/credits/page.tsx`, legal-page styles, indexable, in the sitemap), `public/humans.txt`, `<link rel="author" href="/humans.txt">` (via `metadata.authors`; `<meta name="author">` stays "Beads World Africa"), `<meta name="designer">`, and `creator` on the WebSite JSON-LD (the OnlineStore schema is unchanged). React can't print an HTML comment into the page, so the "Designed & built by" note is a source comment at the top of `app/layout.tsx`.
 
 ### [2026-12-04] — Shareable Stone Guide at /stone-guide
