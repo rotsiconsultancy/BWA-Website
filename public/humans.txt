@@ -1,0 +1,10 @@
+/* TEAM */
+  Design & development: Malaika Studios
+  Site: https://malaikastudios.co.ke
+
+/* SITE */
+  Client: Beads World Africa
+  Site: https://beadsworldafrica.co.ke
+  Last update: 2026/12/06
+  Standards: HTML5, CSS3
+  Components: Next.js, React, Supabase

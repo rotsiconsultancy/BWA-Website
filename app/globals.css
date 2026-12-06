@@ -973,6 +973,14 @@ footer,
   text-decoration: none;
   transition: opacity 0.15s ease;
 }
+.footer-credit {
+  color: inherit;
+  text-decoration: none;
+}
+.footer-credit:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .footer-legal-links a:hover {
   opacity: 0.8;
   text-decoration: underline;

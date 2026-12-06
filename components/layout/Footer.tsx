@@ -143,11 +143,25 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {currentYear} Beads World Africa. All rights reserved.</span>
+          <span>
+            © {currentYear} Beads World Africa. All rights reserved.
+            <span aria-hidden="true"> · </span>
+            Site by{" "}
+            <a
+              className="footer-credit"
+              href="https://malaikastudios.co.ke/?utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit"
+              target="_blank"
+              rel="noopener"
+            >
+              Malaika Studios
+            </a>
+          </span>
           <span className="footer-legal-links">
             <Link href="/returns">Exchange Policy</Link>
             <span aria-hidden="true">·</span>
             <Link href="/terms">Terms &amp; Conditions</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/credits">Credits</Link>
           </span>
         </div>
       </div>

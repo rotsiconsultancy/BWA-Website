@@ -1,3 +1,4 @@
+// Designed & built by Malaika Studios — https://malaikastudios.co.ke
 import "./globals.css";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
@@ -71,6 +72,11 @@ const websiteJsonLd = {
   alternateName: ["BWA", "Beads World", "beadsworldafrica"],
   url: `${SITE_URL}/`,
   publisher: { "@id": `${SITE_URL}/#organization` },
+  creator: {
+    "@type": "Organization",
+    name: "Malaika Studios",
+    url: "https://malaikastudios.co.ke",
+  },
 };
 
 // Search Console (Sep–Oct 2026): brand searches ranked ~10th and the old
@@ -95,7 +101,9 @@ export const metadata: Metadata = {
     "beads world africa",
     "men stone bracelets Nairobi",
   ],
-  authors: [{ name: "Beads World Africa" }],
+  // Renders <meta name="author"> (the client) and <link rel="author"
+  // href="/humans.txt"> (the team credits).
+  authors: [{ name: "Beads World Africa", url: "/humans.txt" }],
   metadataBase: new URL("https://beadsworldafrica.co.ke"),
   openGraph: {
     title: HOME_TITLE,
@@ -136,6 +144,7 @@ export const metadata: Metadata = {
       process.env.NEXT_PUBLIC_PINTEREST_DOMAIN_VERIFY ||
       "a9145f8118ef9a12db9a11466eaadcd0",
     "facebook-domain-verification": "pyls3iofhjer7cfkg3tl8rtzgyefwe",
+    designer: "Malaika Studios, https://malaikastudios.co.ke",
   },
   robots: {
     index: true,

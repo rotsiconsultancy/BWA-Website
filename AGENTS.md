@@ -32,6 +32,11 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-06] — Malaika Studios Site Credit
+
+- Footer bottom bar: "Site by Malaika Studios" after the copyright, in the bar's muted 10px colour, linking to https://malaikastudios.co.ke with `utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit` (no case-study page known yet), `target="_blank" rel="noopener"`. A "Credits" link joins Exchange Policy and Terms in the same bar.
+- `/credits` (`app/credits/page.tsx`, legal-page styles, indexable, in the sitemap), `public/humans.txt`, `<link rel="author" href="/humans.txt">` (via `metadata.authors`; `<meta name="author">` stays "Beads World Africa"), `<meta name="designer">`, and `creator` on the WebSite JSON-LD (the OnlineStore schema is unchanged). React can't print an HTML comment into the page, so the "Designed & built by" note is a source comment at the top of `app/layout.tsx`.
+
 ### [2026-12-04] — Shareable Stone Guide at /stone-guide
 
 - **What**: `public/stone-guide/index.html` + `img/` is a static copy of the sales stone guide (`Assets/stones/guides/sales-stone-guide.html`), served at `/stone-guide` by a rewrite in `next.config.ts`. Added viewport, share-preview tags (og image Simba Gold), canonical, `noindex, follow` (so it doesn't compete with `/stone-meanings`), centred on desktop. Images use absolute `/stone-guide/img/` paths, since the page is served without a trailing slash. Regenerate with `python3 publish_web.py` in `Assets/stones/guides/` after `build_sales.py`. No GA4/Pixel on this page (plain HTML). Commit `b26fc41`, live: 150 images load, no sideways scroll on phones.

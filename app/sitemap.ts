@@ -124,6 +124,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.4,
     },
+    {
+      url: `${baseUrl}/credits`,
+      lastModified: new Date("2026-12-06T00:00:00+03:00"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     ...seoHubs
       .filter((hub) => productsForSeoHub(products, hub).length > 0)
       .map((hub) => ({
