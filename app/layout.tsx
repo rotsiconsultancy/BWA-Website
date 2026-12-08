@@ -9,20 +9,24 @@ import CartDrawer from "@/components/commerce/CartDrawer";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import MetaPixel from "@/components/marketing/MetaPixel";
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_NAME, SITE_URL } from "@/lib/commerce/seo";
 
-// Self-hosted by Next, so no render-blocking request to Google Fonts.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Font files live in app/fonts (Latin, variable weight), so builds never
+// depend on reaching Google Fonts. A failed fetch broke a deploy on 2026-12-08.
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "300 700",
   display: "swap",
   variable: "--font-cormorant",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "200 800",
   display: "swap",
   variable: "--font-manrope",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 // Who BWA is, for Google and AI assistants. Stockist branches join this once
