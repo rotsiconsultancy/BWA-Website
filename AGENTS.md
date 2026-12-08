@@ -32,6 +32,16 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-08] — Images Served Without Vercel's Optimiser; Product Photos Pre-Sized
+
+- Cause: Vercel's free plan resizes about 5,000 images a month. Once that ran out, every size it hadn't cached returned `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` and showed as a broken photo (10 of 38 on /bracelets on 2026-12-08). Supabase sends `private, no-cache`, so Vercel re-made each size every few hours and the quota went fast.
+- `next.config.ts`: `images.unoptimized: true`. `next/image` still works, but it now serves the file as it is.
+- Product photos now live in `product-images/products/sized/<name>.webp` (1200 px) plus `<name>-w480.webp` (480 px, about 36 KB), with a one-year cache. `StoreImage` is now a plain `<img>`. For `sized/` URLs it adds `srcSet` "480w, 1200w" with the caller's `sizes`; any other URL is shown as it is.
+- Admin uploads (`ProductPublishForm`) resize in the browser through `lib/admin/sized-upload.ts` and upload both files. Keep the naming in step with `StoreImage`.
+- The 37 existing photos (14 MB → 6 MB at 1200 px) were re-encoded and `product_images.url` repointed. Script, files and undo are in `Website-data/image-resize-2026-12-08/` (`node apply.mjs revert`). The old files are untouched in storage.
+- Pushed `77f5fee`. The `bwa-website` Vercel build failed once for no visible reason, while `bwa-website-fm15` built the same commit. The empty retry `ca5a35b` deployed. Checked live: no `_next/image` requests, and all 74 new files return 200.
+- Note: heavy scripted `curl` traffic triggers Vercel's Security Checkpoint (403 challenge). Check the live site in a browser.
+
 ### [2026-12-06] — Malaika Studios Site Credit
 
 - Footer bottom bar: "Site by Malaika Studios" after the copyright, in the bar's muted 10px colour, linking to the case study https://malaikastudios.co.ke/our-work/work/beads-world-africa with `utm_source=beadsworldafrica.co.ke&utm_medium=referral&utm_campaign=site-credit`, `target="_blank" rel="noopener"`. A "Credits" link joins Exchange Policy and Terms in the same bar.
