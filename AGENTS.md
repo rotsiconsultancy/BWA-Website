@@ -41,6 +41,7 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 - The 37 existing photos (14 MB → 6 MB at 1200 px) were re-encoded and `product_images.url` repointed. Script, files and undo are in `Website-data/image-resize-2026-12-08/` (`node apply.mjs revert`). The old files are untouched in storage.
 - Pushed `77f5fee`. The `bwa-website` Vercel build failed once for no visible reason, while `bwa-website-fm15` built the same commit. The empty retry `ca5a35b` deployed. Checked live: no `_next/image` requests, and all 74 new files return 200.
 - Note: heavy scripted `curl` traffic triggers Vercel's Security Checkpoint (403 challenge). Check the live site in a browser.
+- Fonts self-hosted (`645aec9`): the `77f5fee` failure was `next/font/google` failing to fetch during the build. `app/fonts/` now holds the Latin variable files Next had downloaded (Cormorant Garamond 300–700, Manrope 200–800, Bricolage Grotesque 200–800), loaded with `next/font/local` in `app/layout.tsx` and `lib/story-font.ts`. Checked live: all three load and nothing is requested from Google. Vercel usage on 2026-12-08: 5,284 / 5,000 image transformations (Hobby counts a rolling 30 days).
 
 ### [2026-12-06] — Malaika Studios Site Credit
 
