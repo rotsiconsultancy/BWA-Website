@@ -14,24 +14,31 @@ export default function SocialProof() {
         </div>
         <div>
           <div className="proof-gallery">
+            {/* BWA's own photos: the 2026-10-27 shoot and real orders packed on 2026-11-27. */}
             <div>
               <img
-                src="https://stonemart.co.in/_next/image?q=65&url=https%3A%2F%2Fstonemart-media.b76109dna.workers.dev%2Fproducts%2Fnatural-tiger-eye-bracelet-12mm-beads-stretchable-unisex-gemstone-bracelet-for-strength-confidence-protection%2Fimages%2Fae6e4ccd-3809-4730-9cbc-9cff5a6eec00.webp&w=3840"
-                alt="Customer bracelet styling"
+                src="/images/proof/proof-two-wrists.webp"
+                alt="Two wrists wearing BWA black lava and white speckled bracelets"
+                width={800}
+                height={800}
                 loading="lazy"
               />
             </div>
             <div>
               <img
-                src="https://aurumbrothers.com/cdn/shop/files/square1-SodaliteBraceletVII_12mm_2.webp?v=1746155632&width=2048"
-                alt="Customer bracelet detail"
+                src="/images/proof/proof-lapis-tigers-eye-order.webp"
+                alt="A BWA order: lapis lazuli and tiger's eye bracelets with the BWA card and gift bag"
+                width={800}
+                height={800}
                 loading="lazy"
               />
             </div>
             <div>
               <img
-                src="https://www.artoftibet.com/cdn/shop/files/blue-tiger-eye-with-dragon-vein-stone-divider-radiance-bracelet-6377513.png?v=1776133778"
-                alt="Customer bracelet lifestyle"
+                src="/images/proof/proof-obsidian-wood-order.webp"
+                alt="A BWA order: snowflake obsidian and wood bracelets with the BWA card"
+                width={800}
+                height={800}
                 loading="lazy"
               />
             </div>
