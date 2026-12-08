@@ -1,10 +1,14 @@
-import Image from "next/image";
+// Product photos are resized before upload (admin, and the 2026-12-08 batch):
+// products/sized/<name>.webp is 1200 px and <name>-w480.webp is 480 px.
+// Vercel's image optimiser is off (free plan quota), so the browser picks the
+// right size from srcSet. Any other URL is shown as it is.
+const SIZED = /\/storage\/v1\/object\/public\/product-images\/products\/sized\/(.+)\.webp$/;
 
-// Hosts allowed in next.config.ts images.remotePatterns. Anything else (an
-// image URL pasted from another site) falls back to a plain <img>, because
-// next/image throws on unconfigured hosts.
-const OPTIMISABLE_REMOTE =
-  /^https:\/\/[^/]+\.supabase\.(co|in|net)\/storage\/v1\/object\/public\//;
+export function smallVariant(src: string): string | null {
+  const match = SIZED.exec(src);
+  if (!match || match[1].endsWith("-w480")) return null;
+  return src.replace(/\.webp$/, "-w480.webp");
+}
 
 export default function StoreImage({
   src,
@@ -26,30 +30,18 @@ export default function StoreImage({
   eager?: boolean;
   className?: string;
 }) {
-  const optimise =
-    (src.startsWith("/") && !src.endsWith(".svg")) ||
-    OPTIMISABLE_REMOTE.test(src);
-  const loading = eager ? "eager" : "lazy";
-  const fetchPriority = eager ? "high" : undefined;
-  if (!optimise)
-    return (
-      <img
-        src={src}
-        alt={alt}
-        loading={loading}
-        fetchPriority={fetchPriority}
-        className={className}
-      />
-    );
+  const small = smallVariant(src);
   return (
-    <Image
+    <img
       src={src}
+      srcSet={small ? `${small} 480w, ${src} 1200w` : undefined}
+      sizes={small ? sizes : undefined}
       alt={alt}
-      sizes={sizes}
       width={width}
       height={height}
-      loading={loading}
-      fetchPriority={fetchPriority}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
       className={className}
     />
   );

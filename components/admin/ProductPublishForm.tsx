@@ -16,6 +16,7 @@ import { createProduct } from "@/app/admin/products/actions";
 import type { ProductActionState } from "@/app/admin/products/actions";
 import { useProductDraftStore } from "@/lib/admin/product-draft-store";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
+import { uploadSizedProductImage } from "@/lib/admin/sized-upload";
 import {
   generateSlug,
   generateProductSku,
@@ -62,30 +63,15 @@ export function GalleryFields({
     setUploadingIndex(targetIndex);
     try {
       const supabase = getSupabaseBrowser();
-      const fileExt = file.name.split(".").pop() || "png";
       const sanitizedName = file.name
         .replace(/\.[^/.]+$/, "")
         .replace(/[^a-zA-Z0-9]/g, "-")
         .toLowerCase();
-      const filePath = `products/${Date.now()}-${sanitizedName}.${fileExt}`;
-
-      const { error } = await supabase.storage
-        .from("product-images")
-        .upload(filePath, file, {
-          cacheControl: "3600",
-          upsert: true,
-          contentType: file.type,
-        });
-
-      if (error) {
-        throw error;
-      }
-
-      const { data: publicUrlData } = supabase.storage
-        .from("product-images")
-        .getPublicUrl(filePath);
-
-      const publicUrl = publicUrlData.publicUrl;
+      const publicUrl = await uploadSizedProductImage(
+        supabase,
+        file,
+        `${Date.now()}-${sanitizedName}`,
+      );
       const readableName = file.name
         .replace(/\.[^/.]+$/, "")
         .replace(/[-_]/g, " ")
@@ -127,26 +113,15 @@ export function GalleryFields({
 
       for (let i = 0; i < filesToUpload.length; i++) {
         const file = filesToUpload[i];
-        const fileExt = file.name.split(".").pop() || "png";
         const sanitizedName = file.name
           .replace(/\.[^/.]+$/, "")
           .replace(/[^a-zA-Z0-9]/g, "-")
           .toLowerCase();
-        const filePath = `products/${Date.now()}-${i}-${sanitizedName}.${fileExt}`;
-
-        const { error } = await supabase.storage
-          .from("product-images")
-          .upload(filePath, file, {
-            cacheControl: "3600",
-            upsert: true,
-            contentType: file.type,
-          });
-
-        if (error) throw error;
-
-        const { data: publicUrlData } = supabase.storage
-          .from("product-images")
-          .getPublicUrl(filePath);
+        const publicUrl = await uploadSizedProductImage(
+          supabase,
+          file,
+          `${Date.now()}-${i}-${sanitizedName}`,
+        );
 
         const readableName = file.name
           .replace(/\.[^/.]+$/, "")
@@ -157,7 +132,7 @@ export function GalleryFields({
         const nameAlt = `Detail of ${autoAlt} bracelet`;
         const isFirst = images.length === 0 && i === 0;
         uploadedImages.push({
-          url: publicUrlData.publicUrl,
+          url: publicUrl,
           alt: nameAlt,
           kind: isFirst ? "hero" : "gallery",
         });

@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/stone-guide", destination: "/stone-guide/index.html" }];
   },
   images: {
+    // Vercel's free plan resizes only ~5,000 images a month; past that every
+    // uncached size fails with 402 (2026-12-08). Photos are sized before
+    // upload instead (admin resizes to 1600 px WebP), so serve them as they are.
+    unoptimized: true,
     // Some local networks (NAT64 DNS) resolve Supabase to 64:ff9b:: addresses,
     // which Next treats as private. Production optimises images on Vercel.
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
