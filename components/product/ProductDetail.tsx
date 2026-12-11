@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   Gift,
   MapPin,
+  MessageCircle,
   Minus,
   Plus,
   ShieldCheck,
@@ -32,9 +33,12 @@ const MAX_QUANTITY = 10;
 export default function ProductDetail({
   product,
   related,
+  storyHref,
 }: {
   product: CommerceProduct;
   related: CommerceProduct[];
+  /** "#order-stories" when a story names this bracelet. */
+  storyHref?: string;
 }) {
   const { addToCart } = useCart();
   const { currency } = useCurrency();
@@ -244,6 +248,22 @@ export default function ProductDetail({
             </span>
             <span>
               <Wrench size={17} /> Free restring within 7 days
+            </span>
+            <span>
+              <MessageCircle size={17} />{" "}
+              <a
+                href={storyHref ?? "/order-stories"}
+                onClick={() =>
+                  trackGa4Event("order_stories_link_click", {
+                    placement: storyHref ? "product_story_line" : "product_line",
+                    product: product.slug,
+                  })
+                }
+              >
+                {storyHref
+                  ? "See this bracelet in a real order"
+                  : "See real BWA orders"}
+              </a>
             </span>
             <span>
               <MapPin size={17} />{" "}

@@ -75,6 +75,7 @@ export default function Footer() {
             <h4>About</h4>
             <div className="footer-links">
               <Link href="/our-story">Our Story</Link>
+              <Link href="/order-stories">Order stories &amp; reviews</Link>
               <Link href="/#contact">Order help</Link>
               <Link href="/worldwide-shipping">Worldwide shipping</Link>
               <Link href="/returns">Exchange Policy</Link>

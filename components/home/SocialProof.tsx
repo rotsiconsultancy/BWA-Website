@@ -1,4 +1,12 @@
+import TrackedLink from "@/components/marketing/TrackedLink";
+import {
+  ORDER_STORIES_PATH,
+  orderStoryHref,
+  sortedOrderStories,
+} from "@/lib/commerce/order-stories";
+
 export default function SocialProof() {
+  const latest = sortedOrderStories().find((story) => story.kind === "client");
   return (
     <section className="proof">
       <div className="container proof-grid">
@@ -11,6 +19,37 @@ export default function SocialProof() {
           </p>
           <p className="reviewer">— James K.</p>
           <div className="stars">★★★★★</div>
+          {latest && (
+            <div className="proof-story">
+              <span className="proof-story-label">
+                Latest from our clients&rsquo; WhatsApp
+              </span>
+              <p className="proof-story-quote">
+                &ldquo;{latest.headline.replace(/\.$/, "")}&rdquo;
+                {latest.headlineTranslation && (
+                  <small>{latest.headlineTranslation}</small>
+                )}
+              </p>
+              <TrackedLink
+                href={orderStoryHref(latest)}
+                event="order_stories_link_click"
+                params={{ placement: "home_proof" }}
+                className="proof-stories-link"
+              >
+                Read the order stories →
+              </TrackedLink>
+            </div>
+          )}
+          {!latest && (
+            <TrackedLink
+              href={ORDER_STORIES_PATH}
+              event="order_stories_link_click"
+              params={{ placement: "home_proof" }}
+              className="proof-stories-link"
+            >
+              Read the order stories →
+            </TrackedLink>
+          )}
         </div>
         <div>
           <div className="proof-gallery">

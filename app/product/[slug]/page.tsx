@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import ProductDetail from "@/components/product/ProductDetail";
 import ProductReviews from "@/components/product/ProductReviews";
+import ProductOrderStories from "@/components/stories/ProductOrderStories";
+import { storiesForProduct } from "@/lib/commerce/order-stories";
 import {
   getStorefrontCatalogue,
   getStorefrontProduct,
@@ -79,9 +81,9 @@ export default async function ProductPage({ params }: Props) {
     if (moved) permanentRedirect(`/product/${moved}`);
     notFound();
   }
-  const others = (await getStorefrontCatalogue()).filter(
-    (item) => item.id !== product.id,
-  );
+  const catalogue = await getStorefrontCatalogue();
+  const others = catalogue.filter((item) => item.id !== product.id);
+  const stories = storiesForProduct(product.slug);
   const soldOut = !product.variants.some((v) => v.available);
   // Sold out: offer the closest available stones instead (owner, 2026-12-04).
   const related = soldOut
@@ -164,7 +166,12 @@ export default async function ProductPage({ params }: Props) {
           ]),
         }}
       />
-      <ProductDetail product={product} related={related} />
+      <ProductDetail
+        product={product}
+        related={related}
+        storyHref={stories.length ? "#order-stories" : undefined}
+      />
+      <ProductOrderStories stories={stories} catalogue={catalogue} />
       <ProductReviews productId={product.id} />
     </>
   );

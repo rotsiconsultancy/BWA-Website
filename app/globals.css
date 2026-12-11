@@ -8685,3 +8685,313 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Order stories (/order-stories, homepage proof, product pages) */
+.order-stories-hero {
+  padding: clamp(56px, 9vw, 112px) 0 clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.order-stories-hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  max-width: 900px;
+  margin-bottom: 22px;
+}
+.order-stories-lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 560px;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+.order-stories-count {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.order-stories-list {
+  display: grid;
+  gap: 0;
+  padding: 12px 0 64px;
+}
+.order-story {
+  display: grid;
+  gap: 24px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.order-story:last-child {
+  border-bottom: 0;
+}
+.order-story-photos {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.order-story-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--soft);
+}
+.order-story-lead {
+  aspect-ratio: 4 / 5;
+}
+.order-story-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+}
+.order-story-thumbs img {
+  aspect-ratio: 1;
+}
+.order-story-copy {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  max-width: 640px;
+}
+.order-story-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.order-story-tag {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--clay);
+  font-weight: 700;
+}
+.order-story-headline {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+}
+.order-story--packed .order-story-headline {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+.order-story-headline q {
+  quotes: "\201C" "\201D";
+}
+.order-story-translation {
+  margin: -6px 0 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--clay);
+}
+.order-story-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.order-story-message {
+  margin: 8px 0 0;
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  border-radius: var(--radius-lg);
+}
+.order-story-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.order-story-message figcaption {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.order-story-message-label,
+.order-story-who {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 232, 0.66);
+}
+.order-story-message blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--brass);
+  display: grid;
+  gap: 4px;
+}
+.order-story-message blockquote p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.order-story-message blockquote small {
+  color: rgba(245, 241, 232, 0.66);
+  font-size: 13px;
+}
+.order-story-bracelets {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-story-bracelets a,
+.order-story-bracelets li > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+.order-story-bracelets li > span {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+.order-story-bracelets a span {
+  margin-left: 6px;
+}
+.order-story-bracelets a:hover {
+  border-color: var(--charcoal);
+}
+.order-stories-close {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+.order-stories-close .eyebrow {
+  color: rgba(245, 241, 232, 0.7);
+}
+.order-stories-close h2 {
+  margin-bottom: 16px;
+}
+.order-stories-close p {
+  max-width: 520px;
+  line-height: 1.6;
+}
+.order-stories-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0;
+}
+.btn-outline-light {
+  border: 1px solid rgba(245, 241, 232, 0.7);
+  color: var(--ivory);
+  background: transparent;
+}
+.btn-outline-light:hover {
+  background: rgba(245, 241, 232, 0.08);
+}
+.order-stories-note {
+  font-size: 12px;
+  color: rgba(245, 241, 232, 0.66);
+  margin: 0;
+}
+
+/* Compact story on product pages */
+.product-order-stories {
+  padding: 48px 0 8px;
+  border-top: 1px solid var(--line);
+}
+.product-order-stories-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.product-order-stories-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0;
+}
+.product-order-stories-head a,
+.proof-stories-link,
+.drawer-stories-link {
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.order-story--compact {
+  padding: 24px 0;
+}
+.order-story--compact .order-story-headline {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+}
+.order-story--compact .order-story-lead {
+  max-width: 320px;
+}
+
+/* Homepage proof: latest client message */
+.proof-story {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 241, 232, 0.2);
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+}
+.proof-story-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.proof-story-quote {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.proof-story-quote small {
+  display: block;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 13px;
+  opacity: 0.72;
+  margin-top: 6px;
+}
+.proof-stories-link {
+  color: var(--ivory);
+  justify-self: start;
+}
+.drawer-stories-link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .order-story {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    padding: 64px 0;
+  }
+  .order-story--compact {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+  }
+  .order-story-message {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}

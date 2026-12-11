@@ -157,6 +157,13 @@ export default function CartDrawer() {
               >
                 View full bag
               </Link>
+              <Link
+                href="/order-stories"
+                className="drawer-stories-link"
+                onClick={closeDrawer}
+              >
+                See how orders arrive →
+              </Link>
             </div>
           </>
         )}

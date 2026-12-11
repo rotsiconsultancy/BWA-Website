@@ -29,6 +29,7 @@ export async function GET() {
 ## About BWA
 
 - [Our Story](${SITE_URL}/our-story): handmade bracelets in Kenya, materials, personal style and the Kenyan landscapes behind our bracelet names.
+- [Order stories and reviews](${SITE_URL}/order-stories): real BWA orders with photos, and messages clients agreed to share (first names at most). A chosen few, not every review.
 - [Corporate gifts](${SITE_URL}/corporate-gifts): the Appreciation Collection, handmade bracelet packs for staff, clients and events (Everyday, Signature, Executive), quoted per order.
 
 ## How to buy

@@ -1,3 +1,7 @@
+import {
+  ORDER_STORIES_PATH,
+  orderStoriesUpdated,
+} from "@/lib/commerce/order-stories";
 import { MetadataRoute } from "next";
 import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
@@ -123,6 +127,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.4,
+    },
+    {
+      url: `${baseUrl}${ORDER_STORIES_PATH}`,
+      lastModified: new Date(`${orderStoriesUpdated()}T12:00:00+03:00`),
+      changeFrequency: "weekly",
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/credits`,

@@ -378,6 +378,13 @@ export default function Header() {
           >
             Our Story
           </Link>
+          <Link
+            href="/order-stories"
+            onClick={() => setOpen(false)}
+            aria-current={pathname === "/order-stories" ? "page" : undefined}
+          >
+            Order Stories
+          </Link>
           <Link href="/journal" onClick={() => setOpen(false)}>
             Journal
           </Link>
