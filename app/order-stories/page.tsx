@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TrackedLink from "@/components/marketing/TrackedLink";
-import OrderStoryCard from "@/components/stories/OrderStoryCard";
+import FeaturedStory from "@/components/stories/FeaturedStory";
+import PackedStory from "@/components/stories/PackedStory";
 import StoryViewTracker from "@/components/stories/StoryViewTracker";
 import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import {
@@ -58,7 +59,6 @@ export function generateMetadata(): Metadata {
 export default async function OrderStoriesPage() {
   const stories = sortedOrderStories();
   const catalogue = await getStorefrontCatalogue();
-  const clientCount = stories.filter((story) => story.kind === "client").length;
 
   const jsonLd = [
     {
@@ -76,6 +76,9 @@ export default async function OrderStoriesPage() {
     breadcrumbJsonLd([{ name: "Order stories", path: ORDER_STORIES_PATH }]),
   ];
 
+  const featured = stories.filter((story) => story.kind === "client");
+  const packed = stories.filter((story) => story.kind === "packed");
+
   return (
     <main className="order-stories-page">
       <script
@@ -84,61 +87,77 @@ export default async function OrderStoriesPage() {
       />
       <StoryViewTracker placement="order_stories_page" />
 
-      <header className="order-stories-hero">
+      <header className="stories-hero">
         <div className="container">
-          <p className="eyebrow">Order stories · Beads World Africa reviews</p>
+          <p className="story-eyebrow">Order stories</p>
           <h1>Just a few of the kind words we remembered to save.</h1>
-          <p className="order-stories-lede">
+          <p>
             Real orders, real messages. Every bracelet here was strung by hand
             and packed in Nairobi with a card in the bag.
-          </p>
-          <p className="order-stories-count">
-            {clientCount} client {clientCount === 1 ? "message" : "messages"} ·{" "}
-            {stories.length - clientCount} from the packing table · newest first
           </p>
         </div>
       </header>
 
       <section
-        className="container order-stories-list"
-        aria-label="Order stories"
+        className="container stories-featured"
+        aria-label="Client stories"
       >
-        {stories.map((story) => (
-          <OrderStoryCard
+        {featured.map((story, index) => (
+          <FeaturedStory
             key={story.slug}
             story={story}
             catalogue={catalogue}
             placement="order_stories_page"
+            eager={index === 0}
           />
         ))}
       </section>
 
-      <section className="order-stories-close">
+      {packed.length > 0 && (
+        <section
+          className="container stories-packed"
+          aria-labelledby="packed-title"
+        >
+          <h2 id="packed-title" className="story-eyebrow story-eyebrow--dark">
+            From the packing table
+          </h2>
+          <div className="stories-packed-grid">
+            {packed.map((story) => (
+              <PackedStory
+                key={story.slug}
+                story={story}
+                catalogue={catalogue}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="stories-close">
         <div className="container">
-          <p className="eyebrow">Yours could be next</p>
+          <p className="story-eyebrow">Yours could be next</p>
           <h2>Finish your look.</h2>
           <p>
             Pick a bracelet online, or tell us on WhatsApp what you have in
             mind. Every order goes out in a gift bag with a card.
           </p>
-          <div className="order-stories-actions">
-            <Link className="btn btn-light" href="/bracelets">
-              See the bracelets <span>→</span>
+          <div className="stories-close-row">
+            <Link className="loved-button" href="/bracelets">
+              See the bracelets <span aria-hidden="true">→</span>
             </Link>
             <TrackedLink
               href={WHATSAPP_URL}
               event="whatsapp_click"
               params={{ placement: "order_stories_page" }}
-              className="btn btn-outline-light"
+              className="loved-button loved-button--outline"
             >
               Order on WhatsApp
             </TrackedLink>
+            <p className="stories-close-note">
+              We share a client&rsquo;s words only with their OK, with their
+              first name at most.
+            </p>
           </div>
-          <p className="order-stories-note">
-            We share a client&rsquo;s words only with their OK, with their first
-            name at most. Stone meanings on this site are traditions, not
-            promises.
-          </p>
         </div>
       </section>
     </main>

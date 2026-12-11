@@ -1,5 +1,6 @@
 import TrackedLink from "@/components/marketing/TrackedLink";
-import OrderStoryCard from "@/components/stories/OrderStoryCard";
+import FeaturedStory from "@/components/stories/FeaturedStory";
+import PackedStory from "@/components/stories/PackedStory";
 import StoryViewTracker from "@/components/stories/StoryViewTracker";
 import {
   ORDER_STORIES_PATH,
@@ -38,16 +39,21 @@ export default function ProductOrderStories({
           All order stories →
         </TrackedLink>
       </div>
-      {stories.slice(0, 2).map((story) => (
-        <OrderStoryCard
-          key={story.slug}
-          story={story}
-          catalogue={catalogue}
-          placement="product_page"
-          compact
-          headingLevel="h3"
-        />
-      ))}
+      {stories.slice(0, 2).map((story) =>
+        story.kind === "client" ? (
+          <FeaturedStory
+            key={story.slug}
+            story={story}
+            catalogue={catalogue}
+            placement="product_page"
+            headingLevel="h3"
+          />
+        ) : (
+          <div key={story.slug} className="product-packed-story">
+            <PackedStory story={story} catalogue={catalogue} />
+          </div>
+        ),
+      )}
     </section>
   );
 }

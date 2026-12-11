@@ -1,90 +1,51 @@
 import TrackedLink from "@/components/marketing/TrackedLink";
+import StoryMedia from "@/components/stories/StoryMedia";
 import {
+  formatStoryDate,
   ORDER_STORIES_PATH,
-  orderStoryHref,
   sortedOrderStories,
 } from "@/lib/commerce/order-stories";
 
+// "Loved by many": the latest client story (real screenshot + order photo),
+// the rating line and the link to /order-stories. Layout from the owner's 2026-12-11 mockup.
 export default function SocialProof() {
   const latest = sortedOrderStories().find((story) => story.kind === "client");
   return (
-    <section className="proof">
-      <div className="container proof-grid">
-        <div>
-          <p className="eyebrow">Real people. Real stories.</p>
-          <h2>Loved by many.</h2>
-          <p className="quote">
-            “The quality is incredible and the story behind it makes it even
-            more special. I get compliments every time I wear it.”
-          </p>
-          <p className="reviewer">— James K.</p>
-          <div className="stars">★★★★★</div>
-          {latest && (
-            <div className="proof-story">
-              <span className="proof-story-label">
-                Latest from our clients&rsquo; WhatsApp
-              </span>
-              <p className="proof-story-quote">
-                &ldquo;{latest.headline.replace(/\.$/, "")}&rdquo;
+    <section className="loved" aria-labelledby="loved-title">
+      <div className="container">
+        <div className="loved-top">
+          <div className="loved-intro">
+            <p className="story-eyebrow">Real people. Real stories.</p>
+            <h2 id="loved-title">Loved by many.</h2>
+            {latest && (
+              <>
+                <p className="loved-quote">&ldquo;{latest.headline}&rdquo;</p>
                 {latest.headlineTranslation && (
-                  <small>{latest.headlineTranslation}</small>
+                  <p className="loved-translation">
+                    &lsquo;{latest.headlineTranslation}&rsquo;
+                  </p>
                 )}
-              </p>
-              <TrackedLink
-                href={orderStoryHref(latest)}
-                event="order_stories_link_click"
-                params={{ placement: "home_proof" }}
-                className="proof-stories-link"
-              >
-                Read the order stories →
-              </TrackedLink>
-            </div>
-          )}
-          {!latest && (
-            <TrackedLink
-              href={ORDER_STORIES_PATH}
-              event="order_stories_link_click"
-              params={{ placement: "home_proof" }}
-              className="proof-stories-link"
-            >
-              Read the order stories →
-            </TrackedLink>
-          )}
-        </div>
-        <div>
-          <div className="proof-gallery">
-            {/* BWA's own photos: the 2026-10-27 shoot and real orders packed on 2026-11-27. */}
-            <div>
-              <img
-                src="/images/proof/proof-two-wrists.webp"
-                alt="Two wrists wearing BWA black lava and white speckled bracelets"
-                width={800}
-                height={800}
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <img
-                src="/images/proof/proof-lapis-tigers-eye-order.webp"
-                alt="A BWA order: lapis lazuli and tiger's eye bracelets with the BWA card and gift bag"
-                width={800}
-                height={800}
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <img
-                src="/images/proof/proof-obsidian-wood-order.webp"
-                alt="A BWA order: snowflake obsidian and wood bracelets with the BWA card"
-                width={800}
-                height={800}
-                loading="lazy"
-              />
-            </div>
+                <span className="loved-rule" aria-hidden="true" />
+                <p className="loved-meta">
+                  From a client&rsquo;s {latest.message?.via ?? "WhatsApp"} ·{" "}
+                  {formatStoryDate(latest.date)}
+                </p>
+              </>
+            )}
           </div>
-          <p style={{ fontSize: "11px", margin: "12px 0 0", opacity: 0.72 }}>
-            4.9/5 from verified customers
-          </p>
+          {latest && <StoryMedia story={latest} />}
+        </div>
+
+        <div className="loved-foot">
+          <p className="loved-rating">4.9/5 from verified customers</p>
+          <TrackedLink
+            href={ORDER_STORIES_PATH}
+            event="order_stories_link_click"
+            params={{ placement: "home_proof" }}
+            className="loved-button"
+          >
+            Read the order stories <span aria-hidden="true">→</span>
+          </TrackedLink>
         </div>
       </div>
     </section>

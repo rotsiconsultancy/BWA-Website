@@ -8686,225 +8686,335 @@ body {
   }
 }
 
-/* Order stories (/order-stories, homepage proof, product pages) */
-.order-stories-hero {
-  padding: clamp(56px, 9vw, 112px) 0 clamp(28px, 4vw, 48px);
-  border-bottom: 1px solid var(--line);
-}
-.order-stories-hero h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
-  max-width: 900px;
-  margin-bottom: 22px;
-}
-.order-stories-lede {
-  font-size: 17px;
-  line-height: 1.55;
-  max-width: 560px;
-  color: var(--charcoal);
-  margin-bottom: 18px;
-}
-.order-stories-count {
+/* ---------- Order stories (owner's mockup, 2026-12-11) ---------- */
+.story-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  font-family: var(--font-manrope), system-ui, sans-serif;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin: 0;
+  white-space: nowrap;
+  color: var(--brass);
 }
-.order-stories-list {
-  display: grid;
-  gap: 0;
-  padding: 12px 0 64px;
+.story-eyebrow::after {
+  content: "";
+  flex: 0 1 150px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
 }
-.order-story {
-  display: grid;
-  gap: 24px;
-  padding: 44px 0;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 110px;
+.story-eyebrow--dark {
+  color: var(--charcoal);
 }
-.order-story:last-child {
-  border-bottom: 0;
+.story-eyebrow--dark::after {
+  flex: 0 1 420px;
+  background: var(--brass);
 }
-.order-story-photos {
-  display: grid;
-  gap: 8px;
-  align-content: start;
+
+/* Photo + phone composite */
+.story-media {
+  position: relative;
+  min-height: 300px;
 }
-.order-story-photos img {
+.story-media img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  background: var(--soft);
 }
-.order-story-lead {
+.story-media-photo {
+  margin-left: auto;
+  width: 78%;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(10, 14, 12, 0.35);
+}
+.story-media-photo img {
   aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 40%;
 }
-.order-story-thumbs {
+.story-media--message .story-media-phone {
+  position: absolute;
+  left: 0;
+  bottom: 12%;
+  width: 62%;
+  padding: 10px;
+  background: #0b0d0c;
+  border: 2px solid #3a3530;
+  border-radius: 26px;
+  box-shadow:
+    0 0 0 1px rgba(168, 139, 90, 0.45),
+    0 28px 50px rgba(0, 0, 0, 0.45);
+  transform: rotate(-4deg);
+}
+.story-media-phone img {
+  border-radius: 16px;
+}
+
+/* Homepage: Loved by many */
+.loved {
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(80, 104, 84, 0.35), transparent 60%),
+    linear-gradient(180deg, #1d2a23, #17211b);
+  color: var(--ivory);
+  padding: clamp(56px, 8vw, 96px) 0 clamp(48px, 6vw, 72px);
+}
+.loved h2 {
+  font-size: clamp(3rem, 6.5vw, 5rem);
+  margin: 0 0 28px;
+}
+.loved-top {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-  gap: 8px;
+  gap: 40px;
+  padding-bottom: 48px;
 }
-.order-story-thumbs img {
-  aspect-ratio: 1;
-}
-.order-story-copy {
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  max-width: 640px;
-}
-.order-story-meta {
+.loved-quote,
+.loved-translation {
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.order-story-tag {
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--clay);
-  font-weight: 700;
-}
-.order-story-headline {
-  margin: 0;
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-}
-.order-story--packed .order-story-headline {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-}
-.order-story-headline q {
-  quotes: "\201C" "\201D";
-}
-.order-story-translation {
-  margin: -6px 0 0;
   font-family: var(--font-cormorant), Georgia, serif;
   font-style: italic;
-  font-size: 20px;
-  color: var(--clay);
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.12;
 }
-.order-story-body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
+.loved-translation {
+  margin-top: 8px;
 }
-.order-story-message {
-  margin: 8px 0 0;
-  padding: 18px;
-  display: grid;
-  gap: 18px;
-  background: var(--charcoal);
-  color: var(--ivory);
-  border-radius: var(--radius-lg);
-}
-.order-story-phone img {
+.loved-rule,
+.featured-story-rule {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
+  width: 96px;
+  height: 1px;
+  margin: 28px 0 16px;
+  background: var(--brass);
 }
-.order-story-message figcaption {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-.order-story-message-label,
-.order-story-who {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(245, 241, 232, 0.66);
-}
-.order-story-message blockquote {
-  margin: 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--brass);
-  display: grid;
-  gap: 4px;
-}
-.order-story-message blockquote p {
+.loved-meta {
   margin: 0;
   font-size: 15px;
-  line-height: 1.5;
+  opacity: 0.85;
 }
-.order-story-message blockquote small {
-  color: rgba(245, 241, 232, 0.66);
-  font-size: 13px;
+.loved-foot {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
 }
-.order-story-bracelets {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
+.loved-rating {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 800px);
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  white-space: nowrap;
 }
-.order-story-bracelets a,
-.order-story-bracelets li > span {
+.loved-rating::before,
+.loved-rating::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass);
+  opacity: 0.7;
+}
+.loved-button {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--white);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 6px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  border: 1px solid var(--ivory);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 21px;
+  transition: transform var(--ease), background var(--ease);
 }
-.order-story-bracelets li > span {
+.loved-button:hover {
+  transform: translateY(-1px);
+}
+.loved-button--outline {
   background: transparent;
-  color: var(--muted);
-  font-weight: 500;
-}
-.order-story-bracelets a span {
-  margin-left: 6px;
-}
-.order-story-bracelets a:hover {
-  border-color: var(--charcoal);
-}
-.order-stories-close {
-  background: var(--forest);
   color: var(--ivory);
-  padding: clamp(56px, 8vw, 96px) 0;
+  border-color: rgba(245, 241, 232, 0.7);
 }
-.order-stories-close .eyebrow {
-  color: rgba(245, 241, 232, 0.7);
+
+/* Page hero */
+.stories-hero {
+  position: relative;
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, #111613 0%, rgba(17, 22, 19, 0.92) 38%, rgba(17, 22, 19, 0.2) 75%),
+    url(/images/final-cta-bracelet-on-a-mountain.webp) right center / cover no-repeat #111613;
+  padding: clamp(48px, 7vw, 88px) 0;
 }
-.order-stories-close h2 {
-  margin-bottom: 16px;
+.stories-hero h1 {
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  max-width: 640px;
+  line-height: 1.04;
+  margin: 0 0 22px;
 }
-.order-stories-close p {
+.stories-hero p:last-child {
   max-width: 520px;
-  line-height: 1.6;
-}
-.order-stories-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 26px 0;
-}
-.btn-outline-light {
-  border: 1px solid rgba(245, 241, 232, 0.7);
-  color: var(--ivory);
-  background: transparent;
-}
-.btn-outline-light:hover {
-  background: rgba(245, 241, 232, 0.08);
-}
-.order-stories-note {
-  font-size: 12px;
-  color: rgba(245, 241, 232, 0.66);
+  font-size: 17px;
+  line-height: 1.5;
   margin: 0;
 }
 
-/* Compact story on product pages */
+/* Featured client story */
+.stories-featured {
+  padding: clamp(40px, 6vw, 72px) 0 24px;
+}
+.featured-story {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+  padding-bottom: 40px;
+  scroll-margin-top: 110px;
+}
+.featured-story-quote {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  line-height: 1.05;
+}
+.featured-story-translation {
+  margin: 8px 0 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--clay);
+}
+.featured-story-meta {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+.featured-story-body {
+  max-width: 470px;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 0 26px;
+}
+.featured-story-bracelets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.story-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--charcoal);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--ease), color var(--ease);
+}
+.story-pill:hover,
+.story-pill--solid {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--ivory);
+}
+.featured-story .story-media-photo {
+  box-shadow: 0 24px 50px rgba(23, 23, 22, 0.22);
+}
+
+/* From the packing table */
+.stories-packed {
+  padding: 8px 0 clamp(48px, 7vw, 80px);
+}
+.stories-packed-grid {
+  display: grid;
+  gap: 32px;
+}
+.packed-story {
+  scroll-margin-top: 110px;
+}
+.packed-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.packed-story h3 {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+  margin: 0 0 6px;
+}
+.packed-story p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.packed-story ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.packed-story a {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: 4px;
+}
+
+/* Closing band */
+.stories-close {
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, #1b2620 0%, rgba(27, 38, 32, 0.95) 55%, rgba(27, 38, 32, 0.55) 100%),
+    url(/images/final-cta-bracelet-on-a-mountain-2.webp) right center / cover no-repeat #1b2620;
+  padding: clamp(44px, 6vw, 64px) 0;
+}
+.stories-close h2 {
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  margin: 0 0 12px;
+}
+.stories-close > .container > p:not(.story-eyebrow) {
+  font-size: 17px;
+  margin: 0 0 26px;
+  max-width: 720px;
+}
+.stories-close-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.stories-close-row .loved-button {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+}
+.stories-close-note {
+  margin: 0;
+  padding-left: 22px;
+  border-left: 1px solid rgba(168, 139, 90, 0.7);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  max-width: 280px;
+  opacity: 0.9;
+}
+
+/* Product pages */
 .product-order-stories {
   padding: 48px 0 8px;
   border-top: 1px solid var(--line);
@@ -8915,61 +9025,22 @@ body {
   justify-content: space-between;
   align-items: end;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
 }
 .product-order-stories-head h2 {
   font-size: clamp(1.8rem, 4vw, 2.4rem);
   margin: 0;
 }
 .product-order-stories-head a,
-.proof-stories-link,
 .drawer-stories-link {
   font-size: 13px;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.order-story--compact {
-  padding: 24px 0;
-}
-.order-story--compact .order-story-headline {
-  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
-}
-.order-story--compact .order-story-lead {
-  max-width: 320px;
-}
-
-/* Homepage proof: latest client message */
-.proof-story {
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(245, 241, 232, 0.2);
-  display: grid;
-  gap: 8px;
-  max-width: 560px;
-}
-.proof-story-label {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-.proof-story-quote {
-  margin: 0;
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 24px;
-  line-height: 1.15;
-}
-.proof-story-quote small {
-  display: block;
-  font-family: var(--font-manrope), system-ui, sans-serif;
-  font-size: 13px;
-  opacity: 0.72;
-  margin-top: 6px;
-}
-.proof-stories-link {
-  color: var(--ivory);
-  justify-self: start;
+.product-packed-story {
+  max-width: 420px;
+  padding-bottom: 32px;
 }
 .drawer-stories-link {
   display: block;
@@ -8980,18 +9051,37 @@ body {
 }
 
 @media (min-width: 900px) {
-  .order-story {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 48px;
-    padding: 64px 0;
-  }
-  .order-story--compact {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 32px;
-    padding: 28px 0;
-  }
-  .order-story-message {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .loved-top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: center;
+  }
+  .featured-story {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 56px;
+  }
+  .stories-packed-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .story-media {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 899px) {
+  .stories-hero {
+    background:
+      linear-gradient(180deg, rgba(17, 22, 19, 0.75), rgba(17, 22, 19, 0.92)),
+      url(/images/final-cta-bracelet-on-a-mountain.webp) 70% center / cover no-repeat #111613;
+  }
+  .story-media-photo {
+    width: 72%;
+  }
+  .story-media--message .story-media-phone {
+    width: 70%;
+    bottom: 8%;
+  }
+  .stories-close-note {
+    padding-left: 0;
+    border-left: 0;
   }
 }
