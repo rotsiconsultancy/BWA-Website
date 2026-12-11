@@ -32,6 +32,13 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-11] — Order Stories Redesign (Owner's Mockup)
+
+- The owner disliked the first design and supplied ChatGPT mockups; both sections are rebuilt to match them, using real photos only (the mockups' AI boxes and fake WhatsApp screen were not used).
+- **Homepage** `SocialProof.tsx` (class `.loved`): dark forest, "Loved by many.", the latest client quote with its English line, and `StoryMedia` (the real order photo with the WhatsApp screenshot in a tilted phone frame), then "4.9/5 from verified customers" and "Read the order stories". The owner removed the James K. quote and its two photos, plus the divider.
+- **/order-stories**: a hero band over `final-cta-bracelet-on-a-mountain.webp`; `FeaturedStory` for client stories (big quote, clay translation, dark and outline bracelet pills); a `PackedStory` three-column "From the packing table" row; and a forest closing band. Product pages reuse `FeaturedStory`/`PackedStory`. `OrderStoryCard` was deleted.
+- Approved on localhost by the owner before the push. `03ea2f9`, live and checked.
+
 ### [2026-12-11] — Order Stories Page (/order-stories)
 
 - **Data**: `lib/commerce/order-stories.ts`, one entry per story (`kind: "client"` with the client's message, or `"packed"` with our own photos). Photos live in `public/images/stories/<date>-<slug>/` as WebP in two sizes (`name.webp` up to 1080 px and `name-w480.webp`), with descriptive file names. `order-stories.test.ts` fails the build if a client story has no `consentDate`, no typed lines or a missing photo, if a stone link has no stone page, or if a first name contains a space.
