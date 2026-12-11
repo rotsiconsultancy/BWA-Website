@@ -12,7 +12,7 @@ faq:
   - q: "Can I get a bracelet in his university colours?"
     a: "Yes. Use our Design Your Own page to pick the stones, add his initials if you like, and send the design to us on WhatsApp."
   - q: "Can I pick it up before the ceremony?"
-    a: "Yes. Choose Collect with BWA at checkout, or try them on at the BWA display at ManCave, Mwanzi Market. ManCave's Nairobi Street Kitchen and Kitengela branches can also get them for you."
+    a: "Yes. Choose Collect with BWA at checkout, or try them on at the BWA displays at ManCave, Mwanzi Market and Nairobi Street Kitchen (NSK). ManCave's Kitengela branch can also get them for you."
 ---
 
 The gown is a size too big. The cap will not sit straight. Somewhere behind you, an aunt is ululating, a cousin is shouting his name, and the photographer at the gate is waving the next family forward.

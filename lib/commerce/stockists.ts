@@ -9,7 +9,8 @@ export type Stockist = {
 };
 
 // Confirmed by the owner on 2026-10-26: the BWA display is at Mwanzi Market,
-// and customers can get BWA through every ManCave branch. Naming ManCave and
+// and customers can get BWA through every ManCave branch. A second display
+// went live at Nairobi Street Kitchen on 2026-12-11 (owner). Naming ManCave and
 // sending customers there is welcome; only social collabs and tags need
 // their written approval. Hours are not confirmed, so the page omits them.
 export const stockists: Stockist[] = [
@@ -25,9 +26,8 @@ export const stockists: Stockist[] = [
     branch: "Nairobi Street Kitchen",
     location: "Nairobi Street Kitchen (NSK)",
     area: "Nairobi",
-    onDisplay: false,
+    onDisplay: true,
   },
-
   {
     partner: "ManCave",
     branch: "Kitengela",

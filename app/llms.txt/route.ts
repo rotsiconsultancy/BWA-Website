@@ -36,7 +36,7 @@ export async function GET() {
 
 - Online: choose a bracelet and size at ${SITE_URL}/bracelets, add it to the bag, and place the order. The order is then confirmed with BWA on WhatsApp, where payment (M-Pesa or bank transfer) and delivery are arranged.
 - Delivery: within Nairobi, doorstep delivery costs the same as an Uber or Bolt ride to the customer. Outside Nairobi, the cost is confirmed on WhatsApp after the order, based on the location given. Collection from BWA is free.
-- In store: the BWA display is at ${stockists
+- In store: BWA displays are at ${stockists
     .filter((s) => s.onDisplay)
     .map((s) => `${s.partner} (${s.location}, ${s.area})`)
     .join(

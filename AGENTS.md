@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-11] — ManCave NSK Is Now a BWA Display
+
+- The owner confirmed BWA is live at ManCave Nairobi Street Kitchen (NSK) from 2026-12-11. `stockists.ts` now sets NSK `onDisplay: true`. Copy that named Mwanzi as the only display was updated: `/stockists` intro and description, FAQ, the product-page "Try it on at ManCave, Mwanzi or NSK" line, the Our Story link, `llms.txt` ("BWA displays are at…") and two Journal FAQs. Kitengela stays on request until the owner confirms its display (hoped for 2026-12-12).
+
 ### [2026-12-11] — Order Stories Redesign (Owner's Mockup)
 
 - The owner disliked the first design and supplied ChatGPT mockups; both sections are rebuilt to match them, using real photos only (the mockups' AI boxes and fake WhatsApp screen were not used).

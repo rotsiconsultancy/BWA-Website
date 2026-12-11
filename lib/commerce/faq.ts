@@ -61,7 +61,7 @@ export const shoppingFaqs: FaqItem[] = [
   {
     question: "Can I buy BWA bracelets in a shop?",
     answer:
-      "Yes. Our display is at ManCave, Mwanzi Market (1st floor), where you can try the bracelets on. ManCave's Nairobi Street Kitchen and Kitengela (Danka Plaza, 2nd floor) branches can also get them for you.",
+      "Yes. Our displays are at ManCave, Mwanzi Market (1st floor) and ManCave, Nairobi Street Kitchen (NSK), where you can try the bracelets on. ManCave's Kitengela branch (Danka Plaza, 2nd floor) can also get them for you.",
     link: { href: "/stockists", label: "Get directions" },
   },
   {
