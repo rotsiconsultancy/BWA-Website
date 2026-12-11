@@ -32,6 +32,15 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-11] — Order Stories Page (/order-stories)
+
+- **Data**: `lib/commerce/order-stories.ts`, one entry per story (`kind: "client"` with the client's message, or `"packed"` with our own photos). Photos live in `public/images/stories/<date>-<slug>/` as WebP in two sizes (`name.webp` up to 1080 px and `name-w480.webp`), with descriptive file names. `order-stories.test.ts` fails the build if a client story has no `consentDate`, no typed lines or a missing photo, if a stone link has no stone page, or if a first name contains a space.
+- **Page**: `app/order-stories/page.tsx`. The title "Beads World Africa Reviews: Real Orders and Client Messages" targets brand review searches; the H1 is the owner's line "Just a few of the kind words we remembered to save." Each story has an anchor (`#hatawahi-toa`). Schema is WebPage + BreadcrumbList only; never add Review or AggregateRating to these stories.
+- **Entry points**: homepage "Loved by many" shows the latest client line and links to the page (`SocialProof.tsx`). On product pages, a trust line points to the story block when a story names that bracelet (`storiesForProduct`, old slugs match) and to `/order-stories` otherwise. There is a block above the reviews (`ProductOrderStories`), "See how orders arrive" in the bag drawer, a footer About link, and a phone menu link only.
+- **Tracking (GA4)**: `order_story_view`, `order_story_bracelet_click`, `order_stories_link_click` (with `placement`).
+- **Adding a story**: redact (first name at most, never a full name; crop number, photo, address), add the WebP pair, add the entry with `consentDate`, run `npm test`, then push. Rules: `../Website-data/order-stories-2026-12-10/plan.md`.
+- Launched with story 1 (Hatawahi toa, consented 2026-12-11) and three packed-order stories (27 Nov ×2, 17 Nov). Commit `c4b2c9e`, live and checked.
+
 ### [2026-12-08] — Images Served Without Vercel's Optimiser; Product Photos Pre-Sized
 
 - Cause: Vercel's free plan resizes about 5,000 images a month. Once that ran out, every size it hadn't cached returned `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` and showed as a broken photo (10 of 38 on /bracelets on 2026-12-08). Supabase sends `private, no-cache`, so Vercel re-made each size every few hours and the quota went fast.
