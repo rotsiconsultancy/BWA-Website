@@ -267,7 +267,10 @@ export default function ProductDetail({
             </span>
             <span>
               <MapPin size={17} />{" "}
-              <Link href="/stockists">Try it on at ManCave: Mwanzi, NSK or Kitengela</Link>
+              <Link href="/stockists">Try it on at ManCave</Link>:{" "}
+              <Link href="/stockists/mancave/mwanzi-market">Mwanzi</Link>,{" "}
+              <Link href="/stockists/mancave/nairobi-street-kitchen">NSK</Link> or{" "}
+              <Link href="/stockists/mancave/kitengela">Kitengela</Link>
             </span>
           </div>
         </aside>

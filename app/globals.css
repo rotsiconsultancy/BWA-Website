@@ -9085,3 +9085,106 @@ body {
     border-left: 0;
   }
 }
+
+/* Stockist hub, partner and branch pages (2026-12-12) */
+.stockists-page.seo-hub-page {
+  padding-top: 0;
+}
+.stockist-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.stockist-crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stockist-about {
+  display: grid;
+  gap: var(--space-10);
+  align-items: start;
+}
+.stockist-about.has-photo {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+.stockist-about p {
+  max-width: 68ch;
+  margin: 0 0 var(--space-4);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.stockist-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-8) 0;
+  padding: var(--space-6) 0;
+  border-top: var(--rule) solid var(--color-line);
+  border-bottom: var(--rule) solid var(--color-line);
+}
+.stockist-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.stockist-facts dd {
+  margin: var(--space-1) 0 0;
+}
+.stockist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.stockist-actions .btn {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.stockist-display-photo {
+  margin: 0;
+}
+.stockist-display-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.stockist-display-photo figcaption {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.stockist-area + .stockist-area {
+  margin-top: var(--space-12);
+}
+.stockist-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+.stockist-card h3 a,
+.stockist-card .eyebrow a {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.stockist-card .stockist-card-note {
+  font-size: 14px;
+}
+.stockist-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+@media (max-width: 760px) {
+  .stockist-about.has-photo,
+  .stockist-facts {
+    grid-template-columns: 1fr;
+  }
+}

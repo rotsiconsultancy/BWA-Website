@@ -50,6 +50,12 @@ export default function Footer() {
               <Link href="/stone-meanings">Stone meanings</Link>
               <Link href="/stone-bracelet-prices-kenya">Price list</Link>
               <Link href="/stockists">Where to buy</Link>
+              <Link href="/stockists/mancave/mwanzi-market">
+                Bracelets in Westlands
+              </Link>
+              <Link href="/stockists/mancave/kitengela">
+                Bracelets in Kitengela
+              </Link>
             </div>
           </div>
 

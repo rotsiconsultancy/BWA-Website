@@ -8,7 +8,7 @@ import { giftOccasions, giftPath, giftTitle } from "@/lib/commerce/gifts";
 import { PRICE_LIST_PATH, priceListMonth } from "@/lib/commerce/price-list";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { SITE_URL } from "@/lib/commerce/seo";
-import { stockists } from "@/lib/commerce/stockists";
+import { stockistAddress, stockistPath, stockists } from "@/lib/commerce/stockists";
 import { getAllPosts } from "@/lib/journal/posts";
 
 // Regenerated hourly so the product list follows the live catalogue.
@@ -38,7 +38,7 @@ export async function GET() {
 - Delivery: within Nairobi, doorstep delivery costs the same as an Uber or Bolt ride to the customer. Outside Nairobi, the cost is confirmed on WhatsApp after the order, based on the location given. Collection from BWA is free.
 - In store: BWA displays are at ${stockists
     .filter((s) => s.onDisplay)
-    .map((s) => `${s.partner} (${s.location}, ${s.area})`)
+    .map((s) => `${s.partner} ${s.branch} (${stockistAddress(s)}): ${SITE_URL}${stockistPath(s)}`)
     .join("; ")}, where customers can try bracelets on.${
     stockists.some((s) => !s.onDisplay)
       ? ` They can also get BWA bracelets through ${stockists

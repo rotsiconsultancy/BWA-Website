@@ -8,6 +8,13 @@ import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { MENS_PAGE_PATH } from "@/lib/commerce/mens-stone-bracelets";
 import { giftOccasions, giftPath } from "@/lib/commerce/gifts";
 import { PRICE_LIST_PATH } from "@/lib/commerce/price-list";
+import {
+  partnerPath,
+  partners,
+  stockistPages,
+  stockistPath,
+  stockists,
+} from "@/lib/commerce/stockists";
 import { getAllPosts } from "@/lib/journal/posts";
 import {
   findStoneProducts,
@@ -68,10 +75,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/stockists`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-12T00:00:00+03:00"),
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.8,
     },
+    ...partners.map((partner) => ({
+      url: `${baseUrl}${partnerPath(partner.slug)}`,
+      lastModified: new Date(`${partner.updated}T00:00:00+03:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...stockists.map((stockist) => ({
+      url: `${baseUrl}${stockistPath(stockist)}`,
+      lastModified: new Date(
+        `${stockistPages[`${stockist.partnerSlug}/${stockist.slug}`]?.updated ?? "2026-12-12"}T00:00:00+03:00`,
+      ),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/find-your-bracelet`,
       lastModified: new Date(),

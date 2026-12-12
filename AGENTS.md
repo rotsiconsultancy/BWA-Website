@@ -32,6 +32,14 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-12] — Stockist Pages: One Indexable Page per Partner and Branch
+
+- **Routes**: `/stockists` (hub, "Where to Buy Stone Bracelets in Nairobi and Kitengela", grouped by area), `/stockists/[partner]` (`/stockists/mancave`) and `/stockists/[partner]/[branch]` (`mwanzi-market`, `nairobi-street-kitchen`, `kitengela`). Static, `dynamicParams = false`, so any other address is a 404.
+- **Data**: everything lives in `lib/commerce/stockists.ts`: `stockists` (now with `partnerSlug`, `slug`, `neighbourhood`, `road`, `displaySince`), `stockistPages` (title, description, intro, facts, picks, FAQs per branch) and `partners`. A new stockist = one entry in `stockists`, one in `stockistPages` (and a `partners` entry for a new partner); sitemap, hub and `llms.txt` follow.
+- **Facts rule**: roads only when checked publicly (Mwanzi Road and Mpaka Road, Westlands; Danka Plaza's road unknown). No hours, phone numbers, in-store prices or a list of what is on each display (unknown). No ManCave sign or logo photos (needs their written approval); the Mwanzi page uses the display close-up only (`public/images/stockists/`).
+- **SEO**: titles target "<bracelets> in <place>"; descriptions 154–156 characters; CollectionPage with a `Store` as `about`, ItemList of products, BreadcrumbList, FAQPage. Linked from the footer Shop column (Westlands, Kitengela), each branch name on product pages, the hub, the partner page and branch-to-branch links.
+- Built and checked on a local production build (desktop and phone); waiting for the owner's OK before the push.
+
 ### [2026-12-12] — ManCave Kitengela Is Now a BWA Display
 
 - The owner confirmed BWA is live at ManCave Kitengela (Danka Plaza, 2nd floor) from 2026-12-12. `stockists.ts` now sets Kitengela `onDisplay: true`, so all three ManCave branches are displays. Updated the `/stockists` intro and description (no more "other branches, ask the team"), FAQ, the product-page line ("Try it on at ManCave: Mwanzi, NSK or Kitengela"), the Our Story link and two Journal FAQs. `llms.txt` now drops the "on request" sentence when no branch is on request.

@@ -1,113 +1,267 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import {
-  STOCKIST_ENQUIRY_URL,
-  stockistMapLink,
-  stockists,
-} from "@/lib/commerce/stockists";
+import FaqSection from "@/components/commerce/FaqSection";
+import SeoProductGrid from "@/components/commerce/SeoProductGrid";
+import StoreImage from "@/components/commerce/StoreImage";
+import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
+import type { FaqItem } from "@/lib/commerce/faq";
+import { isProductSlug } from "@/lib/commerce/product-redirects";
 import {
   absoluteUrl,
+  breadcrumbJsonLd,
   buildOgImages,
+  fromPriceKes,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/commerce/seo";
+import {
+  getStockistPage,
+  partnerPath,
+  STOCKIST_ENQUIRY_URL,
+  stockistAddress,
+  stockistMapLink,
+  stockistPath,
+  stockists,
+  STOCKISTS_PATH,
+} from "@/lib/commerce/stockists";
 
-const title = "Where to Buy BWA Bracelets in Kenya | Beads World Africa";
+export const revalidate = 3600;
+
+const title = "Where to Buy Stone Bracelets in Nairobi and Kitengela";
 const description =
-  "Try on Beads World Africa bracelets at ManCave, Mwanzi Market, Nairobi Street Kitchen (NSK) and Kitengela (Danka Plaza), or order online.";
+  "Shops where you can try on Beads World Africa stone bracelets: ManCave in Westlands (Mwanzi Market, NSK) and Kitengela (Danka Plaza). Or order online.";
+const hero = {
+  src: "/gifts/graduation/hero.webp",
+  alt: "Hands holding a stack of natural stone and wood bead bracelets over a stone floor",
+};
 
 export const metadata: Metadata = {
-  title,
+  title: `${title} | ${SITE_NAME}`,
   description,
-  alternates: { canonical: "/stockists" },
+  alternates: { canonical: STOCKISTS_PATH },
   openGraph: {
     title,
     description,
-    url: absoluteUrl("/stockists"),
+    url: absoluteUrl(STOCKISTS_PATH),
     siteName: SITE_NAME,
     type: "website",
-    images: buildOgImages(),
+    images: buildOgImages(hero.src, hero.alt),
   },
 };
 
-export default function StockistsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Beads World Africa stockists",
-    itemListElement: stockists.map((stockist, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Store",
-        name: `${stockist.partner} ${stockist.branch}`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: stockist.location,
-          addressLocality: stockist.area,
-          addressCountry: "KE",
-        },
-        hasMap: stockistMapLink(stockist),
-        brand: { "@id": `${SITE_URL}/#organization` },
+const faqs: FaqItem[] = [
+  {
+    question: "Where can I buy stone bracelets in Nairobi?",
+    answer:
+      "Try them on at the Beads World Africa displays at ManCave in Westlands: Mwanzi Market (1st floor, Mwanzi Road) and Nairobi Street Kitchen (NSK, Mpaka Road). Or order online and have it delivered.",
+    link: { href: "/stockists/mancave/mwanzi-market", label: "ManCave Mwanzi Market" },
+  },
+  {
+    question: "Where can I buy bracelets in Kitengela?",
+    answer:
+      "At the Beads World Africa display at ManCave, Danka Plaza, 2nd floor, Kitengela, open since 12 December 2026.",
+    link: { href: "/stockists/mancave/kitengela", label: "ManCave Kitengela" },
+  },
+  {
+    question: "I'm not near a shop. Can I still buy a BWA bracelet?",
+    answer:
+      "Yes. Order online and we confirm delivery with you on WhatsApp. Within Nairobi it costs the same as an Uber or Bolt ride to your door; outside Nairobi the cost is confirmed after you order. We also ship worldwide on request.",
+    link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+  },
+  {
+    question: "Are the bracelets in the shops real stone?",
+    answer:
+      "Our stone bracelets are handmade in Kenya from genuine natural stone, the same pieces we sell online. Each product page names the stone.",
+    link: { href: "/stone-meanings", label: "Stone meanings" },
+  },
+  {
+    question: "How can my shop stock Beads World Africa?",
+    answer:
+      "We partner with shops whose customers care about how they look and what they wear: salons, barbers, boutiques, concept and gift stores. Message us on WhatsApp and tell us about your shop.",
+  },
+];
+
+const HUB_PICKS = [
+  "simba-gold-tigers-eye-stone-bracelet",
+  "chyulu-black-lava-stone-bracelet",
+  "taita-spark-bloodstone-bracelet",
+  "watamu-deep-lapis-lazuli-stone-bracelet",
+];
+
+export default async function StockistsPage() {
+  const catalogue = await getStorefrontCatalogue();
+  const picks = HUB_PICKS.flatMap((slug) => {
+    const product = catalogue.find((item) => isProductSlug(item.slug, slug));
+    return product ? [product] : [];
+  });
+  const from = fromPriceKes(picks);
+  const areas = [...new Set(stockists.map((s) => s.neighbourhood))];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: absoluteUrl(STOCKISTS_PATH),
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Beads World Africa stockists",
+        itemListElement: stockists.map((stockist, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Store",
+            "@id": `${absoluteUrl(stockistPath(stockist))}#store`,
+            name: `${stockist.partner} ${stockist.branch}`,
+            url: absoluteUrl(stockistPath(stockist)),
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: [stockist.location, stockist.road]
+                .filter(Boolean)
+                .join(", "),
+              addressLocality: stockist.neighbourhood,
+              addressRegion: stockist.area,
+              addressCountry: "KE",
+            },
+            hasMap: stockistMapLink(stockist),
+          },
+        })),
       },
-    })),
-  };
+    },
+    breadcrumbJsonLd([{ name: "Where to buy", path: STOCKISTS_PATH }]),
+  ];
+
   return (
-    <main className="stockists-page">
+    <main className="seo-hub-page bracelet-hub-page stockists-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="container">
-        <div className="stockists-intro">
-          <p className="eyebrow">Where to buy</p>
-          <h1>Try it on before you take it home.</h1>
+      <section className="bracelet-hub-hero">
+        <StoreImage
+          src={hero.src}
+          alt={hero.alt}
+          sizes="100vw"
+          width={1600}
+          height={900}
+          eager
+        />
+        <div className="bracelet-hub-hero-shade" aria-hidden="true" />
+        <div className="bracelet-hub-hero-copy">
+          <p>Where to buy · {areas.join(" · ")} · Online</p>
+          <h1>Where to buy stone bracelets in Nairobi and Kitengela.</h1>
+          <div>
+            <span>
+              Try BWA on at {stockists.length} shops, or order online and have
+              it delivered anywhere in Kenya.
+            </span>
+            <Link href="#shops">
+              Find a shop <b aria-hidden="true">↓</b>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container seo-hub-section stockist-about">
+        <div>
           <p>
-            BWA displays are at ManCave, Mwanzi Market, Nairobi Street Kitchen
-            (NSK) and Kitengela (Danka Plaza): drop in, see the stones up close
-            and find your fit.
+            Beads World Africa bracelets are handmade in Kenya from natural
+            stone. A bracelet is easier to choose on your own wrist, so you can
+            see them in person at BWA displays in Westlands, Nairobi and in
+            Kitengela. Each shop below has its own page with directions and
+            what to expect.
           </p>
         </div>
-      </header>
-      <section className="container stockists-grid" aria-label="Stockists">
-        {stockists.map((stockist) => (
-          <article key={stockist.branch} className="stockist-card">
-            <p className="eyebrow">{stockist.partner}</p>
-            <h2>{stockist.branch}</h2>
-            <span
-              className={`stockist-badge${stockist.onDisplay ? " is-display" : ""}`}
-            >
-              {stockist.onDisplay
-                ? "BWA display · try them on"
-                : "Available on request · ask the team"}
-            </span>
-            <p>
-              <MapPin size={16} aria-hidden="true" /> {stockist.location},{" "}
-              {stockist.area}
-            </p>
-            <a
-              href={stockistMapLink(stockist)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get directions →
-            </a>
-          </article>
+      </section>
+
+      <section id="shops" className="container seo-hub-section">
+        {areas.map((area) => (
+          <div key={area} className="stockist-area">
+            <div className="seo-hub-heading">
+              <div>
+                <p className="eyebrow">
+                  {stockists.find((s) => s.neighbourhood === area)?.area}
+                </p>
+                <h2>Bracelets in {area}</h2>
+              </div>
+            </div>
+            <div className="stockists-grid">
+              {stockists
+                .filter((s) => s.neighbourhood === area)
+                .map((stockist) => (
+                  <article key={stockist.slug} className="stockist-card">
+                    <p className="eyebrow">
+                      <Link href={partnerPath(stockist.partnerSlug)}>
+                        {stockist.partner}
+                      </Link>
+                    </p>
+                    <h3>
+                      <Link href={stockistPath(stockist)}>{stockist.branch}</Link>
+                    </h3>
+                    <span
+                      className={`stockist-badge${stockist.onDisplay ? " is-display" : ""}`}
+                    >
+                      {stockist.onDisplay
+                        ? "BWA display · try them on"
+                        : "Available on request · ask the team"}
+                    </span>
+                    <p>{stockistAddress(stockist)}</p>
+                    <p className="stockist-card-note">
+                      {getStockistPage(stockist)?.answer}
+                    </p>
+                    <div className="stockist-card-links">
+                      <Link href={stockistPath(stockist)}>
+                        {stockist.branch} details →
+                      </Link>
+                      <a
+                        href={stockistMapLink(stockist)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Directions →
+                      </a>
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </div>
         ))}
       </section>
+
+      {picks.length > 0 && (
+        <>
+          <section className="container seo-hub-section">
+            <div className="seo-hub-heading">
+              <div>
+                <p className="eyebrow">Online · delivered across Kenya</p>
+                <h2>
+                  Not near a shop? Order online{from ? `, from ${from}` : ""}.
+                </h2>
+              </div>
+              <p>
+                Made to your wrist and confirmed with you on WhatsApp. Pay by
+                M-Pesa or bank transfer.
+              </p>
+            </div>
+          </section>
+          <section className="container catalogue-grid-section seo-hub-products bracelet-hub-products">
+            <SeoProductGrid products={picks} />
+          </section>
+          <section className="container seo-hub-related">
+            <div>
+              <Link href="/bracelets">All stone bracelets</Link>
+              <Link href="/stone-bracelet-prices-kenya">Price list</Link>
+              <Link href="/stone-meanings">Stone meanings</Link>
+              <Link href="/worldwide-shipping">Worldwide shipping</Link>
+            </div>
+          </section>
+        </>
+      )}
+
       <section className="container stockists-cta">
-        <div>
-          <h2>Prefer it delivered?</h2>
-          <p>
-            Order online and we confirm delivery with you on WhatsApp. Within
-            Nairobi it costs the same as an Uber or Bolt ride to your door.
-          </p>
-          <Link href="/bracelets" className="btn btn-primary">
-            Shop the collection
-          </Link>
-        </div>
         <div>
           <h2>Want BWA in your shop?</h2>
           <p>
@@ -124,6 +278,8 @@ export default function StockistsPage() {
           </a>
         </div>
       </section>
+
+      <FaqSection items={faqs} title="Where to buy, answered." />
     </main>
   );
 }
