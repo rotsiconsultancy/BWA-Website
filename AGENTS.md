@@ -38,7 +38,8 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 - **Data**: everything lives in `lib/commerce/stockists.ts`: `stockists` (now with `partnerSlug`, `slug`, `neighbourhood`, `road`, `displaySince`), `stockistPages` (title, description, intro, facts, picks, FAQs per branch) and `partners`. A new stockist = one entry in `stockists`, one in `stockistPages` (and a `partners` entry for a new partner); sitemap, hub and `llms.txt` follow.
 - **Facts rule**: roads only when checked publicly (Mwanzi Road and Mpaka Road, Westlands; Danka Plaza's road unknown). No hours, phone numbers, in-store prices or a list of what is on each display (unknown). No ManCave sign or logo photos (needs their written approval); the Mwanzi page uses the display close-up only (`public/images/stockists/`).
 - **SEO**: titles target "<bracelets> in <place>"; descriptions 154–156 characters; CollectionPage with a `Store` as `about`, ItemList of products, BreadcrumbList, FAQPage. Linked from the footer Shop column (Westlands, Kitengela), each branch name on product pages, the hub, the partner page and branch-to-branch links.
-- Built and checked on a local production build (desktop and phone); waiting for the owner's OK before the push.
+- Built and checked on a local production build (desktop and phone); approved and pushed (`3d2200c`).
+- **Copy fix (same day)**: the owner's Kitengela photos show the displays mix natural stone (tiger's eye, lava, hematite) with non-stone beaded pieces (white splatter, glossy black). Display copy no longer says "natural stone": titles and headings say "stone and beaded bracelets" or "bracelets", and the hub FAQ is now "What are the bracelets in the shops made of?". The product grids keep "stone bracelets" (they are).
 
 ### [2026-12-12] — ManCave Kitengela Is Now a BWA Display
 

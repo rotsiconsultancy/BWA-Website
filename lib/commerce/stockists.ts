@@ -175,16 +175,16 @@ const sharedFaqs = (stockist: Stockist): FaqItem[] => [
 
 export const stockistPages: Record<string, StockistPage> = {
   "mancave/mwanzi-market": {
-    title: "Stone Bracelets in Westlands: BWA at ManCave Mwanzi Market",
+    title: "Stone and Beaded Bracelets in Westlands | ManCave Mwanzi Market",
     description:
-      "Try on natural stone bracelets in Westlands at the Beads World Africa display at ManCave, Mwanzi Market, 1st floor, Mwanzi Road. Tiger's eye, lava and more.",
+      "Try on stone and beaded bracelets in Westlands at the Beads World Africa display at ManCave, Mwanzi Market, 1st floor, Mwanzi Road. Tiger's eye, lava and more.",
     eyebrow: "ManCave · Mwanzi Market · Westlands",
-    heading: "Stone bracelets in Westlands. Try them on first.",
+    heading: "Stone and beaded bracelets in Westlands. Try them on first.",
     answer:
       "BWA's first display: ManCave, Mwanzi Market, 1st floor, on Mwanzi Road in Westlands.",
     intro: [
       "Looking for a bracelet in Westlands? Our first display has been at ManCave in Mwanzi Market since October 2026. You can pick each piece up, try it on, and see how tiger's eye catches the light or how lava stone feels on the wrist before you decide.",
-      "Every bracelet is handmade in Kenya from natural stone. If the one you want is not on the display that day, the team at ManCave can tell you, or you can order it online and have it made to your wrist.",
+      "Every bracelet is handmade in Kenya, and each one online names its beads. If the one you want is not on the display that day, the team at ManCave can tell you, or you can order it online and have it made to your wrist.",
     ],
     hero: {
       src: "/gifts/fathers-day/hero.webp",
@@ -216,18 +216,18 @@ export const stockistPages: Record<string, StockistPage> = {
   "mancave/nairobi-street-kitchen": {
     title: "Bracelets at Nairobi Street Kitchen (NSK), Westlands | BWA",
     description:
-      "Try on handmade natural stone bracelets at ManCave, Nairobi Street Kitchen (NSK) on Mpaka Road, Westlands: a Beads World Africa display since December 2026.",
+      "Try on stone and beaded bracelets at ManCave, Nairobi Street Kitchen (NSK) on Mpaka Road, Westlands: a Beads World Africa display since December 2026.",
     eyebrow: "ManCave · Nairobi Street Kitchen · Westlands",
-    heading: "Stone bracelets at NSK. Try one on while you're there.",
+    heading: "Bracelets at NSK. Try one on while you're there.",
     answer:
       "A BWA display at ManCave, Nairobi Street Kitchen (NSK), on Mpaka Road in Westlands, since 11 December 2026.",
     intro: [
       "Out at Nairobi Street Kitchen? ManCave's NSK branch has carried a Beads World Africa display since 11 December 2026. Try a bracelet on, compare stones side by side and take one home the same day.",
-      "Each bracelet is handmade in Kenya from natural stone. If you would rather not carry it, order online and we deliver it to your door, made to your wrist.",
+      "Each bracelet is handmade in Kenya. If you would rather not carry it, order online and we deliver it to your door, made to your wrist.",
     ],
     hero: {
       src: "/gifts/valentines/hero.webp",
-      alt: "Two wrists wearing black lava and white bead stone bracelets against a red wall",
+      alt: "Two wrists wearing black lava and white bead bracelets against a red wall",
     },
     picks: CORE_PICKS,
     facts: [
@@ -240,27 +240,27 @@ export const stockistPages: Record<string, StockistPage> = {
       {
         question: "Does Nairobi Street Kitchen sell bracelets?",
         answer:
-          "Yes, at ManCave's NSK branch, which has a Beads World Africa display of handmade natural stone bracelets. NSK is on Mpaka Road in Westlands.",
+          "Yes, at ManCave's NSK branch, which has a Beads World Africa display of handmade stone and beaded bracelets. NSK is on Mpaka Road in Westlands.",
       },
       ...sharedFaqs(stockists[1]),
     ],
     updated: "2026-12-12",
   },
   "mancave/kitengela": {
-    title: "Bracelets in Kitengela: Stone Bracelets at ManCave Danka Plaza",
+    title: "Bracelets in Kitengela: Try Them On at ManCave Danka Plaza",
     description:
-      "Buy handmade natural stone bracelets in Kitengela: try them on at the Beads World Africa display at ManCave, Danka Plaza, 2nd floor. Open since 12 Dec 2026.",
+      "Buy handmade bracelets in Kitengela: try them on at the Beads World Africa display at ManCave, Danka Plaza, 2nd floor. Open since 12 Dec 2026.",
     eyebrow: "ManCave · Danka Plaza · Kitengela",
-    heading: "Stone bracelets in Kitengela. No trip to Nairobi needed.",
+    heading: "Bracelets in Kitengela. No trip to Nairobi needed.",
     answer:
       "A BWA display at ManCave, Danka Plaza, 2nd floor, Kitengela, since 12 December 2026.",
     intro: [
-      "Kitengela now has its own Beads World Africa display. Since 12 December 2026, ManCave at Danka Plaza (2nd floor) has carried our handmade natural stone bracelets, so you can try one on close to home instead of ordering blind or travelling into Nairobi.",
+      "Kitengela now has its own Beads World Africa display. Since 12 December 2026, ManCave at Danka Plaza (2nd floor) has carried our handmade bracelets, so you can try one on close to home instead of ordering blind or travelling into Nairobi.",
       "Every bracelet is handmade in Kenya. See the stones in person, find your fit, and if the one you want is not on the display, order it online and we deliver it to Kitengela.",
     ],
     hero: {
       src: "/gifts/mothers-day/hero.webp",
-      alt: "Hands wearing hematite, wood and stone bracelets on a warm stone floor",
+      alt: "Hands wearing hematite and bead bracelets on a warm stone floor",
     },
     picks: CORE_PICKS,
     facts: [
@@ -273,7 +273,7 @@ export const stockistPages: Record<string, StockistPage> = {
       {
         question: "Where can I buy bracelets in Kitengela?",
         answer:
-          "At the Beads World Africa display at ManCave, Danka Plaza, 2nd floor, Kitengela. You can try handmade natural stone bracelets on there, or order online for delivery to Kitengela.",
+          "At the Beads World Africa display at ManCave, Danka Plaza, 2nd floor, Kitengela. You can try handmade bracelets on there, or order natural stone bracelets online for delivery to Kitengela.",
       },
       {
         question: "Do you deliver to Kitengela?",
@@ -307,12 +307,12 @@ export const partners: Partner[] = [
   {
     slug: "mancave",
     name: "ManCave",
-    title: "Beads World Africa at ManCave: Stone Bracelets at 3 Branches",
+    title: "Beads World Africa at ManCave: Try BWA Bracelets at 3 Branches",
     description:
-      "Try on Beads World Africa stone bracelets at ManCave in Westlands (Mwanzi Market and Nairobi Street Kitchen) and Kitengela (Danka Plaza), with directions.",
+      "Try on Beads World Africa bracelets at ManCave in Westlands (Mwanzi Market and Nairobi Street Kitchen) and Kitengela (Danka Plaza), with directions.",
     heading: "BWA at ManCave: three places to try them on.",
     intro: [
-      "ManCave is a men's grooming and lifestyle shop, and it was the first shop to stock Beads World Africa. Every ManCave branch now has a BWA display of handmade natural stone bracelets.",
+      "ManCave is a men's grooming and lifestyle shop, and it was the first shop to stock Beads World Africa. Every ManCave branch now has a BWA display of handmade bracelets.",
       "Two branches are in Westlands, Nairobi: Mwanzi Market and Nairobi Street Kitchen (NSK). The third is in Kitengela, at Danka Plaza. Pick the one nearest you below for directions.",
     ],
     hero: {

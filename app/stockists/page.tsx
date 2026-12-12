@@ -28,16 +28,16 @@ import {
 
 export const revalidate = 3600;
 
-const title = "Where to Buy Stone Bracelets in Nairobi and Kitengela";
+const title = "Where to Buy Stone & Beaded Bracelets in Nairobi and Kitengela";
 const description =
-  "Shops where you can try on Beads World Africa stone bracelets: ManCave in Westlands (Mwanzi Market, NSK) and Kitengela (Danka Plaza). Or order online.";
+  "Shops where you can try on Beads World Africa bracelets: ManCave in Westlands (Mwanzi Market, NSK) and Kitengela (Danka Plaza). Or order online.";
 const hero = {
   src: "/gifts/graduation/hero.webp",
   alt: "Hands holding a stack of natural stone and wood bead bracelets over a stone floor",
 };
 
 export const metadata: Metadata = {
-  title: `${title} | ${SITE_NAME}`,
+  title,
   description,
   alternates: { canonical: STOCKISTS_PATH },
   openGraph: {
@@ -70,9 +70,9 @@ const faqs: FaqItem[] = [
     link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
   },
   {
-    question: "Are the bracelets in the shops real stone?",
+    question: "What are the bracelets in the shops made of?",
     answer:
-      "Our stone bracelets are handmade in Kenya from genuine natural stone, the same pieces we sell online. Each product page names the stone.",
+      "The displays mix natural stone bracelets, such as tiger's eye, lava and hematite, with beaded designs. Every bracelet online names its beads on its product page.",
     link: { href: "/stone-meanings", label: "Stone meanings" },
   },
   {
@@ -152,7 +152,7 @@ export default async function StockistsPage() {
         <div className="bracelet-hub-hero-shade" aria-hidden="true" />
         <div className="bracelet-hub-hero-copy">
           <p>Where to buy · {areas.join(" · ")} · Online</p>
-          <h1>Where to buy stone bracelets in Nairobi and Kitengela.</h1>
+          <h1>Where to buy stone and beaded bracelets in Nairobi and Kitengela.</h1>
           <div>
             <span>
               Try BWA on at {stockists.length} shops, or order online and have
@@ -168,8 +168,8 @@ export default async function StockistsPage() {
       <section className="container seo-hub-section stockist-about">
         <div>
           <p>
-            Beads World Africa bracelets are handmade in Kenya from natural
-            stone. A bracelet is easier to choose on your own wrist, so you can
+            Beads World Africa bracelets are handmade in Kenya, most of them
+            from natural stone. A bracelet is easier to choose on your own wrist, so you can
             see them in person at BWA displays in Westlands, Nairobi and in
             Kitengela. Each shop below has its own page with directions and
             what to expect.
