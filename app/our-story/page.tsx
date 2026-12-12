@@ -453,7 +453,7 @@ export default async function OurStoryPage() {
               event="our_story_click"
               params={track("stockists")}
             >
-              Try them on at ManCave, Mwanzi Market or NSK
+              Try them on at ManCave: Mwanzi, NSK or Kitengela
             </TrackedLink>
             <TrackedLink
               href={STOCKIST_ENQUIRY_URL}

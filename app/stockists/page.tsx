@@ -16,7 +16,7 @@ import {
 
 const title = "Where to Buy BWA Bracelets in Kenya | Beads World Africa";
 const description =
-  "Try on Beads World Africa bracelets at ManCave, Mwanzi Market and Nairobi Street Kitchen (NSK), get them through ManCave Kitengela, or order online.";
+  "Try on Beads World Africa bracelets at ManCave, Mwanzi Market, Nairobi Street Kitchen (NSK) and Kitengela (Danka Plaza), or order online.";
 
 export const metadata: Metadata = {
   title,
@@ -65,10 +65,9 @@ export default function StockistsPage() {
           <p className="eyebrow">Where to buy</p>
           <h1>Try it on before you take it home.</h1>
           <p>
-            BWA displays are at ManCave, Mwanzi Market and Nairobi Street
-            Kitchen (NSK): drop in, see the stones up close and find your fit.
-            You can also get BWA bracelets through ManCave&apos;s other
-            branches; just ask the team.
+            BWA displays are at ManCave, Mwanzi Market, Nairobi Street Kitchen
+            (NSK) and Kitengela (Danka Plaza): drop in, see the stones up close
+            and find your fit.
           </p>
         </div>
       </header>

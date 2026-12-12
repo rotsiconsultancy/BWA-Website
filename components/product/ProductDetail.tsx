@@ -267,7 +267,7 @@ export default function ProductDetail({
             </span>
             <span>
               <MapPin size={17} />{" "}
-              <Link href="/stockists">Try it on at ManCave, Mwanzi or NSK</Link>
+              <Link href="/stockists">Try it on at ManCave: Mwanzi, NSK or Kitengela</Link>
             </span>
           </div>
         </aside>

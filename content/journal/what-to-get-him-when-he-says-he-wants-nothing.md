@@ -10,7 +10,7 @@ faq:
   - q: "What if the size is wrong?"
     a: "Contact us within 7 days of delivery and we will help you exchange an unworn bracelet for the right size."
   - q: "Can I see the bracelet before I buy it?"
-    a: "Yes. Try them on at the BWA displays at ManCave, Mwanzi Market and Nairobi Street Kitchen (NSK). ManCave's Kitengela branch can also get them for you."
+    a: "Yes. Try them on at the BWA displays at ManCave, Mwanzi Market, Nairobi Street Kitchen (NSK) and Kitengela (Danka Plaza)."
   - q: "Can you make one just for him?"
     a: "Yes. Use our Design Your Own page to pick the stones and the design, then send it to us on WhatsApp and we will make it with you."
 ---
