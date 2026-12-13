@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-13] — Order Stories: Sideways Slider
+
+- New `components/stories/StoryCarousel.tsx` (client component; native scroll-snap, arrows, dots for `single`, a "swipe for more" count for `row`). Homepage "Loved by many" shows every client story in it, newest first; `/order-stories` uses it for client stories (one per view) and the packing table (3 per view on desktop, ~1.2 on phones). `/order-stories#<slug>` scrolls the slider to that story. CSS under "Story slider (2026-12-13)" in `app/globals.css`. Owner approved on localhost before the push.
+
 ### [2026-12-13] — Order Stories: Secret Santa Client Story Added
 
 - New `secret-santa-sorted` entry in `lib/commerce/order-stories.ts` (date 2026-12-09, consent 2026-12-13, no `firstName`: owner asked to hide the name). Photos and the client's WhatsApp screenshot (no name in it) in `public/images/stories/2026-12-09-secret-santa/`. Links to Longonot Black, Lenana Crackle, Midnight Rhythm and Brown Tribal; only the lava and howlite are called stone. As the newest client story it now leads the homepage "Loved by many". `1143070`, live and checked.

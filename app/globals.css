@@ -9188,3 +9188,109 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Story slider (2026-12-13) ---------- */
+.story-carousel-track {
+  position: relative;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  outline: none;
+}
+.story-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.story-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.story-carousel--row .story-carousel-slide {
+  flex-basis: 82%;
+}
+.story-carousel .loved-top,
+.story-carousel .featured-story {
+  padding-bottom: 8px;
+}
+.story-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 28px 0 8px;
+}
+.story-carousel--single .story-carousel-controls {
+  margin-bottom: 40px;
+}
+.story-carousel-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--charcoal);
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), opacity var(--ease);
+}
+.story-carousel-arrow:hover:not(:disabled) {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--ivory);
+}
+.story-carousel-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.story-carousel-dots {
+  display: flex;
+  gap: 10px;
+}
+.story-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: currentColor;
+  opacity: 0.3;
+  cursor: pointer;
+  transition: width var(--ease), opacity var(--ease);
+}
+.story-carousel-dot.is-active {
+  width: 28px;
+  opacity: 1;
+  background: var(--brass);
+}
+.story-carousel-count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.story-carousel--dark .story-carousel-arrow {
+  color: var(--ivory);
+}
+.story-carousel--dark .story-carousel-arrow:hover:not(:disabled) {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--charcoal);
+}
+.story-carousel--dark .story-carousel-dots {
+  color: var(--ivory);
+}
+
+@media (min-width: 900px) {
+  .story-carousel--row .story-carousel-slide {
+    flex-basis: calc((100% - 64px) / 3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-carousel-track {
+    scroll-behavior: auto;
+  }
+}

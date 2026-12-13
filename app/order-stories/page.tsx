@@ -3,6 +3,7 @@ import Link from "next/link";
 import TrackedLink from "@/components/marketing/TrackedLink";
 import FeaturedStory from "@/components/stories/FeaturedStory";
 import PackedStory from "@/components/stories/PackedStory";
+import StoryCarousel from "@/components/stories/StoryCarousel";
 import StoryViewTracker from "@/components/stories/StoryViewTracker";
 import { getStorefrontCatalogue } from "@/lib/commerce/catalogue-server";
 import {
@@ -102,15 +103,17 @@ export default async function OrderStoriesPage() {
         className="container stories-featured"
         aria-label="Client stories"
       >
-        {featured.map((story, index) => (
-          <FeaturedStory
-            key={story.slug}
-            story={story}
-            catalogue={catalogue}
-            placement="order_stories_page"
-            eager={index === 0}
-          />
-        ))}
+        <StoryCarousel label="Client stories">
+          {featured.map((story, index) => (
+            <FeaturedStory
+              key={story.slug}
+              story={story}
+              catalogue={catalogue}
+              placement="order_stories_page"
+              eager={index === 0}
+            />
+          ))}
+        </StoryCarousel>
       </section>
 
       {packed.length > 0 && (
@@ -121,7 +124,7 @@ export default async function OrderStoriesPage() {
           <h2 id="packed-title" className="story-eyebrow story-eyebrow--dark">
             From the packing table
           </h2>
-          <div className="stories-packed-grid">
+          <StoryCarousel label="From the packing table" variant="row">
             {packed.map((story) => (
               <PackedStory
                 key={story.slug}
@@ -129,7 +132,7 @@ export default async function OrderStoriesPage() {
                 catalogue={catalogue}
               />
             ))}
-          </div>
+          </StoryCarousel>
         </section>
       )}
 
