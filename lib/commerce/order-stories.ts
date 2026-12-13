@@ -64,6 +64,54 @@ export type OrderStory = {
 
 export const orderStories: OrderStory[] = [
   {
+    slug: "secret-santa-sorted",
+    date: "2026-12-09",
+    kind: "client",
+    headline: "Thank you, they are great!",
+    context: ["A Secret Santa gift", "Delivered to Gigiri"],
+    body: [
+      "A Secret Santa, and she didn't know their wrist size. So we worked it out together over WhatsApp, then made four bracelets to fit.",
+      "Two are natural stone, the Longonot Black lava stone bracelet and the Lenana Crackle howlite stone bracelet, with Midnight Rhythm and Brown Tribal. All four went into one gold box with a little souvenir, and we handled the delivery to Gigiri.",
+    ],
+    bracelets: [
+      {
+        label: "Longonot Black Lava Stone Bracelet",
+        productSlug: "longonot-black-lava-stone-bracelet",
+      },
+      {
+        label: "Lenana Crackle Howlite Stone Bracelet",
+        productSlug: "lenana-crackle-howlite-stone-bracelet",
+      },
+      { label: "Midnight Rhythm", productSlug: "midnight-rhythm-bracelet" },
+      { label: "Brown Tribal", productSlug: "brown-tribal-bracelet" },
+    ],
+    photos: [
+      {
+        src: "/images/stories/2026-12-09-secret-santa/midnight-rhythm-longonot-black-lava-lenana-crackle-howlite-brown-tribal-gold-box.webp",
+        alt: "Four bracelets in a gold gift box: Midnight Rhythm, the Longonot Black lava stone bracelet, the Lenana Crackle howlite stone bracelet and Brown Tribal",
+        width: 1080,
+        height: 1440,
+      },
+      {
+        src: "/images/stories/2026-12-09-secret-santa/secret-santa-gift-box-brown-ribbon.webp",
+        alt: "The Secret Santa gift box closed and tied with a brown satin ribbon, ready for delivery",
+        width: 1080,
+        height: 1440,
+      },
+    ],
+    message: {
+      via: "WhatsApp",
+      screenshot: {
+        src: "/images/stories/2026-12-09-secret-santa/client-whatsapp-message-thank-you-they-are-great.webp",
+        alt: "The client's WhatsApp reply to BWA's message about the added souvenir: Thank you, they are great!",
+        width: 1080,
+        height: 465,
+      },
+      lines: [{ text: "Thank you, they are great!" }],
+    },
+    consentDate: "2026-12-13",
+  },
+  {
     slug: "hatawahi-toa",
     date: "2026-12-08",
     kind: "client",
