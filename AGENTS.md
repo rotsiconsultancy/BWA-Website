@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-13] — Order Stories: Secret Santa Client Story Added
+
+- New `secret-santa-sorted` entry in `lib/commerce/order-stories.ts` (date 2026-12-09, consent 2026-12-13, no `firstName`: owner asked to hide the name). Photos and the client's WhatsApp screenshot (no name in it) in `public/images/stories/2026-12-09-secret-santa/`. Links to Longonot Black, Lenana Crackle, Midnight Rhythm and Brown Tribal; only the lava and howlite are called stone. As the newest client story it now leads the homepage "Loved by many". `1143070`, live and checked.
+
 ### [2026-12-12] — Stockist Pages: One Indexable Page per Partner and Branch
 
 - **Routes**: `/stockists` (hub, "Where to Buy Stone Bracelets in Nairobi and Kitengela", grouped by area), `/stockists/[partner]` (`/stockists/mancave`) and `/stockists/[partner]/[branch]` (`mwanzi-market`, `nairobi-street-kitchen`, `kitengela`). Static, `dynamicParams = false`, so any other address is a 404.
