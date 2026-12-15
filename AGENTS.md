@@ -32,6 +32,10 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-15] — Order Stories: 17 Nov Order Becomes a Client Story ("Dope")
+
+- The 17 Nov packing-table story (`bloodstone-obsidian-lava` in `lib/commerce/order-stories.ts`) is now `kind: "client"`: headline "Dope.", the client's WhatsApp screenshot (`client-whatsapp-message-dope.webp`), a desk photo of two Usiku black obsidian chip bracelets with Taita Spark bloodstone, and an Usiku product link. No name. `consentDate` 2026-12-15 (owner confirmed the client's yes). Owner confirmed the 17 and 20 Nov photos are one order. Story tests and `tsc` pass; `c413841`, live and checked.
+
 ### [2026-12-13] — Order Stories: Sideways Slider
 
 - New `components/stories/StoryCarousel.tsx` (client component; native scroll-snap, arrows, dots for `single`, a "swipe for more" count for `row`). Homepage "Loved by many" shows every client story in it, newest first; `/order-stories` uses it for client stories (one per view) and the packing table (3 per view on desktop, ~1.2 on phones). `/order-stories#<slug>` scrolls the slider to that story. CSS under "Story slider (2026-12-13)" in `app/globals.css`. Owner approved on localhost before the push.
