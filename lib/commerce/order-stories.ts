@@ -222,11 +222,12 @@ export const orderStories: OrderStory[] = [
   {
     slug: "bloodstone-obsidian-lava",
     date: "2026-11-17",
-    kind: "packed",
-    headline: "Bloodstone, mahogany obsidian and lava.",
+    kind: "client",
+    headline: "Dope.",
     context: ["Packed in Nairobi"],
     body: [
-      "Green bloodstone with its flecks of red, mahogany obsidian and black lava stone, laid out together. Then bloodstone with black obsidian chips, into the pouch.",
+      "Green bloodstone with its flecks of red, mahogany obsidian and black lava stone, laid out together. Then the Taita Spark bloodstone bracelet with two Usiku black obsidian chip bracelets, into a black pouch with a BWA card.",
+      "We sent a photo of it packed. The review came back in one word.",
     ],
     bracelets: [
       {
@@ -236,6 +237,10 @@ export const orderStories: OrderStory[] = [
       {
         label: "Njorowa Ember Mahogany Obsidian Stone Bracelet",
         productSlug: "njorowa-ember-mahogany-obsidian-stone-bracelet",
+      },
+      {
+        label: "Usiku Black Obsidian Stone Chip Bracelet",
+        productSlug: "usiku-black-obsidian-stone-chip-bracelet",
       },
       { label: "Black lava stone", stoneId: "lava-stone" },
     ],
@@ -252,7 +257,25 @@ export const orderStories: OrderStory[] = [
         width: 900,
         height: 1600,
       },
+      {
+        src: "/images/stories/2026-11-17-bloodstone-obsidian-lava/black-obsidian-chip-bracelets-and-bloodstone-bracelet.webp",
+        alt: "Two Usiku black obsidian stone chip bracelets and a Taita Spark bloodstone bracelet laid out on lined paper",
+        width: 900,
+        height: 1599,
+      },
     ],
+    message: {
+      via: "WhatsApp",
+      screenshot: {
+        src: "/images/stories/2026-11-17-bloodstone-obsidian-lava/client-whatsapp-message-dope.webp",
+        alt: "BWA's WhatsApp photo of the order packed in a black pouch with the thank-you card, and the client's reply: Dope",
+        width: 1080,
+        height: 1140,
+      },
+      lines: [{ text: "Dope" }],
+    },
+    // Owner confirmed the client's yes on 2026-12-15 (no name shown).
+    consentDate: "2026-12-15",
   },
 ];
 
