@@ -38,7 +38,7 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 - **Delivery facts (owner, 2026-12-16)**: outside Nairobi, a parcel courier such as Easy Coach; small orders usually about KES 350, usually about a day; the courier tells the client when it leaves and arrives. Ruiru, Kiambu, Kikuyu, Rongai and Ngong go by Bolt or Uber, whichever is cheaper. Updated in `lib/commerce/faq.ts`, the stockists hub FAQ and `llms.txt`. Don't name a courier per town or say where parcels are collected (not confirmed).
 - **Wired**: sitemap, `llms.txt`, footer ("Delivery across Kenya"), organization `areaServed` (Nairobi plus the four towns).
 - **Checked**: `tsc` clean, 51 tests pass, all five pages 200 on localhost, unknown towns 404, JSON-LD parses, phone layout fine.
-- **Not done**: not committed or pushed; waiting for the owner's OK on localhost.
+- **Live**: owner approved; pushed `720ab8f` and checked live on 2026-12-16.
 
 ### [2026-12-15] — Order Stories: 17 Nov Order Becomes a Client Story ("Dope")
 
