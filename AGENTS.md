@@ -32,6 +32,14 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-16] — Delivery Town Pages: /delivery and Wave 1 Towns (Local Only)
+
+- **What**: New `/delivery` hub and `/delivery/mombasa`, `/nakuru`, `/eldoret`, `/kisumu` (plan: `../Strategy/2026-12-14-towns-and-diaspora-seo-plan.md`, wave 1 approved by the owner on 2026-12-16). Data lives in `lib/commerce/towns.ts`: a new town is one entry there. Each town page has the courier facts, the BWA bracelets named after places nearby (coast stones for Mombasa; Menengai, Bogoria, Longonot, Suswa and Njorowa for Nakuru; Kerio Earth for Eldoret; the Rift lavas on the road to Kisumu), popular stone bracelets, links to the other towns, a FAQ and CollectionPage/City/Breadcrumb/FAQ data. Kisumu is the thinnest page (no stone named near it).
+- **Delivery facts (owner, 2026-12-16)**: outside Nairobi, a parcel courier such as Easy Coach; small orders usually about KES 350, usually about a day; the courier tells the client when it leaves and arrives. Ruiru, Kiambu, Kikuyu, Rongai and Ngong go by Bolt or Uber, whichever is cheaper. Updated in `lib/commerce/faq.ts`, the stockists hub FAQ and `llms.txt`. Don't name a courier per town or say where parcels are collected (not confirmed).
+- **Wired**: sitemap, `llms.txt`, footer ("Delivery across Kenya"), organization `areaServed` (Nairobi plus the four towns).
+- **Checked**: `tsc` clean, 51 tests pass, all five pages 200 on localhost, unknown towns 404, JSON-LD parses, phone layout fine.
+- **Not done**: not committed or pushed; waiting for the owner's OK on localhost.
+
 ### [2026-12-15] — Order Stories: 17 Nov Order Becomes a Client Story ("Dope")
 
 - The 17 Nov packing-table story (`bloodstone-obsidian-lava` in `lib/commerce/order-stories.ts`) is now `kind: "client"`: headline "Dope.", the client's WhatsApp screenshot (`client-whatsapp-message-dope.webp`), a desk photo of two Usiku black obsidian chip bracelets with Taita Spark bloodstone, and an Usiku product link. No name. `consentDate` 2026-12-15 (owner confirmed the client's yes). Owner confirmed the 17 and 20 Nov photos are one order. Story tests and `tsc` pass; `c413841`, live and checked.

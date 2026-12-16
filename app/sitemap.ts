@@ -15,6 +15,7 @@ import {
   stockistPath,
   stockists,
 } from "@/lib/commerce/stockists";
+import { DELIVERY_PATH, deliveryHub, townPath, towns } from "@/lib/commerce/towns";
 import { getAllPosts } from "@/lib/journal/posts";
 import {
   findStoneProducts,
@@ -92,6 +93,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}${DELIVERY_PATH}`,
+      lastModified: new Date(`${deliveryHub.updated}T00:00:00+03:00`),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...towns.map((town) => ({
+      url: `${baseUrl}${townPath(town)}`,
+      lastModified: new Date(`${town.updated}T00:00:00+03:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     {
       url: `${baseUrl}/find-your-bracelet`,

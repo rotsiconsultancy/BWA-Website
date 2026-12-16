@@ -56,6 +56,7 @@ export default function Footer() {
               <Link href="/stockists/mancave/kitengela">
                 Bracelets in Kitengela
               </Link>
+              <Link href="/delivery">Delivery across Kenya</Link>
             </div>
           </div>
 

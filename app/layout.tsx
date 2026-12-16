@@ -43,7 +43,15 @@ const organizationJsonLd = {
     "Handmade bracelets from Kenya, made from natural stones and other materials and designed around personal style and intention.",
   // Kenya for delivery; worldwide shipping on request (3+ bracelets, quoted
   // per order, /worldwide-shipping), so no fixed shipping rates are given.
-  areaServed: [{ "@type": "Country", name: "Kenya" }, "Worldwide"],
+  areaServed: [
+    { "@type": "Country", name: "Kenya" },
+    // Towns with a delivery page (/delivery/<town>).
+    ...["Nairobi", "Mombasa", "Nakuru", "Eldoret", "Kisumu"].map((name) => ({
+      "@type": "City",
+      name,
+    })),
+    "Worldwide",
+  ],
   sameAs: [
     "https://instagram.com/beadsworldafrica",
     "https://facebook.com/beadsworldafrica",

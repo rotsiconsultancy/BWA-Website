@@ -25,7 +25,8 @@ export const shoppingFaqs: FaqItem[] = [
   {
     question: "How much is delivery in Kenya?",
     answer:
-      "Doorstep delivery within Nairobi costs the same as an Uber or Bolt ride to your location. Outside Nairobi, include your location when you order and we confirm the delivery cost with you on WhatsApp. You can also collect your order from BWA for free.",
+      "Doorstep delivery within Nairobi and nearby towns like Ruiru, Kiambu, Kikuyu, Rongai and Ngong costs the same as an Uber or Bolt ride to your location. Outside Nairobi, we send your order by a parcel courier such as Easy Coach: small orders usually cost about KES 350 and usually arrive in about a day, and the courier tells you when it leaves and when it arrives. We confirm the exact cost with you on WhatsApp. You can also collect your order from BWA for free.",
+    link: { href: "/delivery", label: "Delivery across Kenya" },
   },
   {
     question: "Do you ship outside Kenya?",

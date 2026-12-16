@@ -66,8 +66,8 @@ const faqs: FaqItem[] = [
   {
     question: "I'm not near a shop. Can I still buy a BWA bracelet?",
     answer:
-      "Yes. Order online and we confirm delivery with you on WhatsApp. Within Nairobi it costs the same as an Uber or Bolt ride to your door; outside Nairobi the cost is confirmed after you order. We also ship worldwide on request.",
-    link: { href: "/worldwide-shipping", label: "Worldwide shipping" },
+      "Yes. Order online and we confirm delivery with you on WhatsApp. Within Nairobi and nearby towns it costs the same as a Bolt or Uber ride to your door; elsewhere in Kenya we send it by parcel courier, usually about KES 350 for a small order. We also ship worldwide on request.",
+    link: { href: "/delivery", label: "Delivery across Kenya" },
   },
   {
     question: "What are the bracelets in the shops made of?",

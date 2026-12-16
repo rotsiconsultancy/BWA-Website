@@ -9,6 +9,7 @@ import { PRICE_LIST_PATH, priceListMonth } from "@/lib/commerce/price-list";
 import { productsForSeoHub, seoHubs } from "@/lib/commerce/seo-hubs";
 import { SITE_URL } from "@/lib/commerce/seo";
 import { stockistAddress, stockistPath, stockists } from "@/lib/commerce/stockists";
+import { COURIER_COST, DELIVERY_PATH, NEARBY_TOWNS, townPath, towns } from "@/lib/commerce/towns";
 import { getAllPosts } from "@/lib/journal/posts";
 
 // Regenerated hourly so the product list follows the live catalogue.
@@ -35,7 +36,7 @@ export async function GET() {
 ## How to buy
 
 - Online: choose a bracelet and size at ${SITE_URL}/bracelets, add it to the bag, and place the order. The order is then confirmed with BWA on WhatsApp, where payment (M-Pesa or bank transfer) and delivery are arranged.
-- Delivery: within Nairobi, doorstep delivery costs the same as an Uber or Bolt ride to the customer. Outside Nairobi, the cost is confirmed on WhatsApp after the order, based on the location given. Collection from BWA is free.
+- Delivery: within Nairobi and nearby towns (${NEARBY_TOWNS.join(", ")}), doorstep delivery costs the same as a Bolt or Uber ride to the customer. Outside Nairobi, orders go by a parcel courier such as Easy Coach: small orders usually cost ${COURIER_COST} and usually arrive in about a day, and the courier tells the customer when the parcel leaves and arrives. The exact cost is confirmed on WhatsApp. Collection from BWA is free. Details: ${SITE_URL}${DELIVERY_PATH}; town pages: ${towns.map((t) => `${t.name} ${SITE_URL}${townPath(t)}`).join("; ")}
 - In store: BWA displays are at ${stockists
     .filter((s) => s.onDisplay)
     .map((s) => `${s.partner} ${s.branch} (${stockistAddress(s)}): ${SITE_URL}${stockistPath(s)}`)
