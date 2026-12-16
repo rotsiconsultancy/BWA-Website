@@ -32,6 +32,11 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-16] — Delivery Town Pages Wave 2: Commuter Towns
+
+- **What**: `/delivery/ruiru`, `/kiambu`, `/kikuyu`, `/ngong`, `/rongai` (Ongata Rongai). `Town` now has `delivery: "courier" | "ride"` (ride = Bolt or Uber like Nairobi, owner 2026-12-16) and `nearDisplays` (stockist slugs shown as "Try them on"). Local bracelets: Thika Road and Mount Kenya names for Ruiru (Kahawa Ember, Kirinyaga, Batian, Nelion, Lenana); coffee country and the Aberdares for Kiambu; the escarpment and Rift for Kikuyu; Suswa, Longonot and Magadi for Ngong and Rongai. The hub is split into "Next to Nairobi" and "Further out"; `areaServed` lists all nine towns. Kitengela left out (its stockist page covers it).
+- **Live**: pushed `d2f120c`; all five pages 200 and 10 delivery URLs in the sitemap.
+
 ### [2026-12-16] — Delivery Town Pages: /delivery and Wave 1 Towns (Local Only)
 
 - **What**: New `/delivery` hub and `/delivery/mombasa`, `/nakuru`, `/eldoret`, `/kisumu` (plan: `../Strategy/2026-12-14-towns-and-diaspora-seo-plan.md`, wave 1 approved by the owner on 2026-12-16). Data lives in `lib/commerce/towns.ts`: a new town is one entry there. Each town page has the courier facts, the BWA bracelets named after places nearby (coast stones for Mombasa; Menengai, Bogoria, Longonot, Suswa and Njorowa for Nakuru; Kerio Earth for Eldoret; the Rift lavas on the road to Kisumu), popular stone bracelets, links to the other towns, a FAQ and CollectionPage/City/Breadcrumb/FAQ data. Kisumu is the thinnest page (no stone named near it).
