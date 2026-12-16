@@ -32,6 +32,12 @@ To support the future automated **"Find Your Bracelet"** quiz recommendation eng
 
 ## 📝 Change Log
 
+### [2026-12-16] — Delivery Pages: Online First, Gift Angle
+
+- **Owner rule**: buyers go to the website, never to the displays (a display sale earns BWA the least). The delivery pages no longer mention or link the ManCave displays (`nearDisplays` removed); the main button is "Shop stone bracelets" and WhatsApp comes second; the hero link goes to the page's own bracelet grid.
+- **Gift angle (owner)**: each `Town` has a `gift` line, a sentimental pitch (a bracelet named after home for someone far from it, or sent to someone in that town), plus matching sets for couples and families via `/design-your-own`, gift bag and card, and links to the gift guides. The hub has a "Send a piece of home" section in place of the displays.
+- **Live**: `0eec496`, checked on all nine town pages.
+
 ### [2026-12-16] — Delivery Town Pages Wave 2: Commuter Towns
 
 - **What**: `/delivery/ruiru`, `/kiambu`, `/kikuyu`, `/ngong`, `/rongai` (Ongata Rongai). `Town` now has `delivery: "courier" | "ride"` (ride = Bolt or Uber like Nairobi, owner 2026-12-16) and `nearDisplays` (stockist slugs shown as "Try them on"). Local bracelets: Thika Road and Mount Kenya names for Ruiru (Kahawa Ember, Kirinyaga, Batian, Nelion, Lenana); coffee country and the Aberdares for Kiambu; the escarpment and Rift for Kikuyu; Suswa, Longonot and Magadi for Ngong and Rongai. The hub is split into "Next to Nairobi" and "Further out"; `areaServed` lists all nine towns. Kitengela left out (its stockist page covers it).
