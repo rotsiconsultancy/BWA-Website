@@ -3,13 +3,13 @@ import Link from "next/link";
 import {
   Gift,
   MapPin,
-  MessageCircle,
   Minus,
   Plus,
   ShieldCheck,
   Truck,
   Wrench,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useState } from "react";
 import type { CommerceProduct } from "@/lib/commerce/types";
 import { useCart } from "@/context/CartContext";
@@ -152,7 +152,7 @@ export default function ProductDetail({
               trackGa4Event("product_bar_whatsapp", { product: product.slug })
             }
           >
-            <MessageCircle size={18} /> Ask
+            <FaWhatsapp size={18} /> Ask
           </a>
           <button
             type="button"
@@ -348,7 +348,7 @@ export default function ProductDetail({
               <Wrench size={17} /> Free restring within 7 days
             </span>
             <span>
-              <MessageCircle size={17} />{" "}
+              <FaWhatsapp size={17} />{" "}
               <a
                 href={storyHref ?? "/order-stories"}
                 onClick={() =>
