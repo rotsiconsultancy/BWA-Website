@@ -46,7 +46,18 @@ const organizationJsonLd = {
   areaServed: [
     { "@type": "Country", name: "Kenya" },
     // Towns with a delivery page (/delivery/<town>).
-    ...["Nairobi", "Mombasa", "Nakuru", "Eldoret", "Kisumu"].map((name) => ({
+    ...[
+      "Nairobi",
+      "Ruiru",
+      "Kiambu",
+      "Kikuyu",
+      "Ngong",
+      "Ongata Rongai",
+      "Mombasa",
+      "Nakuru",
+      "Eldoret",
+      "Kisumu",
+    ].map((name) => ({
       "@type": "City",
       name,
     })),

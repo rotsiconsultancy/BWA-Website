@@ -81,7 +81,15 @@ export default async function TownDeliveryPage({ params }: Props) {
     return product ? [product] : [];
   });
   const from = fromPriceKes(popular);
-  const others = towns.filter((t) => t !== town);
+  // Same kind of town first (commuter towns next to commuter towns).
+  const others = [
+    ...towns.filter((t) => t !== town && t.delivery === town.delivery),
+    ...towns.filter((t) => t.delivery !== town.delivery),
+  ];
+  const nearDisplays = (town.nearDisplays ?? []).flatMap((slug) => {
+    const stockist = stockists.find((s) => s.slug === slug);
+    return stockist ? [stockist] : [];
+  });
 
   const jsonLd = [
     {
@@ -152,22 +160,47 @@ export default async function TownDeliveryPage({ params }: Props) {
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}
           <dl className="stockist-facts">
-            <div>
-              <dt>How it travels</dt>
-              <dd>By parcel courier from Nairobi, such as Easy Coach</dd>
-            </div>
-            <div>
-              <dt>Cost</dt>
-              <dd>Small orders usually {COURIER_COST}, confirmed on WhatsApp</dd>
-            </div>
-            <div>
-              <dt>Time</dt>
-              <dd>Usually about a day</dd>
-            </div>
-            <div>
-              <dt>Updates</dt>
-              <dd>The courier tells you when it leaves and when it arrives</dd>
-            </div>
+            {town.delivery === "ride" ? (
+              <>
+                <div>
+                  <dt>How it travels</dt>
+                  <dd>By Bolt or Uber, straight to your door, like Nairobi</dd>
+                </div>
+                <div>
+                  <dt>Cost</dt>
+                  <dd>The ride fare, whichever is cheaper, confirmed on WhatsApp</dd>
+                </div>
+                {nearDisplays.length > 0 && (
+                  <div>
+                    <dt>Try them on</dt>
+                    <dd>
+                      {nearDisplays
+                        .map((s) => `ManCave ${s.branch}, ${s.neighbourhood}`)
+                        .join(" · ")}
+                    </dd>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div>
+                  <dt>How it travels</dt>
+                  <dd>By parcel courier from Nairobi, such as Easy Coach</dd>
+                </div>
+                <div>
+                  <dt>Cost</dt>
+                  <dd>Small orders usually {COURIER_COST}, confirmed on WhatsApp</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>Usually about a day</dd>
+                </div>
+                <div>
+                  <dt>Updates</dt>
+                  <dd>The courier tells you when it leaves and when it arrives</dd>
+                </div>
+              </>
+            )}
             <div>
               <dt>Pay</dt>
               <dd>M-Pesa or bank transfer, before it is sent</dd>

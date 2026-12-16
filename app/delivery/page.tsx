@@ -151,7 +151,30 @@ export default function DeliveryPage() {
       <section className="container seo-hub-section">
         <div className="seo-hub-heading">
           <div>
-            <p className="eyebrow">Outside Nairobi</p>
+            <p className="eyebrow">Next to Nairobi</p>
+            <h2>Delivered like Nairobi, by Bolt or Uber.</h2>
+          </div>
+          <p>
+            The towns around Nairobi pay only the ride fare. Each page shows the
+            bracelets named closest to you and where to try them on.
+          </p>
+        </div>
+        <div className="seo-hub-links">
+          {towns.filter((t) => t.delivery === "ride").map((town) => (
+            <Link key={town.slug} href={townPath(town)}>
+              <span>Bolt or Uber</span>
+              <strong>Stone bracelets in {town.name}</strong>
+              <p>{town.localHeading}</p>
+              <i>See {town.name} →</i>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="container seo-hub-section">
+        <div className="seo-hub-heading">
+          <div>
+            <p className="eyebrow">Further out</p>
             <h2>Stone bracelets in your town.</h2>
           </div>
           <p>
@@ -160,7 +183,7 @@ export default function DeliveryPage() {
           </p>
         </div>
         <div className="seo-hub-links">
-          {towns.map((town) => (
+          {towns.filter((t) => t.delivery === "courier").map((town) => (
             <Link key={town.slug} href={townPath(town)}>
               <span>Delivery</span>
               <strong>Stone bracelets in {town.name}</strong>
