@@ -15,7 +15,6 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/commerce/seo";
-import { stockistPath, stockists } from "@/lib/commerce/stockists";
 import {
   COURIER_COST,
   DELIVERY_PATH,
@@ -86,10 +85,7 @@ export default async function TownDeliveryPage({ params }: Props) {
     ...towns.filter((t) => t !== town && t.delivery === town.delivery),
     ...towns.filter((t) => t.delivery !== town.delivery),
   ];
-  const nearDisplays = (town.nearDisplays ?? []).flatMap((slug) => {
-    const stockist = stockists.find((s) => s.slug === slug);
-    return stockist ? [stockist] : [];
-  });
+
 
   const jsonLd = [
     {
@@ -141,8 +137,8 @@ export default async function TownDeliveryPage({ params }: Props) {
           <h1>{town.heading}</h1>
           <div>
             <span>{town.answer}</span>
-            <a href={townOrderUrl(town)} target="_blank" rel="noopener noreferrer">
-              Order on WhatsApp <b aria-hidden="true">→</b>
+            <a href="#bracelets">
+              Shop the bracelets <b aria-hidden="true">→</b>
             </a>
           </div>
         </div>
@@ -170,16 +166,10 @@ export default async function TownDeliveryPage({ params }: Props) {
                   <dt>Cost</dt>
                   <dd>The ride fare, whichever is cheaper, confirmed on WhatsApp</dd>
                 </div>
-                {nearDisplays.length > 0 && (
-                  <div>
-                    <dt>Try them on</dt>
-                    <dd>
-                      {nearDisplays
-                        .map((s) => `ManCave ${s.branch}, ${s.neighbourhood}`)
-                        .join(" · ")}
-                    </dd>
-                  </div>
-                )}
+                <div>
+                  <dt>Gift ready</dt>
+                  <dd>Every order comes in a gift bag with a card</dd>
+                </div>
               </>
             ) : (
               <>
@@ -207,24 +197,24 @@ export default async function TownDeliveryPage({ params }: Props) {
             </div>
           </dl>
           <div className="stockist-actions">
+            <Link href="/bracelets" className="btn btn-primary">
+              Shop stone bracelets
+            </Link>
             <a
               href={townOrderUrl(town)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
             >
-              <FaWhatsapp size={16} /> Order for delivery to {town.name}
+              <FaWhatsapp size={16} /> Questions? WhatsApp us
             </a>
-            <Link href="/bracelets" className="btn btn-primary">
-              Shop all bracelets
-            </Link>
           </div>
         </div>
       </section>
 
       {local.length > 0 && (
         <>
-          <section className="container seo-hub-section">
+          <section id="bracelets" className="container seo-hub-section">
             <div className="seo-hub-heading">
               <div>
                 <p className="eyebrow">Close to home</p>
@@ -248,6 +238,39 @@ export default async function TownDeliveryPage({ params }: Props) {
           </section>
         </>
       )}
+
+      <section
+        id={local.length > 0 ? undefined : "bracelets"}
+        className="container seo-hub-section delivery-town-gift"
+      >
+        <div className="seo-hub-heading">
+          <div>
+            <p className="eyebrow">A gift with a place in it</p>
+            <h2>{town.gift.heading}</h2>
+          </div>
+          <p>{town.gift.line}</p>
+        </div>
+        <p>
+          Buying for two, or the whole family? Design matching bracelets in
+          the stones you choose, one for each wrist. Every order comes in a
+          gift bag with a card, and your own words on the card are a small
+          extra, confirmed on WhatsApp.
+        </p>
+      </section>
+      <section className="container seo-hub-related">
+        <p className="eyebrow">Gift ideas</p>
+        <div>
+          <Link href="/journal/christmas-gift-guide-a-stone-for-everyone">
+            Christmas gift guide
+          </Link>
+          <Link href="/design-your-own">Design a matching set</Link>
+          <Link href="/journal/matching-couple-bracelets-kenya">Matching couple bracelets</Link>
+          <Link href="/journal/matching-dad-and-son-bracelets-kenya">Matching dad and son</Link>
+          <Link href="/journal/send-gift-to-kenya">Sending a gift to Kenya</Link>
+          <Link href="/journal/thinking-of-you-gift-kenya">A thinking-of-you gift</Link>
+          <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
+        </div>
+      </section>
 
       {popular.length > 0 && (
         <>
@@ -275,7 +298,7 @@ export default async function TownDeliveryPage({ params }: Props) {
             <p className="eyebrow">Elsewhere in Kenya</p>
             <h2>Not in {town.name}?</h2>
           </div>
-          <p>We deliver anywhere in Kenya, and you can try BWA on in Westlands and Kitengela.</p>
+          <p>We deliver anywhere in Kenya. Order on the website and we send it to you, or to someone you love.</p>
         </div>
         <div className="seo-hub-links">
           {others.map((other) => (
@@ -286,12 +309,6 @@ export default async function TownDeliveryPage({ params }: Props) {
               <i>See {other.name} →</i>
             </Link>
           ))}
-          <Link href={stockistPath(stockists[0])}>
-            <span>Try them on</span>
-            <strong>BWA displays at ManCave</strong>
-            <p>Westlands (Mwanzi Market, NSK) and Kitengela (Danka Plaza).</p>
-            <i>Where to buy →</i>
-          </Link>
           <Link href={DELIVERY_PATH}>
             <span>All of Kenya</span>
             <strong>How delivery works</strong>

@@ -10,6 +10,9 @@ import type { FaqItem } from "@/lib/commerce/faq";
  * swapped. A new town = one entry in `towns`; the hub, sitemap and llms.txt
  * follow.
  *
+ * Online first (owner, 2026-12-16): these pages send buyers to the website,
+ * never to the stockist displays (a display sale earns BWA the least).
+ *
  * Delivery facts (owner, 2026-12-16): Ruiru, Kiambu, Kikuyu, Rongai and Ngong
  * go by Bolt or Uber, whichever is cheaper ("ride" towns). Further out, a parcel courier such
  * as Easy Coach; small orders usually about KES 350 and usually about a day;
@@ -41,8 +44,6 @@ export type Town = {
   region: string;
   /** courier: parcel courier from Nairobi; ride: Bolt or Uber like Nairobi. */
   delivery: "courier" | "ride";
-  /** Stockist branch slugs nearest this town, for the try-on line. */
-  nearDisplays?: string[];
   title: string;
   description: string;
   eyebrow: string;
@@ -54,6 +55,8 @@ export type Town = {
   localHeading: string;
   localIntro: string;
   localStones: LocalStone[];
+  /** The sentimental gift angle for this town. */
+  gift: { heading: string; line: string };
   faqs: FaqItem[];
   updated: string;
 };
@@ -103,7 +106,8 @@ const courierFaq = (name: string): FaqItem => ({
 const sharedFaqs = (name: string): FaqItem[] => [
   {
     question: `How do I order a bracelet to ${name}?`,
-    answer: `Choose your bracelet and wrist size on the website and place your order, or message us on WhatsApp. Tell us you are in ${name}; we confirm the delivery cost, you pay by M-Pesa or bank transfer, and we send it.`,
+    answer: `On the website: open a bracelet, choose your wrist size, add it to your bag and place your order with your location in ${name}. We confirm the delivery cost on WhatsApp, you pay by M-Pesa or bank transfer, and we send it.`,
+    link: { href: "/bracelets", label: "Shop stone bracelets" },
   },
   {
     question: "What if I am not sure of my wrist size?",
@@ -169,7 +173,7 @@ export const towns: Town[] = [
     eyebrow: "Delivery · Mombasa",
     heading: "Stone bracelets for Mombasa, named after the coast.",
     answer:
-      "Order online or on WhatsApp. We send it to Mombasa by parcel courier, usually in about a day.",
+      "Order on the website. We send it to Mombasa by parcel courier, usually in about a day.",
     intro: [
       "Many of our bracelets carry the names of the Kenyan coast: the reef at Watamu, Diani's white sand, the sunset over Malindi. If you are in Mombasa, they are the ones closest to home.",
       "Every bracelet is handmade in Kenya and made to your wrist. Order it online or on WhatsApp and we send it down to Mombasa by parcel courier. Small orders usually cost about KES 350, and the courier lets you know when it leaves Nairobi and when it arrives.",
@@ -213,6 +217,10 @@ export const towns: Town[] = [
         line: "Green bloodstone with red flecks, named after the Taita Hills above Voi.",
       },
     ],
+    gift: {
+      heading: "A piece of the coast, wherever they are.",
+      line: "For someone from the coast who lives far from it now, Watamu Deep or Diani Denim is a bit of home they can wear every day. Or send one to someone in Mombasa: give us their location and it goes to them.",
+    },
     faqs: [
       courierFaq("Mombasa"),
       {
@@ -235,7 +243,7 @@ export const towns: Town[] = [
     eyebrow: "Delivery · Nakuru",
     heading: "Stone bracelets for Nakuru, named after the Rift.",
     answer:
-      "Order online or on WhatsApp. We send it to Nakuru by parcel courier, usually in about a day.",
+      "Order on the website. We send it to Nakuru by parcel courier, usually in about a day.",
     intro: [
       "Our lava bracelets are named after the volcanoes of the Rift Valley, and Menengai, the great crater above Nakuru, is one of them. Longonot, Suswa and the Ol Njorowa gorge at Hell's Gate are all on the way from Nairobi.",
       "Every bracelet is handmade in Kenya and made to your wrist. Order it online or on WhatsApp and we send it to Nakuru by parcel courier. Small orders usually cost about KES 350, and the courier lets you know when it leaves Nairobi and when it arrives.",
@@ -262,6 +270,10 @@ export const towns: Town[] = [
       },
       NJOROWA,
     ],
+    gift: {
+      heading: "A gift that carries Menengai.",
+      line: "For someone who grew up under Menengai and moved away, the Menengai Rust or Bogoria Blush keeps Nakuru on their wrist. Or send one to someone in Nakuru: give us their location and it goes to them.",
+    },
     faqs: [
       courierFaq("Nakuru"),
       {
@@ -288,7 +300,7 @@ export const towns: Town[] = [
     eyebrow: "Delivery · Eldoret",
     heading: "Stone bracelets for Eldoret, from the Kerio Valley to the Rift.",
     answer:
-      "Order online or on WhatsApp. We send it to Eldoret by parcel courier, usually in about a day.",
+      "Order on the website. We send it to Eldoret by parcel courier, usually in about a day.",
     intro: [
       "The Kerio Valley lies just east of Eldoret, below the Elgeyo escarpment, and our Kerio Earth bracelet carries its warm earth tones. The road from Nairobi to Eldoret runs up the Rift past Longonot, Hell's Gate and Menengai, and we have a bracelet named after each.",
       "Every bracelet is handmade in Kenya and made to your wrist. Order it online or on WhatsApp and we send it to Eldoret by parcel courier. Small orders usually cost about KES 350, and the courier lets you know when it leaves Nairobi and when it arrives.",
@@ -310,6 +322,10 @@ export const towns: Town[] = [
       NJOROWA,
       LONGONOT,
     ],
+    gift: {
+      heading: "The valley, on their wrist.",
+      line: "For someone from the North Rift who now lives in Nairobi or abroad, Kerio Earth carries the valley with them. Or send one to someone in Eldoret: give us their location and it goes to them.",
+    },
     faqs: [
       courierFaq("Eldoret"),
       {
@@ -336,7 +352,7 @@ export const towns: Town[] = [
     eyebrow: "Delivery · Kisumu",
     heading: "Stone bracelets for Kisumu, made to your wrist.",
     answer:
-      "Order online or on WhatsApp. We send it to Kisumu by parcel courier, usually in about a day.",
+      "Order on the website. We send it to Kisumu by parcel courier, usually in about a day.",
     intro: [
       "No shop in Kisumu carries BWA yet, so we bring the bracelets to you. Choose online, tell us your wrist size, and we make it to fit and send it west by parcel courier.",
       "Small orders usually cost about KES 350 to send. The courier lets you know when your parcel leaves Nairobi and when it arrives. On the way it travels up the Rift, past the volcanoes our lava bracelets are named after.",
@@ -349,13 +365,17 @@ export const towns: Town[] = [
     localIntro:
       "The road from Nairobi to Kisumu climbs through the Rift Valley. These bracelets are named after places along it.",
     localStones: [LONGONOT, NJOROWA, MENENGAI],
+    gift: {
+      heading: "Send something that means something.",
+      line: "Thinking of someone in Kisumu? Choose the stone that fits them, from protection to calm, and we send it to their door in a gift bag with a card.",
+    },
     faqs: [
       courierFaq("Kisumu"),
       {
-        question: "Is there a shop in Kisumu where I can try BWA bracelets on?",
+        question: "Can I see the bracelet before it arrives?",
         answer:
-          "Not yet. Our displays are in Westlands and Kitengela. If you run a shop, salon or spa in Kisumu and would like to stock BWA, message us on WhatsApp.",
-        link: { href: "/stockists", label: "Where to buy" },
+          "Every bracelet page shows real photos and names its beads. Order on the website, choose your wrist size, and we make it to fit; if the size is wrong, an unworn piece can be exchanged within 7 days.",
+        link: { href: "/bracelets", label: "Shop stone bracelets" },
       },
       ...sharedFaqs("Kisumu"),
     ],
@@ -366,17 +386,16 @@ export const towns: Town[] = [
     name: "Ruiru",
     region: "Kiambu",
     delivery: "ride",
-    nearDisplays: ["mwanzi-market", "nairobi-street-kitchen"],
     title: "Stone Bracelets in Ruiru: Delivered by Bolt or Uber | BWA",
     description:
       "Handmade natural stone bracelets delivered to Ruiru for the price of a Bolt or Uber ride, like Nairobi. Plus bracelets named up Thika Road.",
     eyebrow: "Delivery · Ruiru",
     heading: "Stone bracelets for Ruiru, delivered like Nairobi.",
     answer:
-      "Order online or on WhatsApp. We send it to Ruiru by Bolt or Uber, for the price of the ride.",
+      "Order on the website. We send it to Ruiru by Bolt or Uber, for the price of the ride.",
     intro: [
       "Ruiru gets the same delivery as Nairobi: a Bolt or Uber ride from us to your door, whichever is cheaper, and nothing more. No courier office, no extra fee.",
-      "Thika Road runs from Nairobi past Kahawa and Ruiru on towards Mount Kenya, and some of our bracelets carry names from along it. Every one is handmade in Kenya and made to your wrist. Want to see them first? The BWA displays in Westlands are a drive down the highway.",
+      "Thika Road runs from Nairobi past Kahawa and Ruiru on towards Mount Kenya, and some of our bracelets carry names from along it. Every one is handmade in Kenya and made to your wrist. Order on the website and it comes to you.",
     ],
     hero: {
       src: "/gifts/valentines/hero.webp",
@@ -404,13 +423,17 @@ export const towns: Town[] = [
         line: "Point Lenana is the Mount Kenya summit most climbers reach. Crackled howlite in white and grey.",
       },
     ],
+    gift: {
+      heading: "For the one who climbed it, or will.",
+      line: "For someone who has stood on Point Lenana, or dreams of it, Batian, Nelion and Lenana make a gift with a story. Or send one to someone in Ruiru: give us their location and it goes to them.",
+    },
     faqs: [
       rideFaq("Ruiru"),
       {
-        question: "Where can I try BWA bracelets near Ruiru?",
+        question: "Can I see the bracelet before it arrives?",
         answer:
-          "At the BWA displays at ManCave in Westlands: Mwanzi Market and Nairobi Street Kitchen (NSK). Or order online and we make it to your wrist; an unworn piece can be exchanged for size within 7 days.",
-        link: { href: "/stockists", label: "Where to buy" },
+          "Every bracelet page shows real photos and names its beads. Order on the website, choose your wrist size, and we make it to fit; if the size is wrong, an unworn piece can be exchanged within 7 days.",
+        link: { href: "/bracelets", label: "Shop stone bracelets" },
       },
       ...sharedFaqs("Ruiru"),
     ],
@@ -421,17 +444,16 @@ export const towns: Town[] = [
     name: "Kiambu",
     region: "Kiambu",
     delivery: "ride",
-    nearDisplays: ["mwanzi-market", "nairobi-street-kitchen"],
     title: "Stone Bracelets in Kiambu: Delivered by Bolt or Uber | BWA",
     description:
       "Handmade natural stone bracelets delivered to Kiambu for the price of a Bolt or Uber ride, like Nairobi. Plus Kahawa Ember, Aberdare Pine and Kinangop Frost.",
     eyebrow: "Delivery · Kiambu",
     heading: "Stone bracelets for Kiambu, delivered like Nairobi.",
     answer:
-      "Order online or on WhatsApp. We send it to Kiambu by Bolt or Uber, for the price of the ride.",
+      "Order on the website. We send it to Kiambu by Bolt or Uber, for the price of the ride.",
     intro: [
       "Kiambu gets the same delivery as Nairobi: a Bolt or Uber ride from us to your door, whichever is cheaper. No courier office, no extra fee.",
-      "Kiambu is coffee country, with the Aberdares rising to the north, and a few of our bracelets carry names from that way. Every one is handmade in Kenya and made to your wrist, and you can see them in person at the BWA displays in Westlands.",
+      "Kiambu is coffee country, with the Aberdares rising to the north, and a few of our bracelets carry names from that way. Every one is handmade in Kenya and made to your wrist. Order on the website and it comes to your door.",
     ],
     hero: {
       src: "/gifts/mothers-day/hero.webp",
@@ -449,6 +471,10 @@ export const towns: Town[] = [
       KINANGOP,
       KIRINYAGA,
     ],
+    gift: {
+      heading: "For the coffee lover, or the one who left.",
+      line: "Kahawa Ember is a gift for the coffee lover, or for someone from Kiambu now far from the farms and the Aberdares. Or send one to someone in Kiambu: give us their location and it goes to them.",
+    },
     faqs: [
       rideFaq("Kiambu"),
       {
@@ -469,17 +495,16 @@ export const towns: Town[] = [
     name: "Kikuyu",
     region: "Kiambu",
     delivery: "ride",
-    nearDisplays: ["mwanzi-market", "nairobi-street-kitchen"],
     title: "Stone Bracelets in Kikuyu: Delivered by Bolt or Uber | BWA",
     description:
-      "Handmade natural stone bracelets delivered to Kikuyu for the price of a Bolt or Uber ride. Try them on in Westlands, straight down Waiyaki Way.",
+      "Handmade natural stone bracelets delivered to Kikuyu for the price of a Bolt or Uber ride. Plus bracelets named down the escarpment: Longonot, Hell's Gate.",
     eyebrow: "Delivery · Kikuyu",
     heading: "Stone bracelets for Kikuyu, delivered like Nairobi.",
     answer:
-      "Order online or on WhatsApp. We send it to Kikuyu by Bolt or Uber, for the price of the ride.",
+      "Order on the website. We send it to Kikuyu by Bolt or Uber, for the price of the ride.",
     intro: [
       "Kikuyu gets the same delivery as Nairobi: a Bolt or Uber ride from us to your door, whichever is cheaper. No courier office, no extra fee.",
-      "Waiyaki Way runs from Kikuyu straight into Westlands, where you can try BWA bracelets on at ManCave (Mwanzi Market and NSK). The other way, the road drops down the escarpment into the Rift, past Mount Longonot and Hell's Gate, and our lava and obsidian bracelets carry those names.",
+      "From Kikuyu the road drops down the escarpment into the Rift, past Mount Longonot and Hell's Gate, and our lava and obsidian bracelets carry those names.",
     ],
     hero: {
       src: "/gifts/eid/hero.webp",
@@ -489,13 +514,17 @@ export const towns: Town[] = [
     localIntro:
       "From the Aberdares to the Rift floor. The names honour the places; they are not where the beads come from.",
     localStones: [LONGONOT, NJOROWA, KINANGOP, ABERDARE],
+    gift: {
+      heading: "For the weekend road-tripper.",
+      line: "For someone who knows the escarpment road to Naivasha by heart, Longonot Black or Njorowa Ember is the trip on their wrist. Or send one to someone in Kikuyu: give us their location and it goes to them.",
+    },
     faqs: [
       rideFaq("Kikuyu"),
       {
-        question: "Where can I try BWA bracelets near Kikuyu?",
+        question: "Can I see the bracelet before it arrives?",
         answer:
-          "In Westlands, down Waiyaki Way: the BWA displays at ManCave Mwanzi Market and Nairobi Street Kitchen (NSK).",
-        link: { href: "/stockists", label: "Where to buy" },
+          "Every bracelet page shows real photos and names its beads. Order on the website, choose your wrist size, and we make it to fit; if the size is wrong, an unworn piece can be exchanged within 7 days.",
+        link: { href: "/bracelets", label: "Shop stone bracelets" },
       },
       ...sharedFaqs("Kikuyu"),
     ],
@@ -506,14 +535,13 @@ export const towns: Town[] = [
     name: "Ngong",
     region: "Kajiado",
     delivery: "ride",
-    nearDisplays: ["kitengela", "mwanzi-market"],
     title: "Stone Bracelets in Ngong: Delivered by Bolt or Uber | BWA",
     description:
       "Handmade natural stone bracelets delivered to Ngong for the price of a Bolt or Uber ride. Plus lava bracelets named after the Rift below the Ngong Hills.",
     eyebrow: "Delivery · Ngong",
     heading: "Stone bracelets for Ngong, named after the view.",
     answer:
-      "Order online or on WhatsApp. We send it to Ngong by Bolt or Uber, for the price of the ride.",
+      "Order on the website. We send it to Ngong by Bolt or Uber, for the price of the ride.",
     intro: [
       "From the Ngong Hills you look down into the Rift Valley, and on a clear day Mount Suswa and Mount Longonot stand out on the valley floor. Our lava bracelets carry both names.",
       "Ngong gets the same delivery as Nairobi: a Bolt or Uber ride from us to your door, whichever is cheaper. Every bracelet is handmade in Kenya and made to your wrist.",
@@ -526,6 +554,10 @@ export const towns: Town[] = [
     localIntro:
       "The names honour the places; they are not where the beads come from.",
     localStones: [SUSWA, LONGONOT, MAGADI, NJOROWA],
+    gift: {
+      heading: "The view, kept.",
+      line: "For someone who loves the view from the Ngong Hills, Suswa Rust and Longonot Black are the two volcanoes they look out on. Or send one to someone in Ngong: give us their location and it goes to them.",
+    },
     faqs: [
       rideFaq("Ngong"),
       {
@@ -546,14 +578,13 @@ export const towns: Town[] = [
     name: "Ongata Rongai",
     region: "Kajiado",
     delivery: "ride",
-    nearDisplays: ["kitengela", "mwanzi-market"],
     title: "Stone Bracelets in Rongai: Delivered by Bolt or Uber | BWA",
     description:
       "Handmade natural stone bracelets delivered to Ongata Rongai for the price of a Bolt or Uber ride. Plus Magadi Dust, named for the end of Magadi Road.",
     eyebrow: "Delivery · Ongata Rongai",
     heading: "Stone bracelets for Rongai, delivered like Nairobi.",
     answer:
-      "Order online or on WhatsApp. We send it to Rongai by Bolt or Uber, for the price of the ride.",
+      "Order on the website. We send it to Rongai by Bolt or Uber, for the price of the ride.",
     intro: [
       "Rongai gets the same delivery as Nairobi: a Bolt or Uber ride from us to your door, whichever is cheaper. No courier office, no extra fee.",
       "Magadi Road runs through Rongai and on down into the Rift to Lake Magadi, and our Magadi Dust bracelet is named after its pink soda flats. Every bracelet is handmade in Kenya and made to your wrist.",
@@ -566,6 +597,10 @@ export const towns: Town[] = [
     localIntro:
       "The names honour the places; they are not where the beads come from.",
     localStones: [MAGADI, SUSWA, LONGONOT],
+    gift: {
+      heading: "For the one who's made the Magadi trip.",
+      line: "Magadi Dust is a gift for anyone who has driven Magadi Road down to the pink soda flats. Or send one to someone in Rongai: give us their location and it goes to them.",
+    },
     faqs: [
       rideFaq("Rongai"),
       {
@@ -615,10 +650,10 @@ export const deliveryHubFaqs: FaqItem[] = [
       "By M-Pesa or bank transfer, confirmed with you on WhatsApp. Payment is made before your order is sent.",
   },
   {
-    question: "Can I try a bracelet on before I order?",
+    question: "What if the size isn't right?",
     answer:
-      "Yes, at the BWA displays at ManCave in Westlands (Mwanzi Market and NSK) and Kitengela (Danka Plaza). Elsewhere, every bracelet is made to your wrist and an unworn piece can be exchanged for size within 7 days.",
-    link: { href: "/stockists", label: "Where to buy" },
+      "Every bracelet is made to the wrist size you choose on the website. If it doesn't fit, an unworn piece can be exchanged within 7 days of delivery.",
+    link: { href: "/returns", label: "Exchange policy" },
   },
   {
     question: "Do you ship outside Kenya?",

@@ -11,12 +11,6 @@ import {
   SITE_URL,
 } from "@/lib/commerce/seo";
 import {
-  stockistAddress,
-  stockistPath,
-  stockists,
-  STOCKISTS_PATH,
-} from "@/lib/commerce/stockists";
-import {
   COURIER_COST,
   DELIVERY_PATH,
   deliveryHub,
@@ -89,9 +83,9 @@ export default function DeliveryPage() {
               Bolt or Uber in Nairobi and nearby towns. A parcel courier
               everywhere else, usually in about a day.
             </span>
-            <a href={orderUrl} target="_blank" rel="noopener noreferrer">
-              Order on WhatsApp <b aria-hidden="true">→</b>
-            </a>
+            <Link href="/bracelets">
+              Shop the bracelets <b aria-hidden="true">→</b>
+            </Link>
           </div>
         </div>
       </section>
@@ -133,6 +127,9 @@ export default function DeliveryPage() {
             </div>
           </dl>
           <div className="stockist-actions">
+            <Link href="/bracelets" className="btn btn-primary">
+              Shop stone bracelets
+            </Link>
             <a
               href={orderUrl}
               target="_blank"
@@ -141,9 +138,6 @@ export default function DeliveryPage() {
             >
               <FaWhatsapp size={16} /> Ask about delivery to you
             </a>
-            <Link href="/bracelets" className="btn btn-primary">
-              Shop all bracelets
-            </Link>
           </div>
         </div>
       </section>
@@ -156,7 +150,7 @@ export default function DeliveryPage() {
           </div>
           <p>
             The towns around Nairobi pay only the ride fare. Each page shows the
-            bracelets named closest to you and where to try them on.
+            bracelets named closest to you.
           </p>
         </div>
         <div className="seo-hub-links">
@@ -194,36 +188,40 @@ export default function DeliveryPage() {
         </div>
       </section>
 
-      <section className="container seo-hub-section">
+      <section className="container seo-hub-section delivery-town-gift">
         <div className="seo-hub-heading">
           <div>
-            <p className="eyebrow">Try them on first</p>
-            <h2>BWA displays near Nairobi.</h2>
+            <p className="eyebrow">A gift with a place in it</p>
+            <h2>Send a piece of home.</h2>
           </div>
-          <p>See the stones in person before you order.</p>
+          <p>
+            Many BWA bracelets carry the name of a Kenyan place: Watamu,
+            Menengai, the Kerio Valley, Mount Kenya. For someone far from home,
+            or someone you are far from, it is a gift that means something. We
+            send it to their door anywhere in Kenya, in a gift bag with a card.
+          </p>
         </div>
-        <div className="seo-hub-links">
-          {stockists.map((stockist) => (
-            <Link key={stockist.slug} href={stockistPath(stockist)}>
-              <span>{stockist.partner}</span>
-              <strong>Bracelets in {stockist.neighbourhood}: {stockist.branch}</strong>
-              <p>{stockistAddress(stockist)}</p>
-              <i>See this branch →</i>
-            </Link>
-          ))}
-          <Link href="/worldwide-shipping">
-            <span>Outside Kenya</span>
-            <strong>Worldwide shipping</strong>
-            <p>For orders of 3 bracelets or more, quoted per order.</p>
-            <i>How it works →</i>
+      </section>
+
+      <section className="container seo-hub-related">
+        <p className="eyebrow">Gift ideas</p>
+        <div>
+          <Link href="/journal/christmas-gift-guide-a-stone-for-everyone">
+            Christmas gift guide
           </Link>
+          <Link href="/design-your-own">Design a matching set</Link>
+          <Link href="/journal/matching-couple-bracelets-kenya">Matching couple bracelets</Link>
+          <Link href="/journal/matching-dad-and-son-bracelets-kenya">Matching dad and son</Link>
+          <Link href="/journal/send-gift-to-kenya">Sending a gift to Kenya</Link>
+          <Link href="/journal/thinking-of-you-gift-kenya">A thinking-of-you gift</Link>
+          <Link href="/gifts/valentines">Valentine&apos;s gifts</Link>
+          <Link href="/worldwide-shipping">Shipping outside Kenya</Link>
         </div>
       </section>
 
       <section className="container seo-hub-related">
         <p className="eyebrow">Before you order</p>
         <div>
-          <Link href={STOCKISTS_PATH}>Where to buy</Link>
           <Link href="/stone-meanings">What each stone means</Link>
           <Link href="/stone-bracelet-prices-kenya">Stone bracelet prices in Kenya</Link>
           <Link href="/returns">Exchange policy</Link>
