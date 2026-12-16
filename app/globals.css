@@ -9366,3 +9366,49 @@ body {
   outline-offset: 6px;
   border-radius: 4px;
 }
+
+/* Cookie notice, 2026-12-16: on phones a light, thin strip that slides in
+   after the first scroll, instead of a dark bar on the first screen. */
+@keyframes consent-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 48rem) {
+  .marketing-consent {
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in oklch, var(--ivory) 96%, transparent);
+    color: var(--charcoal);
+    border-color: var(--color-line);
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(8px);
+    animation: consent-in 260ms ease-out;
+  }
+  .marketing-consent p {
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+  .marketing-consent button {
+    padding: 5px 9px;
+    font-size: 11px;
+    border-color: var(--color-line);
+  }
+  .marketing-consent button:first-child {
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .marketing-consent button:last-child {
+    background: var(--charcoal);
+    color: var(--ivory);
+    border-color: var(--charcoal);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-consent {
+    animation: none;
+  }
+}

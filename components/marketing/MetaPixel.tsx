@@ -102,7 +102,25 @@ export default function MetaPixel() {
 
   // The notice shows until the visitor chooses; GA4 needs it too, so it shows
   // even when no Meta Pixel is configured.
-  const noticeOpen = !isAdmin && checked && !consent;
+  // 2026-12-16: the notice waits until the visitor scrolls (or 8 seconds), so
+  // an ad visitor's first screen is the bracelet, not a cookie strip.
+  // Tracking is opt-out and unchanged; only when the notice appears moves.
+  const needsChoice = !isAdmin && checked && !consent;
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (!needsChoice || revealed) return;
+    const show = () => setRevealed(true);
+    const timer = window.setTimeout(show, 8000);
+    const onScroll = () => {
+      if (window.scrollY > 200) show();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [needsChoice, revealed]);
+  const noticeOpen = needsChoice && revealed;
   // Lets the page leave room for the notice on phones, so it never sits on a
   // button (the stone pages' Shop bar moves up above it).
   const noticeRef = useRef<HTMLElement | null>(null);
