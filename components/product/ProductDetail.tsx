@@ -25,6 +25,7 @@ import { useEffect, useRef } from "react";
 import StockInterestForm from "@/components/product/StockInterestForm";
 import { LOW_STOCK_LABEL, SOLD_OUT_LABEL } from "@/lib/commerce/stock-status";
 import type { ProductStoneMeaning } from "@/lib/commerce/stone-meanings";
+import { ORDER_WHATSAPP } from "@/lib/commerce/towns";
 
 // Wrist sizes we make to order (owner, 2026-11-16: any size, about 30 minutes).
 const WRIST_SIZES = [14, 15, 16, 17, 18, 19, 20, 21, 22];
@@ -44,7 +45,7 @@ export default function ProductDetail({
   /** The stone's meaning, for stone bracelets (lib/commerce/stone-meanings.ts). */
   stoneMeaning?: ProductStoneMeaning | null;
 }) {
-  const { addToCart } = useCart();
+  const { addToCart, drawerOpen } = useCart();
   const { currency } = useCurrency();
   const [imageIndex, setImageIndex] = useState(0);
   const [variantId, setVariantId] = useState(
@@ -62,6 +63,37 @@ export default function ProductDetail({
         : product.prices.USD + variant.priceAdjustments.USD,
   };
   const discoveryHubs = hubsForProduct(product).slice(0, 3);
+  const addCurrentToBag = () =>
+    addToCart({
+      productId: product.id,
+      variantId: variant.id,
+      slug: product.slug,
+      title: product.title,
+      subtitle: product.subtitle,
+      image: product.images[0],
+      unitPrices: prices,
+      variantName: wristCm ? `Made to fit a ${wristCm} cm wrist` : variant.name,
+      ...(wristCm ? { wristCm } : {}),
+      quantity,
+    });
+  // Phones: a bottom bar keeps price, Add to bag and WhatsApp one tap away
+  // whenever the main Add to bag row is off screen (2026-12-16: ad visitors
+  // landed on the photo and left before reaching the button).
+  const orderRowRef = useRef<HTMLDivElement | null>(null);
+  const [orderRowInView, setOrderRowInView] = useState(false);
+  useEffect(() => {
+    const row = orderRowRef.current;
+    if (!row || typeof IntersectionObserver === "undefined") return;
+    const watch = new IntersectionObserver(
+      ([entry]) => setOrderRowInView(entry.isIntersecting),
+      { rootMargin: "0px 0px -80px 0px" },
+    );
+    watch.observe(row);
+    return () => watch.disconnect();
+  }, []);
+  const askUrl = `https://wa.me/${ORDER_WHATSAPP}?text=${encodeURIComponent(
+    `Hello BWA, I'm looking at the ${product.title}: https://beadsworldafrica.co.ke/product/${product.slug}`,
+  )}`;
   const soldOut =
     product.stockStatus === "sold_out" ||
     !product.variants.some((v) => v.available);
@@ -97,6 +129,41 @@ export default function ProductDetail({
   }, [product.id]);
   return (
     <main className="product-page">
+      {!soldOut && (
+        <div
+          className="product-buy-bar"
+          data-shown={orderRowInView || drawerOpen ? "false" : "true"}
+          aria-hidden={orderRowInView || drawerOpen}
+        >
+          <span className="product-buy-bar-price">
+            <Money prices={prices} />
+            {wristCm ? <small>{wristCm} cm wrist</small> : null}
+          </span>
+          <a
+            className="product-buy-bar-ask"
+            href={askUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label="Ask about this bracelet on WhatsApp"
+            onClick={() =>
+              trackGa4Event("product_bar_whatsapp", { product: product.slug })
+            }
+          >
+            <MessageCircle size={18} /> Ask
+          </a>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={!variant.available || prices[currency] === null}
+            onClick={() => {
+              trackGa4Event("product_bar_add", { product: product.slug });
+              addCurrentToBag();
+            }}
+          >
+            Add to bag
+          </button>
+        </div>
+      )}
       <div className="container product-breadcrumb">
         <Link href="/bracelets">Collection</Link>
         <span>/</span>
@@ -203,7 +270,7 @@ export default function ProductDetail({
               </small>
             </label>
           </fieldset>
-          <div className="product-order-row">
+          <div className="product-order-row" ref={orderRowRef}>
             <div className="product-quantity">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -224,22 +291,7 @@ export default function ProductDetail({
             <button
               className="btn btn-primary"
               disabled={!variant.available || prices[currency] === null}
-              onClick={() =>
-                addToCart({
-                  productId: product.id,
-                  variantId: variant.id,
-                  slug: product.slug,
-                  title: product.title,
-                  subtitle: product.subtitle,
-                  image: product.images[0],
-                  unitPrices: prices,
-                  variantName: wristCm
-                    ? `Made to fit a ${wristCm} cm wrist`
-                    : variant.name,
-                  ...(wristCm ? { wristCm } : {}),
-                  quantity,
-                })
-              }
+              onClick={addCurrentToBag}
             >
               Add to bag
             </button>

@@ -9412,3 +9412,70 @@ body {
     animation: none;
   }
 }
+
+/* Product pages on phones (2026-12-16): price, Ask (WhatsApp) and Add to bag
+   stay one tap away whenever the main Add to bag row is off screen. */
+.product-buy-bar {
+  display: none;
+}
+@media (max-width: 48rem) {
+  .product-buy-bar {
+    position: fixed;
+    z-index: 900;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--ivory);
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+  .product-buy-bar[data-shown="true"] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+  html[data-consent-open] .product-buy-bar {
+    bottom: var(--consent-h, 44px);
+  }
+  .product-buy-bar-price {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .product-buy-bar-price small {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .product-buy-bar-ask {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line);
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .product-buy-bar .btn {
+    min-height: 42px;
+    padding: 0 18px;
+  }
+  .product-page {
+    padding-bottom: 72px;
+  }
+}
