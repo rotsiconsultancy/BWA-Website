@@ -24,6 +24,7 @@ import { productToGa4Item, trackGa4Event } from "@/lib/marketing/ga4";
 import { useEffect, useRef } from "react";
 import StockInterestForm from "@/components/product/StockInterestForm";
 import { LOW_STOCK_LABEL, SOLD_OUT_LABEL } from "@/lib/commerce/stock-status";
+import type { ProductStoneMeaning } from "@/lib/commerce/stone-meanings";
 
 // Wrist sizes we make to order (owner, 2026-11-16: any size, about 30 minutes).
 const WRIST_SIZES = [14, 15, 16, 17, 18, 19, 20, 21, 22];
@@ -34,11 +35,14 @@ export default function ProductDetail({
   product,
   related,
   storyHref,
+  stoneMeaning,
 }: {
   product: CommerceProduct;
   related: CommerceProduct[];
   /** "#order-stories" when a story names this bracelet. */
   storyHref?: string;
+  /** The stone's meaning, for stone bracelets (lib/commerce/stone-meanings.ts). */
+  stoneMeaning?: ProductStoneMeaning | null;
 }) {
   const { addToCart } = useCart();
   const { currency } = useCurrency();
@@ -146,6 +150,12 @@ export default function ProductDetail({
             )
           )}
           <p className="product-story">{product.story}</p>
+          {stoneMeaning && (
+            <a className="product-meaning-jump" href="#stone-meaning">
+              What {stoneMeaning.name.toLowerCase()} means{" "}
+              <span aria-hidden="true">↓</span>
+            </a>
+          )}
           <div className="product-rule" />
           {soldOut ? (
             <StockInterestForm
@@ -275,14 +285,55 @@ export default function ProductDetail({
           </div>
         </aside>
       </section>
-      <section className="product-editorial">
+      <section
+        className="product-editorial"
+        id={stoneMeaning ? "stone-meaning" : undefined}
+      >
         <div className="container product-editorial-grid">
           <div>
-            <p className="eyebrow">The material story</p>
-            <h2>Made to become part of your rhythm.</h2>
+            <p className="eyebrow">
+              {stoneMeaning
+                ? `What ${stoneMeaning.name.toLowerCase()} means`
+                : "The material story"}
+            </p>
+            <h2>
+              {stoneMeaning
+                ? stoneMeaning.headline
+                : "Made to become part of your rhythm."}
+            </h2>
           </div>
           <div>
-            <p>{product.story}</p>
+            {stoneMeaning ? (
+              <div className="product-meaning">
+                {stoneMeaning.belief && (
+                  <p>
+                    <b>{stoneMeaning.belief.where},</b>{" "}
+                    {stoneMeaning.belief.what}
+                  </p>
+                )}
+                <p>Today, {stoneMeaning.today}</p>
+                <p>
+                  <b>How to wear it:</b> {stoneMeaning.wear}
+                </p>
+                <Link
+                  href={stoneMeaning.path}
+                  className="product-meaning-link"
+                  onClick={() =>
+                    trackGa4Event("stone_story_click", {
+                      placement: "product_meaning",
+                      stone: stoneMeaning.id,
+                      product: product.slug,
+                    })
+                  }
+                >
+                  Read the full {stoneMeaning.name.toLowerCase()} story{" "}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <small>{stoneMeaning.disclaimer}</small>
+              </div>
+            ) : (
+              <p>{product.story}</p>
+            )}
             <ul>
               {product.details.map((detail) => (
                 <li key={detail}>{detail}</li>

@@ -9294,3 +9294,75 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Stone meaning on product pages (2026-12-16): carries the ad's story to the buy page. */
+.product-meaning-jump {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--color-forest);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.product-editorial[id] {
+  scroll-margin-top: 90px;
+}
+.product-meaning b {
+  color: var(--color-paper);
+  font-weight: 600;
+}
+.product-meaning-link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  border-bottom: 1px solid currentColor;
+  color: var(--color-paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.product-meaning small {
+  display: block;
+  margin-top: var(--space-6);
+  color: color-mix(in oklch, var(--color-paper) 50%, transparent);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* /stone-meanings phone-first (2026-12-16): ad visitors left before reaching a
+   bracelet, so on phones the hero shrinks to a title band and the chips and
+   first cards sit on the first screen. Deep links (#tigers-eye) light up the card. */
+@media (max-width: 48rem) {
+  .stone-meanings-page .bracelet-hub-hero {
+    min-height: 11rem;
+  }
+  .stone-meanings-page .bracelet-hub-hero-copy {
+    padding-top: 2.5rem;
+    padding-bottom: var(--space-4);
+  }
+  .stone-meanings-page .bracelet-hub-hero-copy h1 {
+    font-size: 2.4rem;
+  }
+  .stone-meanings-page .bracelet-hub-hero-copy > div {
+    display: none;
+  }
+  .stone-meanings-page .stone-meanings-list {
+    padding-top: var(--space-5);
+  }
+  .stone-meanings-page .stone-index {
+    gap: var(--space-3);
+  }
+  .stone-meanings-page .stone-index .seo-hub-heading > p,
+  .stone-meanings-page .stone-index .seo-hub-heading .eyebrow {
+    display: none;
+  }
+  .stone-meanings-page .stone-index .seo-hub-heading h2 {
+    font-size: 1.6rem;
+  }
+}
+.stone-card:target {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 6px;
+  border-radius: 4px;
+}

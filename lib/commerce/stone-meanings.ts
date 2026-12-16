@@ -551,3 +551,37 @@ export function findStoneProducts(catalogue: CommerceProduct[], slugs: string[])
     return product ? [product] : [];
   });
 }
+
+/** The stone a bracelet is made from, for the meaning block on its product page. */
+export function stoneMeaningForProduct(slug: string) {
+  return stoneMeanings.find((stone) =>
+    stone.products.some((item) => isProductSlug(slug, item)),
+  );
+}
+
+/** What a product page shows about its stone (plain data for the client). */
+export type ProductStoneMeaning = {
+  id: string;
+  name: string;
+  headline: string;
+  belief: StoneBelief | null;
+  today: string;
+  wear: string;
+  path: string;
+  disclaimer: string;
+};
+
+export function productStoneMeaning(slug: string): ProductStoneMeaning | null {
+  const stone = stoneMeaningForProduct(slug);
+  if (!stone) return null;
+  return {
+    id: stone.id,
+    name: stone.name,
+    headline: stone.headline,
+    belief: stone.beliefs[0] ?? null,
+    today: stone.today,
+    wear: stone.wear,
+    path: stoneMeaningPath(stone.id),
+    disclaimer: STONE_DISCLAIMER,
+  };
+}
