@@ -10,7 +10,10 @@ import {
 } from "@/lib/commerce/catalogue-server";
 import type { CommerceProduct } from "@/lib/commerce/types";
 import { PRODUCT_REDIRECTS } from "@/lib/commerce/product-redirects";
-import { productStoneMeaning } from "@/lib/commerce/stone-meanings";
+import {
+  feelingPicksForProduct,
+  productStoneMeaning,
+} from "@/lib/commerce/stone-meanings";
 import {
   absoluteUrl,
   breadcrumbJsonLd,
@@ -86,6 +89,7 @@ export default async function ProductPage({ params }: Props) {
   const others = catalogue.filter((item) => item.id !== product.id);
   const stories = storiesForProduct(product.slug);
   const stoneMeaning = productStoneMeaning(product.slug);
+  const feelingPicks = feelingPicksForProduct(product.slug, others);
   const soldOut = !product.variants.some((v) => v.available);
   // Sold out: offer the closest available stones instead (owner, 2026-12-04).
   const related = soldOut
@@ -173,6 +177,7 @@ export default async function ProductPage({ params }: Props) {
         related={related}
         storyHref={stories.length ? "#order-stories" : undefined}
         stoneMeaning={stoneMeaning}
+        feelingPicks={feelingPicks}
       />
       <ProductOrderStories stories={stories} catalogue={catalogue} />
       <ProductReviews productId={product.id} />

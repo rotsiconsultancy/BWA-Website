@@ -9479,3 +9479,49 @@ body {
     padding-bottom: 72px;
   }
 }
+
+/* Product pages (2026-12-16): other stones for the same feeling, a second tap
+   for visitors not ready to buy this one. */
+.product-feeling-picks {
+  margin-top: var(--space-5);
+}
+.product-feeling-picks > p {
+  margin: 0 0 var(--space-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.product-feeling-picks > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.product-feeling-picks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.product-feeling-picks img {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.product-feeling-picks span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.product-feeling-picks strong {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.product-feeling-picks small {
+  font-size: 12px;
+  color: var(--color-muted);
+}

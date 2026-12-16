@@ -585,3 +585,29 @@ export function productStoneMeaning(slug: string): ProductStoneMeaning | null {
     disclaimer: STONE_DISCLAIMER,
   };
 }
+
+/**
+ * For a product page: the first feeling group its stone belongs to and the
+ * lead bracelet of each other stone in that group (2026-12-16: a second tap
+ * for visitors not ready to buy).
+ */
+export function feelingPicksForProduct(
+  slug: string,
+  catalogue: CommerceProduct[],
+): { title: string; products: CommerceProduct[] } | null {
+  const stone = stoneMeaningForProduct(slug);
+  if (!stone) return null;
+  const group = stoneFeelings(stone.id)[0];
+  if (!group) return null;
+  const products = group.stones
+    .filter((id) => id !== stone.id)
+    .flatMap((id) => {
+      const other = getStoneMeaning(id);
+      return other ? findStoneProducts(catalogue, other.products).slice(0, 1) : [];
+    })
+    .filter(
+      (product) =>
+        !isProductSlug(product.slug, slug) && product.stockStatus !== "sold_out",
+    );
+  return products.length ? { title: group.title, products } : null;
+}

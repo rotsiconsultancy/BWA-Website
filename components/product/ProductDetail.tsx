@@ -37,6 +37,7 @@ export default function ProductDetail({
   related,
   storyHref,
   stoneMeaning,
+  feelingPicks,
 }: {
   product: CommerceProduct;
   related: CommerceProduct[];
@@ -44,6 +45,8 @@ export default function ProductDetail({
   storyHref?: string;
   /** The stone's meaning, for stone bracelets (lib/commerce/stone-meanings.ts). */
   stoneMeaning?: ProductStoneMeaning | null;
+  /** Other stones for the same feeling, e.g. "Courage & confidence". */
+  feelingPicks?: { title: string; products: CommerceProduct[] } | null;
 }) {
   const { addToCart, drawerOpen } = useCart();
   const { currency } = useCurrency();
@@ -222,6 +225,39 @@ export default function ProductDetail({
               What {stoneMeaning.name.toLowerCase()} means{" "}
               <span aria-hidden="true">↓</span>
             </a>
+          )}
+          {feelingPicks && (
+            <nav className="product-feeling-picks" aria-label="Other stones">
+              <p>Other stones for {feelingPicks.title.toLowerCase()}</p>
+              <div>
+                {feelingPicks.products.map((pick) => (
+                  <Link
+                    key={pick.id}
+                    href={`/product/${pick.slug}`}
+                    onClick={() =>
+                      trackGa4Event("feeling_pick_click", {
+                        from: product.slug,
+                        to: pick.slug,
+                      })
+                    }
+                  >
+                    <StoreImage
+                      src={pick.images[0]}
+                      alt={pick.title}
+                      sizes="72px"
+                      width={144}
+                      height={144}
+                    />
+                    <span>
+                      <strong>{pick.title.split(" ").slice(0, 2).join(" ")}</strong>
+                      <small>
+                        <Money prices={pick.prices} />
+                      </small>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </nav>
           )}
           <div className="product-rule" />
           {soldOut ? (
