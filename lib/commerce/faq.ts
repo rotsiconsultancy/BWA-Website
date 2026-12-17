@@ -50,7 +50,7 @@ export const shoppingFaqs: FaqItem[] = [
       "Yes. Every order comes in a complimentary gift bag with a card.",
   },
   {
-    question: "What if my bracelet breaks?",
+    question: "What if my bracelet cord breaks?",
     answer:
       "If it breaks within 7 days of delivery, we restring it for free. You cover the delivery cost.",
   },
